@@ -110,7 +110,7 @@ App Group 只在同一台设备内共享，iPhone 与 Watch 的文件系统互�
 | 每台设备的快照 / outbox | App Group `workouts/` | ✓ W2.1/W2.2 |
 | iPhone → Watch 上下文 / planRevision | `WCSession.updateApplicationContext` | ✓ W1.2a/W2.5 |
 | Watch → iPhone 组日志 | `WCSession.transferUserInfo` | ✓ W2.3/W2.4 |
-| 两端配对收发 | WCSession 真实链路 | 未验（无 runtime / 证书） |
+| 两端配对收发 | WCSession 真实链路 | ✓ 模拟器已通（2026-12-05，46mm + iPhone 18 Pro Max） |
 
 详见 `docs/specs/IWATCH-APPGROUPS.md` §0。
 
@@ -149,7 +149,7 @@ W2.3 上线时 `flush` 写的是「send 没抛错就从 outbox 删」，等于�
 | 项 | 状态 | 说明 |
 |---|---|---|
 | W1.2 通知处理与深链 | ✅ 代码完成（2026-11-25） | 载荷带 `dayIndex` + `planRevision`，两端注册同一份通知分类。复查确认不需要新路由：有快照时 App 打开就是训练页。手表点「已开始」现在会发意图，见下一行。真机待验 |
-| W1.5 Phase 1 真机清单 | 阻塞 | 需开发证书 + 配对设备 |
+| W1.5 Phase 1 真机清单 | 部分完成（2026-12-05） | 模拟器已验 7 项（含配对收发首次打通、倒计时误差 1 秒、跨进程无负数、42mm 排版）；剩按钮点击 / 通知到点 / VoiceOver / 触觉四项须实体手表。见 `docs/IWATCH-PHASE1-VERIFY.md` |
 | W2.2 Watch 续练选择 UI | ✅ 完成（2026-11-25） | 「继续练 / 重新开始 / 今天不练了」，判据在 `ResumePrompt`（练过一组 + 离开 ≥10 分钟 + 当天可续 + 非休息中）。「重新开始」由 iPhone 裁决，手表等新上下文，8 秒超时 |
 | 会话裁决器与手表意图通道 | ✅ 完成（2026-11-25） | `SessionLaunchResolver` 统一四个入口；`WatchIntent` 走 WCSession；点通知不再覆盖进度（实测第 4/13 步保住）。设计见 `docs/specs/2026-11-25-session-launch.md`。真机待验 |
 | W1.3 环形进度（可选） | 待定 | `IWATCH.md` 交付清单写「环形进度」，当前 Watch 是文本倒计时；草图本身没画环 |

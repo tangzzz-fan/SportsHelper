@@ -1002,3 +1002,10 @@ dyld: Library not loaded: @rpath/DongKeCore.framework/DongKeCore
 手表侧的 `watch-context.json` 可以直接拷进它的 App Group 容器喂给 App
 （`simctl get_app_container <watch-udid> app.dongke.ios.watchkitapp group.com.dongke.shared`），
 用来单独截某一页，不必等配对发送。
+
+**手表侧单独验某一页的正确做法**：不要手写 `watch-context.json` 塞进容器——
+`WCSession` 会保留上一次的 `receivedApplicationContext`，App 一激活就 `apply()` 它，
+把手工塞的缓存覆盖掉，看起来像「写了没生效」。要么让 iPhone 端真的进入那个状态再广播
+（`DK_PREVIEW=rest` / `DK_PREVIEW=workout`），要么接受验不了。
+2026-12-05 用这条路验到：配对收发通、倒计时误差 1 秒、跨进程重启无负数。
+见 `docs/IWATCH-PHASE1-VERIFY.md`。
