@@ -404,6 +404,9 @@ iPhone 侧读 Watch 的待同步日志，合并进 `SessionLedger`，处理重�
   （`ModelConfiguration(groupContainer: .none)`），见 HANDOFF §6.33。
 - 无活跃会话时直接落 `SetLogStore`，不会更新 `SessionEntity`；历史页的「训练天/会话列表」
   在「iPhone 没起训、只有 Watch 日志」这种边缘场景可能少一次。主链路不受影响。
+  **2026-12-05 已修**：不是边缘——只要整节的组都在 Watch 上记、iPhone 没进训练页就成立。
+  `SessionRecovery` 用缓存的上下文补会话，`WatchLogInbox` 每次收包重算（Watch 是一条一条发的）。
+  见 `.scratch/iwatch-tickets/issues/01-orphan-watch-log-session.md`。
 
 ---
 

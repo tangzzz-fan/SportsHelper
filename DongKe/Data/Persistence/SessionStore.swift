@@ -89,6 +89,11 @@ final class SessionStore {
         reload()
     }
 
+    /// 这笔会话是否已经落过账。`WatchLogInbox` 靠它判断要不要补写会话事实。
+    func contains(id: UUID) -> Bool {
+        entity(with: id) != nil
+    }
+
     private func entity(with id: UUID) -> SessionEntity? {
         let descriptor = FetchDescriptor<SessionEntity>(
             predicate: #Predicate { $0.id == id }

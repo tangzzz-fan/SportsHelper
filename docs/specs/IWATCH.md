@@ -221,6 +221,13 @@ iPhone 侧 → 读 pending-logs.jsonl
         → 下一组推进
 ```
 
+**2026-12-05 补充**：上面这条只覆盖「iPhone 上有活跃会话」。整节的组都在 Watch 上记、
+iPhone 没进过训练页时，`SessionEntity` 根本不存在（它只在记组与结束时写），
+「本周有效组」会涨而「训练天」不涨。现在 `WatchLogInbox` 每次收包都调用
+`SessionRecovery` 用缓存的 `WatchContext` 补/更新会话事实——**每次，不是只补一次**，
+因为 Watch 是一条一条发的。分母数计划组数（排除 `addExtraSet` 插入的额外组）。
+详见 `docs/HANDOFF.md` §6.35。
+
 **同步失败的处理**：
 - UI 显示「待同步（N 组）」
 - 轮询重试（指数退避：5s → 10s → 30s）

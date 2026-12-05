@@ -171,7 +171,11 @@ struct AppShell: View {
         }
         .onAppear {
             refreshResumeCandidate()
+            #if DEBUG
+            AppShellPreview.seedWatchLogsIfRequested(plan: activePlan)
+            #endif
             WatchLogInbox.shared.setLogStore = setLogs
+            WatchLogInbox.shared.sessionStore = store
             WatchLogInbox.shared.session = session
             WatchLogInbox.shared.drain()
             WatchSyncService.shared.setPlanRevision(activePlan.revision)

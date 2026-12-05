@@ -1,4 +1,5 @@
 import Foundation
+import DongKeCore
 
 #if DEBUG
 /// `DK_PREVIEW` 的截图与校对入口。
@@ -73,6 +74,67 @@ enum AppShellPreview {
             return nil
         }
     }
+
+    /// 走查用：模拟「这一节全在 Watch 上记完、iPhone 没进过训练页」——
+    /// 写一份上下文缓存 + 待发日志，随后由 `WatchLogInbox.drain()` 正常补会话。
+    ///
+    /// - `=1` 整节一次到齐；
+    /// - `=partial` 只到前两组（Watch 是一条一条发的，先验「会话只有一组时不该定死」）；
+    /// - `=rest` 补上其余各组，验「后续日志会把会话推到 100%」。
+    ///
+    /// 会话固定 id，重复跑不会多造一条会话。
+    @MainActor
+    static func seedWatchLogsIfRequested(plan: WorkoutPlan) {
+        let mode = ProcessInfo.processInfo.environment["DK_SEED_WATCH_LOGS"] ?? ""
+        guard ["1", "partial", "rest"].contains(mode) else { return }
+        guard let day = plan.days.first(where: { !$0.isRestDay }) else { return }
+        let flow = WorkoutFlowModel(plan: plan, dayIndex: day.dayIndex)
+        let now = Date()
+        // 放在昨天：验收时「训练天 / 连续」才有一个干净的对照——
+        // 今天本来就可能有别的会话，看不出涨没涨。
+        let startedAt = now.addingTimeInterval(-24 * 3600 - 600)
+        let checkpoint = WorkoutCheckpoint(
+            sessionId: seedSessionId,
+            dayIndex: day.dayIndex,
+            stepIndex: 0,
+            totalSteps: flow.steps.count,
+            startedAt: startedAt,
+            updatedAt: now,
+            steps: flow.steps,
+            revision: plan.revision
+        )
+        guard let context = WatchContext.make(checkpoint: checkpoint, plan: plan) else { return }
+        try? WatchContextStore.shared.save(context)
+
+        var sets: [(Int, FlowStep)] = []
+        for (offset, step) in flow.steps.enumerated() {
+            if case .set = step { sets.append((offset, step)) }
+        }
+        let selected: [(Int, FlowStep)]
+        switch mode {
+        case "partial": selected = Array(sets.prefix(2))
+        case "rest": selected = Array(sets.dropFirst(2))
+        default: selected = sets
+        }
+
+        for (offset, step) in selected {
+            guard case let .set(prescriptionId, setIndex, target, _) = step else { continue }
+            let log = SetLog(
+                sessionId: seedSessionId,
+                prescriptionId: prescriptionId,
+                catalogId: context.exercise(for: prescriptionId)?.catalogId,
+                targetType: target.type,
+                setIndex: setIndex,
+                status: .done,
+                plannedValue: target.value,
+                actualValue: target.value,
+                completedAt: startedAt.addingTimeInterval(TimeInterval(540 + offset * 45))
+            )
+            try? AppGroupsStore.live.appendPendingLog(log, sourceDevice: .watch, at: now)
+        }
+    }
+
+    private static let seedSessionId = UUID(uuidString: "00000000-0000-4000-8000-00000000D00C")!
 
     /// UI 测试用：跳到第一个负重动作，省掉「先做几组自重」的点击。
     @MainActor

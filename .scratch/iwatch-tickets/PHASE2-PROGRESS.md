@@ -156,7 +156,7 @@ W2.3 上线时 `flush` 写的是「send 没抛错就从 outbox 删」，等于�
 | W2.7 Phase 2 真机清单 | 阻塞 | 10 条场景，依赖 W1.5 的前置 |
 | 后台定时 flush | 按平台约束不做 | `transferUserInfo` 本身就是系统级后台传输，交给系统后 App 被挂起也会继续传，排定时器没有收益。真正补的是「冷启动激活时补发积压」：`activationDidCompleteWith` 里调一次 flush |
 | `transferUserInfo` 失败回滚 | ✅ 已完成（2026-11-25） | `didFinishUserInfoTransfer` 带回 error 时按账本键把 payload 放回 outbox 再重发；同一条重投多次只留一行。964 条单测（+2 条，含变异验证），真机待验 |
-| Watch-only 日志无活跃会话 | 边缘 | 落 `SetLogStore`，不更新 `SessionEntity`；历史页的「训练天/会话列表」可能少一次 |
+| Watch-only 日志无活跃会话 | ✅ 已修（2026-12-05） | 不是边缘：整节的组都在 Watch 上记、iPhone 没进训练页时，「训练天/连续」不涨。`SessionRecovery` 从缓存的 `WatchContext` 反推会话（分母数计划组数、排除额外组），`WatchLogInbox` 每次收包重算。模拟器分段走查：2/12 → 12/12，训练天 1/3 → 2/3。单测 1018 全绿。见 `issues/01-orphan-watch-log-session.md` |
 | App Group / 签名注册 | 未验证 | 开发者后台未注册 capability |
 
 ## 📱 真机验收前置（W1.5 / W2.7 共用）

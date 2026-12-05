@@ -31,6 +31,9 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
         lock.lock()
         latestContext = data
         lock.unlock()
+        // iPhone 自己也留一份：会话结束时会删掉 App Group 里的断点，而 Watch 的日志
+        // 常在结束之后才送达。没有这份缓存，那些日志只能落库、还原不出会话（训练天不涨）。
+        try? WatchContextStore.shared.save(context)
         push()
     }
 

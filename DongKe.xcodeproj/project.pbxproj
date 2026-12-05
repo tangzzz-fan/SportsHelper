@@ -58,6 +58,7 @@
 		2DCB33210364CBCB32A15E1F /* ReminderHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3A2CC2703A871BE8D0DCD05 /* ReminderHealth.swift */; };
 		2E959554E37236805944F957 /* PersonalRecordsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FFB120CE62E76E4C8DCE0F /* PersonalRecordsTests.swift */; };
 		30787A078DAFC9E711626CF8 /* WatchContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA72A00702362AAEC521A563 /* WatchContext.swift */; };
+		31160E96EB2E9C01A809C9A7 /* SessionRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061E0BAC4F7CCCF328D7BF9D /* SessionRecovery.swift */; };
 		31234E55FA971E4396F49A1A /* ReminderHealthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102F550CF1AA854CF2A097D6 /* ReminderHealthTests.swift */; };
 		329D515DEBE92A77668191AC /* SystemSpeechTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A47005292FC71C12907C981 /* SystemSpeechTranscriber.swift */; };
 		32A3FBCBAFE3E32027B8DA05 /* WorkoutVoiceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0045C11A42F69B5F03C23C1E /* WorkoutVoiceSession.swift */; };
@@ -153,6 +154,7 @@
 		67C778DCD627C1CDDA97014A /* WeeklyScheduleGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E803E2ABEF355F54707C821 /* WeeklyScheduleGenerator.swift */; };
 		686B9EB1164B6A5E77C312F3 /* PlanDiffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A008C2CD55C7B50D0BFB2BF7 /* PlanDiffTests.swift */; };
 		6917B8BC0F98D00D9B14DBC2 /* WatchIntentInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357B3D959B15699BED7782CD /* WatchIntentInbox.swift */; };
+		69738271ECB394AC1553D1EC /* SessionRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856C3EA57F4CDCF807BCDBD6 /* SessionRecoveryTests.swift */; };
 		69AA9F7D1A71ABA32F6124DA /* DongKeCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 90A71C3E0AB55004ED7ECB68 /* DongKeCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6A1EBA6691EDB20F4EC7C080 /* VoiceInputPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8198F6F535418F2EAEA684EF /* VoiceInputPhase.swift */; };
 		6A3E39839E419DC9E4EC252B /* ExerciseAliasResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5EABB2150760A258EAD5C5 /* ExerciseAliasResolver.swift */; };
@@ -441,6 +443,7 @@
 		04E00B033DD77DD85A1F7546 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
 		04E26A133B3A13BA93DBA66D /* ExerciseNounTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseNounTests.swift; sourceTree = "<group>"; };
 		0562F01C92735C4CA2C52C06 /* DongKeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DongKeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		061E0BAC4F7CCCF328D7BF9D /* SessionRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecovery.swift; sourceTree = "<group>"; };
 		066C1D6F10CA0FACB51A0367 /* ExerciseCatalogLower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCatalogLower.swift; sourceTree = "<group>"; };
 		072B203C1325BFB3873E3159 /* UserExerciseEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserExerciseEntity.swift; sourceTree = "<group>"; };
 		07835A2181449460CC9EC8AB /* NotificationPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPlanTests.swift; sourceTree = "<group>"; };
@@ -618,6 +621,7 @@
 		841D1C16419030DE9EA8A270 /* WorkoutCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCheckpoint.swift; sourceTree = "<group>"; };
 		843E4DBF38DE397399E1D3EE /* PlanDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDecoder.swift; sourceTree = "<group>"; };
 		852B33AF2087163675763684 /* ExtraSetFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraSetFlowTests.swift; sourceTree = "<group>"; };
+		856C3EA57F4CDCF807BCDBD6 /* SessionRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecoveryTests.swift; sourceTree = "<group>"; };
 		85B80FE71C89C1C6234ECA73 /* SetLogLoadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetLogLoadTests.swift; sourceTree = "<group>"; };
 		8729F16CB3D106637E9F6D20 /* AITransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITransportTests.swift; sourceTree = "<group>"; };
 		8AF7A67536D7E5BD768D0CB9 /* DraftLineScanner+Aliases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DraftLineScanner+Aliases.swift"; sourceTree = "<group>"; };
@@ -958,6 +962,7 @@
 				1423AD9052F37E9CB0E4B815 /* SessionLedgerMerge.swift */,
 				3A4AD0FE56C51F71738F3C39 /* SessionNarrative.swift */,
 				C53891C1FFE0EE91BE9ADA57 /* SessionRecap.swift */,
+				061E0BAC4F7CCCF328D7BF9D /* SessionRecovery.swift */,
 				238F2A197411516434EDC1DE /* SetTimerDriver.swift */,
 				370A86363E7929C0A9F92503 /* SetTimerStateMachine.swift */,
 				3D2ED666E1F2886D06EC8035 /* SpeechCueCoordinator.swift */,
@@ -1391,6 +1396,7 @@
 				948CFD0F19BF0154FBA4E369 /* SessionLedgerTests.swift */,
 				72E36F3CBDCBA7AB6FED58F1 /* SessionNarrativeTests.swift */,
 				A0687D412EFFC6AD281FEDB6 /* SessionRecapTests.swift */,
+				856C3EA57F4CDCF807BCDBD6 /* SessionRecoveryTests.swift */,
 				85B80FE71C89C1C6234ECA73 /* SetLogLoadTests.swift */,
 				611D9F1DB37E4C5043E0732E /* SetLogRPETests.swift */,
 				4943C0541E755A46DAFCFF97 /* SetTimerDriverTests.swift */,
@@ -1701,6 +1707,7 @@
 				A13E1F5C2A38031A677C05A4 /* SessionModels.swift in Sources */,
 				2A288886F6B2E11DF6FC7A83 /* SessionNarrative.swift in Sources */,
 				532030CD3B5E87EF57EBD604 /* SessionRecap.swift in Sources */,
+				31160E96EB2E9C01A809C9A7 /* SessionRecovery.swift in Sources */,
 				7211E3919A78320D7C21A74B /* SetTarget.swift in Sources */,
 				C0D86A4A73A2C3904C9A5660 /* SetTimerDriver.swift in Sources */,
 				98F8170382DC0D1A31325494 /* SetTimerStateMachine.swift in Sources */,
@@ -1805,6 +1812,7 @@
 				66D0AA97E04E8971FFB76630 /* SessionLedgerTests.swift in Sources */,
 				7B7E44EF306EA9652335F7AD /* SessionNarrativeTests.swift in Sources */,
 				47F796030AAE671920DB2BDC /* SessionRecapTests.swift in Sources */,
+				69738271ECB394AC1553D1EC /* SessionRecoveryTests.swift in Sources */,
 				75CDC2FE7249C6C2ABBF94EA /* SetLogLoadTests.swift in Sources */,
 				A8F38AB80A503D83B490366E /* SetLogRPETests.swift in Sources */,
 				401F4C9C0F21000857005FF0 /* SetTimerDriverTests.swift in Sources */,

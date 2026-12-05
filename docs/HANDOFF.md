@@ -941,3 +941,31 @@ xcodebuild -project DongKe.xcodeproj -scheme DongKeWatch \
 **调试钩子**：`DK_WATCH_DEMO_REST=1`（Watch 启动环境变量）直接起 90 秒休息，用于截图/走查。
 
 **未验证**：两端配对后的真实收发、后台定时 flush、W1.2 通知深链。真机前置：开发者后台注册 App Group 与 Time Sensitive、本机开发证书、配对 Apple Watch（或安装 watchOS simulator runtime）。任务清单与真机验收项见 `.scratch/iwatch-tickets/PHASE2-PROGRESS.md`。
+
+## 6.35 Watch 日志要能自己长出会话（2026-12-05）
+
+**症状**：记录页同一张卡片上，「本周有效组」把 Watch 回传的组算进去了，「训练天 / 连续」不动。
+
+**本质**：`SessionEntity` 只在 `WorkoutSession.persist()`（记一组、结束）时写，
+**会话开始那一刻不落账**。所以只要整节的组都在 Watch 上记、iPhone 没进过训练页，
+iPhone 侧就只有 `SetLog`、没有会话事实。这不是边缘路径。
+
+**修法**：`SessionRecovery`（`DongKeCore/Workout`）从缓存的 `WatchContext` 反推会话，
+`WatchLogInbox` 每次 `drain` 都按「已到的全部日志」重算并 `upsert`。三条别踩：
+
+1. **不要只补一次。** Watch 是**一条一条**发的（`WatchLogSender` 每条一次 `transferUserInfo`），
+   iPhone 每收一条 `drain` 一次。用「同批次只补一次」的短路，会话会永久停在第一组，
+   `isCompleted` 永假，症状等于没修。
+2. **分母不能数 `checkpoint.steps` 里的 `.set`。** `addExtraSet` 会往同一份 `script` 插额外组
+   （`setIndex` 大于计划组数），数进去就把额外组算进分母，ADR-0006 从新入口失守。
+   现在只数 `setIndex <= 计划组数`（`WatchExerciseInfo.setCount`）的组。
+3. **iPhone 要自己留一份上下文。** `WatchSyncService.send` 顺手写 `WatchContextStore`；
+   App Group 里的断点在会话结束时就删了，而 Watch 的日志常在结束之后才送达——
+   没有这份缓存就还原不出分母。
+
+**走查钩子**（DEBUG）：`DK_SEED_WATCH_LOGS=1|partial|rest` + `DK_PREVIEW=history`。
+`partial` 只到 2 组、`rest` 补剩余；会话 id 固定、时间落在昨天，用来验
+「同一行从 2/12 推到 12/12、训练天 1/3 → 2/3」。**样本要照对端的发送粒度造**——
+一次灌满 outbox 验的是一条不存在的路径。
+
+全量单测 1018 条（`SessionRecoveryTests` 11 条）。
