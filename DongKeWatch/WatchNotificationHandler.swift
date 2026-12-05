@@ -53,8 +53,8 @@ final class WatchNotificationHandler: NSObject, UNUserNotificationCenterDelegate
     /// 点「已开始」= 想练，不只是想看。手表没有计划，得让 iPhone 裁决出会话，
     /// 再把上下文发回来——这里发完就等，不等回执也不会卡住界面。
     private func requestStart(dayIndex: Int) {
-        let revision = WatchContextModel.shared.planRevision
-            ?? WatchContextModel.shared.context?.checkpoint.revision
+        let revision = WatchActivityModel.shared.planRevision
+            ?? WatchActivityModel.shared.context?.checkpoint.revision
             ?? 0
         WatchIntentSender.shared.send(
             WatchIntent(kind: .start, dayIndex: dayIndex, planRevision: revision)

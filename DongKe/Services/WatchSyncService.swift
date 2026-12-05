@@ -5,14 +5,19 @@ import os
 
 private let watchLog = Logger(subsystem: "app.dongke.ios", category: "watch-sync")
 
-/// iPhone → Watch 的上下文出口。只发 `WatchContext` 的 JSON；
-/// 队列与重发由 WCSession 自己负责，这里只保留最后一份，激活后再补发。
+/// iPhone → Watch 的当前活动出口。
+///
+/// 载荷是 `WatchActivity`（idle / workout / microDose），不再只是训练快照：
+/// 快照只能被覆盖、不能被清空，于是手表会把上一节的终态一直挂着。
+///
+/// 另外它替手机留一份训练上下文（`WatchContextStore`）——会话结束时会删断点，
+/// 而 Watch 的日志常在结束之后才送达，没有这份缓存就还原不出会话。
 final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     static let shared = WatchSyncService()
 
     private let session: WCSession?
     private let lock = NSLock()
-    private var latestContext: Data?
+    private var latestActivity: Data?
     private var latestPlanRevision: Int?
 
     private override init() {
@@ -26,19 +31,36 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
         session.activate()
     }
 
+    /// 训练上下文：存一份给会话还原用，同时让手表显示训练页。
     func send(_ context: WatchContext) {
-        guard let data = try? JSONEncoder().encode(context) else { return }
-        lock.lock()
-        latestContext = data
-        lock.unlock()
-        // iPhone 自己也留一份：会话结束时会删掉 App Group 里的断点，而 Watch 的日志
-        // 常在结束之后才送达。没有这份缓存，那些日志只能落库、还原不出会话（训练天不涨）。
         try? WatchContextStore.shared.save(context)
+        send(.workout(context))
+    }
+
+    /// 训练结束：上下文只留在手机（Watch 的日志常在结束之后才到，会话还原要用），
+    /// 手表那边回待机，不要停在一句「训练已结束」上。
+    func endWorkout(_ context: WatchContext) {
+        try? WatchContextStore.shared.save(context)
+        send(.idle)
+    }
+
+    func send(_ activity: WatchActivity) {
+        guard let data = try? JSONEncoder().encode(activity) else { return }
+        lock.lock()
+        latestActivity = data
+        lock.unlock()
         push()
     }
 
+    /// 微剂量做完或中途关掉。还有今天进行中的训练就回到训练页，否则待机；
+    /// 判据走 Core 的纯函数，别在 App 层另写一份。
+    func endMicroDose(now: Date = Date()) {
+        let cached = try? WatchContextStore.shared.load()
+        send(WatchActivityResolver.afterLocalActivity(cached: cached, now: now))
+    }
+
     /// 计划 revision 变化时单独下发。applicationContext 只保留 planRevision 也没关系：
-    /// Watch 的上下文在本地磁盘，收不到 context 时继续用缓存。
+    /// Watch 的上下文在本地磁盘，收不到 activity 时继续用缓存。
     func setPlanRevision(_ revision: Int) {
         lock.lock()
         let changed = latestPlanRevision != revision
@@ -51,13 +73,13 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     private nonisolated func push() {
         guard let session, session.activationState == .activated else { return }
         lock.lock()
-        let context = latestContext
+        let activity = latestActivity
         let revision = latestPlanRevision
         lock.unlock()
 
         var payload: [String: Any] = [:]
-        if let context {
-            payload[WatchSyncKey.context] = context
+        if let activity {
+            payload[WatchSyncKey.activity] = activity
         }
         if let revision {
             payload[WatchSyncKey.planRevision] = revision
@@ -66,7 +88,7 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
 
         do {
             try session.updateApplicationContext(payload)
-            watchLog.debug("watch sync sent revision=\(revision ?? -1) bytes=\(context?.count ?? 0)")
+            watchLog.debug("watch sync sent revision=\(revision ?? -1) bytes=\(activity?.count ?? 0)")
         } catch {
             watchLog.error("watch sync send failed: \(String(describing: error), privacy: .public)")
         }

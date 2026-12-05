@@ -73,6 +73,8 @@ public struct WatchExerciseInfo: Codable, Equatable, Sendable {
 
 public enum WatchSyncKey {
     public static let context = "dk.watch.context"
+    /// 当前活动（idle / workout / microDose）。`context` 只为兼容旧版本保留。
+    public static let activity = "dk.watch.activity"
     public static let log = "dk.watch.log"
     public static let planRevision = "dk.watch.planRevision"
     public static let intent = "dk.watch.intent"

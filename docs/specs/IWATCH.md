@@ -114,6 +114,27 @@ struct WorkoutCheckpoint: Codable {
   - 每条 1 行 JSON（`SetLog + timestamp`）
   - 每 10 秒或进后台时尝试同步
 
+### 传输载荷（2026-12-06 修正）
+
+`WatchContext` 不再是唯一的跨设备载荷。它只能被覆盖、不能清空，结果是手机端把
+「上一节的终态」一直画在表盘上（训练已结束 / 本次训练已过期），而且微剂量无从表达。
+现在的载荷是：
+
+```swift
+WatchActivity { idle | workout(WatchContext) | microDose(MicroDoseMirror) }
+```
+
+- **`idle` 是正常态**：今天没练、刚练完、微剂量做完或中途关掉，都发它。
+  （产品里没有「放弃本次训练」这个动作：中途离开只是断点还在，所以手表继续显示训练页。）
+- 手表侧由 `WatchActivityResolver.display(_:now:)` 按绝对时间兜底：
+  跨天 / 已结束 / 越界 → `idle`；微剂量超过 `endAt + 90s` 宽限 → `idle`
+  （宽限只为「相位切换不闪一下待机页」）。
+- **微剂量不是会话**：`MicroDoseMirror` 没有 `sessionId`，不进账本、不算一次训练
+  （ADR-0006 分账），也绝不写 `WatchContextStore`——否则 `SessionRecovery` 会把
+  它反推成一条假会话。
+- 会话结束时手表回 `idle`，但手机**仍保留**那份上下文：Watch 的日志常在会话结束
+  之后才送达，没有它还原不出会话（「训练天」会少计）。
+
 ---
 
 ## 3. 通知流（Phase 1–2 通用）

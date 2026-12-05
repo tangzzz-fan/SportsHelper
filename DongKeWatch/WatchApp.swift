@@ -14,7 +14,7 @@ struct DongKeWatchApp: App {
         WindowGroup {
             WatchRootView()
                 .task {
-                    WatchContextModel.shared.loadFromCache()
+                    WatchActivityModel.shared.loadFromCache()
                     WatchSyncService.shared.activate()
                 }
         }

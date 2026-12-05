@@ -12,9 +12,12 @@ enum WatchRoute: Hashable {
 struct WatchRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var path: [WatchRoute] = []
-    @State private var model = WatchContextModel.shared
+    @State private var model = WatchActivityModel.shared
     @State private var session = WatchWorkoutSession()
     @State private var notifications = WatchNotificationHandler.shared
+    /// 根视图自己的时钟。判定「还有没有活动」要看绝对时间（跨天、微剂量过期），
+    /// 光靠「收到新包」是不够的。
+    @State private var now = Date()
     /// 本次生命周期内是否还要问「接着练吗」。
     @State private var showsResumePrompt = false
     /// 已答「继续练」的会话。同一个会话只问一次。
@@ -25,6 +28,14 @@ struct WatchRootView: View {
     @State private var restartPhase: RestartWaitState = .idle
     @State private var restartOriginId: UUID?
     @State private var restartWatchdog: Task<Void, Never>?
+
+    private var display: WatchDisplay {
+        WatchActivityResolver.display(model.activity, now: now)
+    }
+
+    private var declinedMessage: String? {
+        declinedSessionId == nil ? nil : "今天先到这儿\n断点还在，明天接着来"
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -37,17 +48,23 @@ struct WatchRootView: View {
                         onRestart: { requestRestart(for: context) },
                         onDecline: { answerPrompt(for: context, resume: false) }
                     )
-                } else if let context = model.context,
-                          context.checkpoint.sessionId != declinedSessionId {
-                    WatchWorkoutView(
-                        session: session,
-                        context: context,
-                        planRevision: model.planRevision
-                    )
                 } else {
-                    WatchEmptyView(
-                        message: declinedSessionId == nil ? nil : "今天先到这儿\n断点还在，明天接着来"
-                    )
+                    switch display {
+                    case .idle:
+                        WatchEmptyView(message: declinedMessage)
+                    case let .workout(context):
+                        if context.checkpoint.sessionId == declinedSessionId {
+                            WatchEmptyView(message: declinedMessage)
+                        } else {
+                            WatchWorkoutView(
+                                session: session,
+                                context: context,
+                                planRevision: model.planRevision
+                            )
+                        }
+                    case let .microDose(mirror):
+                        WatchMicroDoseView(mirror: mirror, now: now)
+                    }
                 }
             }
             .navigationDestination(for: WatchRoute.self) { route in
@@ -58,10 +75,15 @@ struct WatchRootView: View {
             }
         }
         .onReceive(Timer.publish(every: 0.25, on: .main, in: .common).autoconnect()) { date in
+            now = date
             session.tick(now: date)
         }
-        .onChange(of: model.context) { _, context in
-            guard let context else { return }
+        .onChange(of: model.activity) { _, activity in
+            // 待机与微剂量都不问「接着练吗」——那时候用户不是在做训练。
+            guard let context = activity?.workoutContext else {
+                showsResumePrompt = false
+                return
+            }
             settleRestartIfNeeded(with: context)
             session.sync(with: context)
             evaluateResumePrompt(context)
@@ -83,7 +105,7 @@ struct WatchRootView: View {
             session.flushPending()
         }
         .task {
-            WatchContextModel.shared.loadFromCache()
+            WatchActivityModel.shared.loadFromCache()
             WatchSyncService.shared.activate()
             if let context = model.context {
                 session.sync(with: context)
@@ -168,7 +190,8 @@ struct WatchRootView: View {
     }
 }
 
-private struct WatchEmptyView: View {
+/// 待机：今天没有进行中的活动。这是正常态，不是异常态。
+struct WatchEmptyView: View {
     /// 有值时替换默认那句。点过「今天不练了」会用到。
     var message: String?
 

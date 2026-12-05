@@ -22,12 +22,12 @@ struct WatchWorkoutView: View {
             } else {
                 setPage
             }
-        case .notInProgress:
-            WatchMessageView(title: "训练已结束", detail: "请在 iPhone 上查看总结")
         case .planChanged:
             WatchMessageView(title: "计划已更新", detail: "请回到 iPhone 完成或重新开始本次训练")
-        case .expired:
-            WatchMessageView(title: "本次训练已过期", detail: "请在 iPhone 上重新开始")
+        case .notInProgress, .expired:
+            // 正常路径上这两态已经由 `WatchActivityResolver` 收回待机了；
+            // 留这一支只是兜底，别再把「已结束 / 已过期」挂在表盘上。
+            WatchEmptyView()
         }
     }
 

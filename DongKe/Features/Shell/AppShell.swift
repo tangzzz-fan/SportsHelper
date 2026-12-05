@@ -385,6 +385,8 @@ struct AppShell: View {
     private func handleEraseAll() {
         session = nil
         resumeCandidate = nil
+        // 数据全清了，手表不能还摆着刚才那节训练。
+        WatchSyncService.shared.send(.idle)
         profileStore.load()
         planStore.load()
         store.reload()

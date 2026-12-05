@@ -13,17 +13,11 @@ struct WatchRestView: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
 
     private var timeText: String {
-        let remaining = max(0, session.remainingSeconds)
-        return String(format: "%02d:%02d", remaining / 60, remaining % 60)
+        WatchRingFormat.timeText(remaining: session.remainingSeconds)
     }
 
     private var spokenRemaining: String {
-        let seconds = max(0, session.remainingSeconds) / 10 * 10
-        let minutes = seconds / 60
-        let rest = seconds % 60
-        if minutes > 0, rest > 0 { return "\(minutes) 分 \(rest) 秒" }
-        if minutes > 0 { return "\(minutes) 分" }
-        return "\(rest) 秒"
+        WatchRingFormat.spoken(remaining: session.remainingSeconds)
     }
 
     private var setSummary: (name: String, setIndex: Int, setCount: Int)? {
@@ -47,23 +41,12 @@ struct WatchRestView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let lineWidth = max(6, min(geometry.size.width, geometry.size.height) * 0.045)
-            // 直径要减掉两倍线宽：环是沿半径外侧描边的，不减就会被屏幕左右各切掉半条线。
-            let side = min(geometry.size.width, geometry.size.height) - lineWidth * 2
-            let digitSize = min(64, side * 0.34)
+            let lineWidth = WatchRingMetrics.lineWidth(for: geometry.size)
+            let side = WatchRingMetrics.side(for: geometry.size, lineWidth: lineWidth)
+            let digitSize = WatchRingMetrics.digitSize(for: side)
 
             ZStack {
-                Circle()
-                    .stroke(ringColor.opacity(0.16), lineWidth: lineWidth)
-
-                Circle()
-                    .trim(from: 0, to: session.restProgress)
-                    .stroke(
-                        ringColor,
-                        style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
-                    )
-                    .rotationEffect(.degrees(-90))
-                    .animation(.linear(duration: 0.25), value: session.restProgress)
+                WatchRing(progress: session.restProgress, tint: ringColor, lineWidth: lineWidth)
 
                 VStack(spacing: 0) {
                     if let summary = setSummary {
@@ -129,16 +112,6 @@ private struct RestRingButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7)
-            .frame(minHeight: 30)
-            .background(Capsule().fill(Color.black))
-            .overlay(
-                Capsule().strokeBorder(
-                    tint.opacity(configuration.isPressed ? 0.7 : 0.35),
-                    lineWidth: 1
-                )
-            )
-            .contentShape(Capsule())
+            .modifier(WatchCapsule(tint: tint, emphasized: configuration.isPressed))
     }
 }

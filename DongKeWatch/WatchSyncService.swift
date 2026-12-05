@@ -5,19 +5,31 @@ import DongKeCore
 
 @MainActor
 @Observable
-final class WatchContextModel {
-    static let shared = WatchContextModel()
+final class WatchActivityModel {
+    static let shared = WatchActivityModel()
 
-    private(set) var context: WatchContext?
+    /// 当前活动。`idle` 是正常态：今天没练、刚练完、微剂量做完，都落在这里。
+    private(set) var activity: WatchActivity?
     private(set) var planRevision: Int?
 
-    func loadFromCache() {
-        context = try? WatchContextStore.shared.load()
+    var context: WatchContext? {
+        activity?.workoutContext
     }
 
-    func update(_ context: WatchContext) {
-        self.context = context
-        try? WatchContextStore.shared.save(context)
+    func loadFromCache() {
+        if let cached = try? AppGroupsStore.live.loadWatchActivity() {
+            activity = cached
+            return
+        }
+        // 升级路径：老版本只存过 watch-context.json。
+        if let legacy = try? WatchContextStore.shared.load() {
+            activity = .workout(legacy)
+        }
+    }
+
+    func update(_ activity: WatchActivity) {
+        self.activity = activity
+        try? AppGroupsStore.live.saveWatchActivity(activity)
     }
 
     func updatePlanRevision(_ revision: Int) {
@@ -86,18 +98,26 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     }
 
     private nonisolated func apply(_ payload: [String: Any]) {
-        let context = (payload[WatchSyncKey.context] as? Data)
-            .flatMap { try? JSONDecoder().decode(WatchContext.self, from: $0) }
+        let decoded: WatchActivity? = {
+            if let data = payload[WatchSyncKey.activity] as? Data {
+                return try? JSONDecoder().decode(WatchActivity.self, from: data)
+            }
+            // 老版本手机只发 context。升级瞬间两边版本可能不一致。
+            if let data = payload[WatchSyncKey.context] as? Data {
+                return WatchActivity.legacyContext(data)
+            }
+            return nil
+        }()
         let revision = (payload[WatchSyncKey.planRevision] as? Int)
             ?? (payload[WatchSyncKey.planRevision] as? NSNumber)?.intValue
 
-        guard context != nil || revision != nil else { return }
+        guard decoded != nil || revision != nil else { return }
         Task { @MainActor in
-            if let context {
-                WatchContextModel.shared.update(context)
+            if let decoded {
+                WatchActivityModel.shared.update(decoded)
             }
             if let revision {
-                WatchContextModel.shared.updatePlanRevision(revision)
+                WatchActivityModel.shared.updatePlanRevision(revision)
             }
         }
     }

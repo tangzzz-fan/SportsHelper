@@ -75,7 +75,15 @@ extension WorkoutSession {
     }
 
     private func broadcastWatchContext(_ checkpoint: WorkoutCheckpoint) {
-        guard let context = WatchContext.make(checkpoint: checkpoint, plan: plan) else { return }
+        guard let context = WatchContext.make(checkpoint: checkpoint, plan: plan) else {
+            // 没有执行序列（老断点）也要把手表收回待机，否则它会挂着上一节。
+            WatchSyncService.shared.send(.idle)
+            return
+        }
+        guard checkpoint.status == .inProgress else {
+            WatchSyncService.shared.endWorkout(context)
+            return
+        }
         WatchSyncService.shared.send(context)
     }
 

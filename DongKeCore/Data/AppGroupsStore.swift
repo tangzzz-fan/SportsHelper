@@ -10,6 +10,7 @@ public struct AppGroupsStore: Sendable {
     public static let workoutsDirectoryName = "workouts"
     public static let pendingLogsFileName = "pending-logs.jsonl"
     public static let watchContextFileName = "watch-context.json"
+    public static let watchActivityFileName = "watch-activity.json"
 
     /// 每个设备本地容器。取不到（没有 entitlement / 非 App 进程）时所有操作抛
     /// `AppGroupsError.containerNotAvailable`；调用方按「同步不可用」降级。
@@ -67,6 +68,21 @@ public struct AppGroupsStore: Sendable {
         let url = try watchContextURL(createDirectory: false)
         guard FileManager.default.fileExists(atPath: url.path) else { return }
         try FileManager.default.removeItem(at: url)
+    }
+
+    // MARK: - WatchActivity（手表本地那一份，用来冷启动先画出来）
+
+    public func saveWatchActivity(_ activity: WatchActivity) throws {
+        let url = try watchActivityURL(createDirectory: true)
+        let data = try JSONEncoder().encode(activity)
+        try data.write(to: url, options: .atomic)
+    }
+
+    public func loadWatchActivity() throws -> WatchActivity? {
+        let url = try watchActivityURL(createDirectory: false)
+        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        let data = try Data(contentsOf: url)
+        return try JSONDecoder().decode(WatchActivity.self, from: data)
     }
 
     // MARK: - 待发日志（JSON Lines，跨进程追加）
@@ -192,6 +208,11 @@ public struct AppGroupsStore: Sendable {
     private func watchContextURL(createDirectory: Bool) throws -> URL {
         try workoutsDirectory(create: createDirectory)
             .appendingPathComponent(Self.watchContextFileName)
+    }
+
+    private func watchActivityURL(createDirectory: Bool) throws -> URL {
+        try workoutsDirectory(create: createDirectory)
+            .appendingPathComponent(Self.watchActivityFileName)
     }
 
     // MARK: - POSIX 文件锁

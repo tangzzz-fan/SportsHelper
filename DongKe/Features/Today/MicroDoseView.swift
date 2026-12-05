@@ -11,6 +11,7 @@ struct MicroDoseView: View {
     @State private var setIndex = 1
     @State private var isResting = false
     @State private var deadline = Date()
+    @State private var phaseSeconds = 0
     @State private var now = Date()
     @State private var finished = false
     @State private var started = false
@@ -57,6 +58,11 @@ struct MicroDoseView: View {
         .onReceive(Timer.publish(every: 0.2, on: .main, in: .common).autoconnect()) { _ in
             now = Date()
             advanceIfNeeded()
+        }
+        .onDisappear {
+            // 中途关掉也要收起：否则手表会一直挂着一个走完的环。
+            guard !finished else { return }
+            WatchSyncService.shared.endMicroDose()
         }
     }
 
@@ -115,7 +121,25 @@ struct MicroDoseView: View {
 
     private func start(seconds: Int, resting: Bool) {
         isResting = resting
+        phaseSeconds = seconds
         deadline = Date().addingTimeInterval(Double(seconds))
+        broadcastToWatch()
+    }
+
+    /// 微剂量不是会话：这里只发一份只读镜像，不写 `WatchContext`，也不进账本。
+    private func broadcastToWatch() {
+        WatchSyncService.shared.send(.microDose(
+            MicroDoseMirror(
+                catalogId: dose.catalogId,
+                name: dose.name,
+                setIndex: setIndex,
+                setCount: dose.sets,
+                phase: isResting ? .rest : .working,
+                endAt: deadline,
+                totalSeconds: phaseSeconds,
+                updatedAt: Date()
+            )
+        ))
     }
 
     private func advanceIfNeeded() {
@@ -141,5 +165,6 @@ struct MicroDoseView: View {
         finished = true
         store.log(dose, seconds: elapsed, completed: true)
         LocalCounters.shared.increment(.microDoseFinished)
+        WatchSyncService.shared.endMicroDose()
     }
 }
