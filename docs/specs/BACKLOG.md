@@ -988,7 +988,7 @@ A 与 B 不冲突，也可以都做；但**先做 A**，因为依从性是因变
 
 ## 18. 通知时效性：PRD 写 P0，代码没做，能力还挂错了端
 
-状态：**暂缺**（2026-12-06，Tango 选 A：先不做）
+状态：**已完成**（2026-12-06，Tango 改选 B；实现见 `.scratch/iwatch-tickets/issues/04-urgent-notifications.md`）
 
 PRD「通知级别」一行是 P0：训练提醒与休息结束提醒采用 time-sensitive，以尽可能穿透专注模式。
 实际：`NotificationService` 两类通知都是默认级别，全仓没有 `.interruptionLevel`；
@@ -996,11 +996,14 @@ PRD「通知级别」一行是 P0：训练提醒与休息结束提醒采用 time
 （手表不排通知，只展示与处理）。2026-12-06 已从手表端删掉：它没有作用，还会让真机签名
 多一个必须去后台开的能力。
 
-要补的时候（约 30 行）：
+落地的样子：
 
-1. iOS App ID 勾 Time Sensitive Notifications，`DongKe/DongKe.entitlements` 加该键；
-2. `scheduleRestEnd` 与 `reschedule` 构造的 `UNMutableNotificationContent` 设 `.timeSensitive`；
-3. 断言落在 Core：`RestNotificationBuilder` 的 spec 带 `interruptionLevel`，单测锁住
-   「休息结束是 timeSensitive」，App 层只做映射。
+1. Core 出 `NotificationUrgency { standard, timeSensitive }`，`RestEndNotification` 与
+   `ReminderSpec` 都带 `urgency`，默认 `.timeSensitive`——断言锁在 builder 上；
+2. App 层只做映射 `urgency → UNNotificationInterruptionLevel`，两类通知共用；
+3. `DongKe/DongKe.entitlements` 加了该键（iOS 端，发送方才是需要的）；
+   **后台仍要给 `app.dongke.ios` 勾 Time Sensitive Notifications，否则真机签名过不去**。
 
-不做也可以：用户不开专注模式时，普通级别一样到点。这不是「坏了」，是「没按 PRD 做到位」。
+验证：模拟器系统库里 4 条待发请求 `InterruptionLevel` 全为 2，切后台 80 秒后
+`DeliveredNotifications.plist` 出现 1 条 `level 2`——到点与级别一起证掉。
+专注模式下的实际穿透效果仍需真机。

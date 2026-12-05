@@ -1,18 +1,42 @@
 import Foundation
 
+/// 通知的投递级别。
+///
+/// PRD「通知级别」是 P0：训练提醒与休息结束都按时效性投递，以尽量穿透专注模式。
+/// 但用户可以在系统设置里单独关掉时效性，关掉之后系统会降级成普通投递——
+/// 所以这对我们来说始终是「要求」，不是「保证」。
+public enum NotificationUrgency: Sendable, Equatable {
+    /// 普通投递。目前没有调用者：PRD 只要求下面两类提醒按时效性投递，
+    /// 且明确「出现高频提醒时不该滥用时效性」——真到那天再让新的 kind 用它。
+    case standard
+    case timeSensitive
+
+    /// App 层据此选系统级别：true → `.timeSensitive`，false → `.active`。
+    public var requestsTimeSensitiveDelivery: Bool { self == .timeSensitive }
+}
+
 public struct RestEndNotification: Equatable, Sendable {
     public var identifier: String
     public var dayIndex: Int
     public var fireAt: Date
     public var title: String
     public var body: String
+    public var urgency: NotificationUrgency
 
-    public init(identifier: String, dayIndex: Int, fireAt: Date, title: String, body: String) {
+    public init(
+        identifier: String,
+        dayIndex: Int,
+        fireAt: Date,
+        title: String,
+        body: String,
+        urgency: NotificationUrgency = .timeSensitive
+    ) {
         self.identifier = identifier
         self.dayIndex = dayIndex
         self.fireAt = fireAt
         self.title = title
         self.body = body
+        self.urgency = urgency
     }
 }
 

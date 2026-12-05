@@ -39,6 +39,56 @@ struct RestNotificationTests {
         )
         #expect(plan.dayIndex == 5)
     }
+
+    @Test("按时效性投递：PRD 把通知级别定成 P0，休息结束要尽量穿透专注模式")
+    func deliversAsTimeSensitive() {
+        let plan = RestNotificationBuilder.make(
+            dayIndex: 1,
+            sessionId: UUID(),
+            endsAt: endsAt,
+            nextTitle: "下一项 · 臀桥"
+        )
+        #expect(plan.urgency == .timeSensitive)
+    }
+}
+
+@Suite("通知级别（PRD P0）")
+struct NotificationUrgencyTests {
+    private var workoutPlan: WorkoutPlan {
+        WorkoutPlan(
+            meta: PlanMeta(
+                title: "单日",
+                goal: .generalFitness,
+                level: .beginner,
+                daysPerWeek: 1,
+                sessionMinutes: 30
+            ),
+            days: [
+                PlanDay(
+                    dayIndex: 0,
+                    weekday: .monday,
+                    isRestDay: false,
+                    title: "训练",
+                    scheduledTime: TimeOfDay(hour: 20, minute: 0),
+                    estimatedMinutes: 30,
+                    blocks: []
+                )
+            ]
+        )
+    }
+
+    @Test("训练提醒全部按时效性投递")
+    func remindersAreTimeSensitive() {
+        let specs = ReminderPlanBuilder.build(plan: workoutPlan, settings: ReminderSettings(), now: Date())
+        #expect(specs.isEmpty == false)
+        #expect(specs.allSatisfy { $0.urgency == .timeSensitive })
+    }
+
+    @Test("投递级别的语义：只有 timeSensitive 要求穿透专注模式")
+    func requestsTimeSensitiveDelivery() {
+        #expect(NotificationUrgency.timeSensitive.requestsTimeSensitiveDelivery)
+        #expect(NotificationUrgency.standard.requestsTimeSensitiveDelivery == false)
+    }
 }
 
 @Suite("通知负载")

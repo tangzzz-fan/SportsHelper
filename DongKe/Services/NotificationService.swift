@@ -1,6 +1,9 @@
 import Foundation
 import UserNotifications
+import os
 import DongKeCore
+
+private let notificationLog = Logger(subsystem: "app.dongke.ios", category: "notifications")
 
 @MainActor
 protocol RestNotificationScheduling: AnyObject {
@@ -82,6 +85,7 @@ final class NotificationService: RestNotificationScheduling {
             content.body = spec.body
             content.sound = settings.soundEnabled ? .default : nil
             content.categoryIdentifier = NotificationCategory.workout
+            content.interruptionLevel = Self.interruptionLevel(for: spec.urgency)
             content.userInfo = ReminderPayload.userInfo(
                 weekday: spec.weekday,
                 dayIndex: spec.dayIndex,
@@ -95,7 +99,7 @@ final class NotificationService: RestNotificationScheduling {
                 content: content,
                 trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
             )
-            try? await center.add(request)
+            await add(request)
         }
 
         await refreshStatus()
@@ -136,6 +140,8 @@ final class NotificationService: RestNotificationScheduling {
         content.title = spec.title
         content.body = spec.body
         content.sound = .default
+        // 不带 `workout` 分类：那个分类挂着「已开始」动作，休息中弹出会被点成开新会话。
+        content.interruptionLevel = Self.interruptionLevel(for: spec.urgency)
         content.userInfo = ReminderPayload.userInfo(dayIndex: spec.dayIndex)
 
         let request = UNNotificationRequest(
@@ -143,8 +149,25 @@ final class NotificationService: RestNotificationScheduling {
             content: content,
             trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
         )
-        try? await center.add(request)
+        await add(request)
         await refreshStatus()
+    }
+
+    /// 时效性要靠 entitlement（iOS App ID 上开 Time Sensitive Notifications）。
+    /// 没开时 `add` 会报错——过去用 `try?` 吞掉，症状是「通知就是不响」查不出原因。
+    private func add(_ request: UNNotificationRequest) async {
+        do {
+            try await center.add(request)
+        } catch {
+            notificationLog.error(
+                "通知排程失败 \(request.identifier, privacy: .public): \(String(describing: error), privacy: .public)"
+            )
+        }
+    }
+
+    /// Core 只回答「要不要时效性」，系统级别由这里翻译一次。
+    private static func interruptionLevel(for urgency: NotificationUrgency) -> UNNotificationInterruptionLevel {
+        urgency.requestsTimeSensitiveDelivery ? .timeSensitive : .active
     }
 
     private func cancelRestEndNow() async {

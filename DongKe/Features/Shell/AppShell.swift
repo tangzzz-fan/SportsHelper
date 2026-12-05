@@ -24,6 +24,9 @@ struct AppShell: View {
         #if DEBUG
         if let preview = AppShellPreview.make() {
             if let session = preview.session {
+                // 预览会话也要接上通知服务：否则 `DK_PREVIEW=rest` 的休息页永远不会排
+                // 「休息结束」，去验通知的人会得到「没响」的假结论。
+                session.restNotifications = NotificationService.shared
                 _session = State(initialValue: session)
             }
             if let tab = preview.tab {

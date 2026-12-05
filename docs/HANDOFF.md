@@ -1043,3 +1043,29 @@ dyld: Library not loaded: @rpath/DongKeCore.framework/DongKeCore
 
 **没验**：微剂量镜像在 42mm 上的排版与真机抬腕可读性；「手表在微剂量期间收到训练上下文」
 （两种活动同时来的优先级——后到的覆盖先到的，没有队列）。
+
+## 6.38 验通知时，先证「请求存在」，再谈「送达」（2026-12-06）
+
+**症状**：想验「通知到点」，`DK_PREVIEW=rest` 起休息页，等 70 秒，
+`DeliveredNotifications.plist` 一直是空的。看起来像系统不投递。
+
+**本质**：空的送达记录有两种完全不同的原因，混在一起会误导：
+
+1. **预览路径压根没排通知。** `AppShell` 的 `init` 采纳预览会话时没接
+   `restNotifications`（生产路径在 `start()` / `resumeInto()` 里接），于是
+   `syncRestNotification()` 第一行 `guard let restNotifications else { return }` 直接返回。
+   已修：预览会话也注入，与生产一致。
+2. **前台不投递是设计如此。** App 在前台时系统不把通知放进通知中心，除非 delegate 的
+   `willPresent` 返回展示选项。验送达必须先把 App 切后台。
+
+**规矩**：
+
+1. 验送达前先读 `PendingNotifications.plist`，确认那条请求真的在；不在就别看送达。
+2. 送达记录位置：`<sim>/data/Library/UserNotifications/<app-uuid>/`
+   （`DeliveredNotifications.plist` / `PendingNotifications.plist`），是 `NSKeyedArchiver`，
+   用 plistlib 解 `$objects` 里带 `NS.keys`/`NS.objects` 的字典就能拿到
+   `InterruptionLevel`（passive=0 / active=1 / timeSensitive=2 / critical=3）等字段。
+3. 切后台用 `xcrun simctl launch <device> com.apple.Preferences`，比自己按 Home 可靠。
+
+**2026-12-06 验到**：4 条待发请求 `InterruptionLevel` 全为 2（1 条 `TriggerTimeInterval≈70s`
+是休息结束）；切后台 80 秒后送达 1 条 `level 2`。专注模式下的实际穿透仍需真机。

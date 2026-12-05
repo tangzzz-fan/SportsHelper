@@ -202,6 +202,8 @@ public struct ReminderSpec: Equatable, Identifiable, Sendable {
     public var title: String
     public var body: String
     public var kind: ReminderKind
+    /// 训练提醒按时效性投递（PRD P0）。用户在系统里关掉时效性时系统会自动降级。
+    public var urgency: NotificationUrgency
 
     public init(
         id: String,
@@ -212,7 +214,8 @@ public struct ReminderSpec: Equatable, Identifiable, Sendable {
         workoutTime: TimeOfDay,
         title: String,
         body: String,
-        kind: ReminderKind = .workout
+        kind: ReminderKind = .workout,
+        urgency: NotificationUrgency = .timeSensitive
     ) {
         self.id = id
         self.weekday = weekday
@@ -223,5 +226,6 @@ public struct ReminderSpec: Equatable, Identifiable, Sendable {
         self.title = title
         self.body = body
         self.kind = kind
+        self.urgency = urgency
     }
 }
