@@ -985,3 +985,22 @@ A 与 B 不冲突，也可以都做；但**先做 A**，因为依从性是因变
 五条主线不是并列，是链：B 记准是地基（数据错了，后面流向哪里都错），D 解释与 A 回流共用一份 `TrainingReceipt`（同一份证据两个出口），C 弹性解决当天，E 演进只做减载周。顺序与 5 条待拍板决策见方案 §6、§9。
 
 **与 §16 的关系**：§16 让数据可见，本条让数据可信、可带走、可弯曲。两条不重叠；§16 先落地，本条才有输入。
+
+## 18. 通知时效性：PRD 写 P0，代码没做，能力还挂错了端
+
+状态：**暂缺**（2026-12-06，Tango 选 A：先不做）
+
+PRD「通知级别」一行是 P0：训练提醒与休息结束提醒采用 time-sensitive，以尽可能穿透专注模式。
+实际：`NotificationService` 两类通知都是默认级别，全仓没有 `.interruptionLevel`；
+而 `com.apple.developer.usernotifications.time-sensitive` 反而挂在**手表** entitlements 上
+（手表不排通知，只展示与处理）。2026-12-06 已从手表端删掉：它没有作用，还会让真机签名
+多一个必须去后台开的能力。
+
+要补的时候（约 30 行）：
+
+1. iOS App ID 勾 Time Sensitive Notifications，`DongKe/DongKe.entitlements` 加该键；
+2. `scheduleRestEnd` 与 `reschedule` 构造的 `UNMutableNotificationContent` 设 `.timeSensitive`；
+3. 断言落在 Core：`RestNotificationBuilder` 的 spec 带 `interruptionLevel`，单测锁住
+   「休息结束是 timeSensitive」，App 层只做映射。
+
+不做也可以：用户不开专注模式时，普通级别一样到点。这不是「坏了」，是「没按 PRD 做到位」。

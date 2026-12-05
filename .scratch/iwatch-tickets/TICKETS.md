@@ -20,7 +20,7 @@
 
 **交付物**：
 - [x] 新增 `DongKeWatch` target（XcodeGen：`project.yml`）
-- [x] 添加 Entitlements（AppGroups + Time Sensitive Notifications）
+- [x] 添加 Entitlements（AppGroups；Time Sensitive 2026-12-06 移至待办，手表端不需要）
 - [x] `WatchApp.swift` 入口（@main）
 - [x] `RootView.swift` 路由分发（`WatchRoute.workout(sessionId:)`）
 - [x] 确保编译通过（先不跑功能）
@@ -35,7 +35,9 @@ xcodebuild -scheme DongKeWatch -destination 'generic/platform=watchos' build
 - `DongKeCore` 改为 `platform: auto` + `supportedDestinations: [iOS, watchOS]`，一份源码出两个平台；Watch app 嵌入 iOS app 的 `Watch/` 目录（XcodeGen 自动生成 Embed Watch Content）。
 - `watchOS 11.0` / iOS 18.0；Watch 只 import SwiftUI + DongKeCore，不 import SwiftData。
 - 模拟器与设备 SDK（`CODE_SIGNING_ALLOWED=NO`）均编译通过；iOS 931 条单测仍全绿。
-- **真机签名未过**：本机无开发证书，且开发者后台未注册 `group.com.dongke.shared` 与 Time Sensitive 能力。这是 W1.5 真机验收的前置项。
+- **真机签名未过**（2026-12-05 更正：本机已有开发证书）：真正的前置是开发者后台注册
+  `group.com.dongke.shared` 并勾到两个 App ID 上。Time Sensitive 已从手表端移除、改为待办
+  （见 `docs/specs/BACKLOG.md` §18），不再阻塞真机。
 
 **设计决策**：
 - Watch App 仅 import DongKeCore + SwiftUI，不 import SwiftData
@@ -205,7 +207,7 @@ Walk through 五条人工验证场景，全部必须绿。
 - 真机：Apple Watch Series 9 或更新
 - iPhone 与 Watch 配对、App 已安装
 
-**阻塞（2026-11-24）**：本机无开发证书，开发者后台未注册 App Group / Time Sensitive；
+**阻塞（2026-12-06 更正）**：本机已有开发证书；真正缺的是后台注册 App Group（Time Sensitive 已不阻塞，见 BACKLOG §18）；
 没有 watchOS runtime，也没有配对真机。以下场景全部未验。
 
 > **2026-12-05 更正**：上面那条阻塞大部分已不成立——证书有、watchOS 27.2 runtime 有、

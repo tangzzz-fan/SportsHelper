@@ -39,11 +39,11 @@
   一份 Foundation 源码出两个平台，Watch 不再维护第二份 Core。
 - 新增 `DongKeWatch` target（watchOS 11.0）、`WatchApp.swift`、`RootView.swift`
   （`WatchRoute.workout(sessionId:)` 路由），只 import SwiftUI + DongKeCore。
-- Watch entitlements：App Group + Time Sensitive Notifications。
+- Watch entitlements：App Group。（Time Sensitive 2026-12-06 移除——手表不排通知，见 BACKLOG §18）
 - XcodeGen 自动把 `DongKeWatch.app` 嵌进 iOS app 的 `Watch/`（Embed Watch Content）。
 - 编译验证：watchOS Simulator SDK、watchOS 设备 SDK（`CODE_SIGNING_ALLOWED=NO`）均通过；
   iOS 构建与 931 条单测不受影响。
-- **未过**：真机签名。本机无开发证书，且开发者后台未注册 App Group / Time Sensitive。
+- **未过**：真机签名。2026-12-05 更正：本机已有开发证书；真正缺的是后台注册 App Group。
 
 ### W1.2a：WatchContext 传输与本地快照
 - `DongKeCore/Watch/WatchContext.swift`：`checkpoint` + 当天标题 + 动作展示表
@@ -164,12 +164,13 @@ W2.3 上线时 `flush` 写的是「send 没抛错就从 outbox 删」，等于�
 > **2026-12-05 更正**：下面第 3、4 条已经过期——本机有开发证书
 > （`Apple Development: zhenzhi Tang`），watchOS 27.2 runtime 已装，
 > 46mm / 42mm 两台手表模拟器都配对好了，Watch App 已在模拟器实跑。
-> 真正还缺的只有：**开发者后台注册 App Group / Time Sensitive**（第 1、2 条）
+> 真正还缺的只有：**开发者后台注册 App Group**（第 1 条；Time Sensitive 已改为待办，见 BACKLOG §18）
 > 与**一台实体 Apple Watch**。另外 W1.1 起 Watch App 一直启动不了（rpath），
 > 2026-12-05 才修好——见 `.scratch/findings/2026-12-05-watch-app-rpath-and-stale-blockers.md`。
 
 1. Apple Developer 后台为 `app.dongke.ios` 与 `app.dongke.ios.watchkitapp` 注册 App Group `group.com.dongke.shared`。
-2. Watch App ID 开启 Time Sensitive Notifications capability。
+2. ~~Watch App ID 开启 Time Sensitive Notifications capability~~ —— **不需要**：该能力授权的是发送方，
+   本项目手表不排通知（2026-12-06 已从手表 entitlements 移除，改为待办 BACKLOG §18）。
 3. ~~本机安装开发证书~~ —— **已有**（`security find-identity -v -p codesigning` 可见）。
 4. ~~配对 Apple Watch Series 9+ 或安装 watchOS runtime~~ —— **已有**：
    `watchOS 27.2` runtime，`simctl list pairs` 里 46mm/42mm 均已配对。

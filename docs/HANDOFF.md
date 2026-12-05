@@ -943,7 +943,7 @@ xcodebuild -project DongKe.xcodeproj -scheme DongKeWatch \
 
 **调试钩子**：`DK_WATCH_DEMO_REST=1`（Watch 启动环境变量）直接起 90 秒休息，用于截图/走查。
 
-**未验证**：两端配对后的真实收发、后台定时 flush、W1.2 通知深链。真机前置：开发者后台注册 App Group 与 Time Sensitive、本机开发证书、配对 Apple Watch（或安装 watchOS simulator runtime）。任务清单与真机验收项见 `.scratch/iwatch-tickets/PHASE2-PROGRESS.md`；后台逐项操作与报错对照见 `docs/IWATCH-DEVICE-SETUP.md`。
+**未验证**：两端配对后的真实收发、后台定时 flush、W1.2 通知深链。真机前置：开发者后台注册 App Group（Time Sensitive 不阻塞，见 BACKLOG §18）、配对 Apple Watch。任务清单与真机验收项见 `.scratch/iwatch-tickets/PHASE2-PROGRESS.md`；后台逐项操作与报错对照见 `docs/IWATCH-DEVICE-SETUP.md`。
 
 ## 6.35 Watch 日志要能自己长出会话（2026-12-05）
 

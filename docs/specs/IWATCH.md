@@ -310,17 +310,25 @@ let merged = Dictionary(grouping: local + remote, by: key)
 ### WatchKit Entitlements
 
 ```
-com.apple.developer.homekit
-com.apple.developer.usernotifications.time-sensitive
-com.apple.security.application-groups    ← AppGroups
+com.apple.security.application-groups    ← AppGroups（唯一能力）
 ```
+
+2026-12-06 修正：原表里的 `com.apple.developer.usernotifications.time-sensitive` 已从手表端删除。
+这个能力授权的是「**发送方**把通知标成时效性」，而本项目排通知的是 iPhone；手表只负责
+展示与处理，不需要它。要按 PRD 的 P0 实现时效性（见 `docs/PRD.md` 通知级别一行），
+能力应加在 **iOS** App ID 上，并在通知内容里设 `.interruptionLevel = .timeSensitive`。
+`homekit` 一行从来没有用过，也从表里去掉了。
 
 ### Info.plist
 
 ```xml
-<key>WKAppBundleIdentifier</key>
-<string>com.dongke.watch</string>
+<key>WKCompanionAppBundleIdentifier</key>
+<string>app.dongke.ios</string>
 ```
+
+2026-12-06 修正：原写 `WKAppBundleIdentifier com.dongke.watch`，与实际不符——工程走
+`GENERATE_INFOPLIST_FILE`，`project.yml` 里设的是 `INFOPLIST_KEY_WKApplication=YES`
+与 `INFOPLIST_KEY_WKCompanionAppBundleIdentifier=app.dongke.ios`。
 
 ### 权限请求
 

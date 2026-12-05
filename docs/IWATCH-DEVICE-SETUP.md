@@ -44,23 +44,26 @@
 
 改完点 **Save**，等 1–2 分钟生效（新能力不会立刻出现在已下载的描述文件里）。
 
-### 1.3 Time Sensitive —— 这里有个需要你拍板的岔路
+### 1.3 Time Sensitive —— 已按 A 处理，但它和 PRD 的 P0 冲突
 
-`DongKeWatch/DongKeWatch.entitlements` 里现在写着
-`com.apple.developer.usernotifications.time-sensitive`，但：
+**现状（2026-12-06）**：`DongKeWatch/DongKeWatch.entitlements` 里的
+`com.apple.developer.usernotifications.time-sensitive` 已删。理由是它挂错了端：
+这个能力授权的是「**发送方**把通知标成时效性」，而本项目排通知的是 iPhone
+（`NotificationService`），手表只负责展示与处理；而且全仓没有一处设过
+`content.interruptionLevel`。
 
-- 全仓**没有任何一处**设置 `content.interruptionLevel = .timeSensitive`；
-- 真正排通知的是 **iPhone**（`NotificationService`），不是手表；
-- 这个能力的作用是「允许 App 发**发送方**设定为时效性的通知」，所以现在挂错了端。
+**但 `docs/PRD.md` 的「通知级别」一行是 P0**：训练提醒与休息结束提醒**采用
+time-sensitive**，以尽可能穿透专注模式。所以这一步等于那条 P0 暂时没做。
 
-两个选择，选一个：
+两条路，后台要不要开能力取决于你选哪条：
 
 | 选 | 后台要做的 | 代码要做的（我可以写） |
 |---|---|---|
-| **A. 先不要这能力**（推荐，最小） | 什么都不用开 | 删掉 watch entitlements 里那两行＋`true` |
-| **B. 要让休息结束提醒穿透专注模式** | 给 **`app.dongke.ios`** 勾 **Time Sensitive Notifications** | 休息结束那一条设 `.timeSensitive`；watch 那两行删掉 |
+| **A. 接受这条 P0 暂缺**（当前） | 什么都不用开 | 无；已在 `docs/specs/BACKLOG.md` 记账 |
+| **B. 按 PRD 补上** | 给 **`app.dongke.ios`** 勾 **Time Sensitive Notifications** | 两类通知设 `.timeSensitive`，watch 端保持不加；约 30 行 + 1 条单测 |
 
-A 是「去掉一个假配置」，B 是「补一个真功能」。不确定就选 A，将来要了再走 B，成本一样。
+B 只在你想让「组间休息结束」在专注模式下也能提醒时才值得；如果你平时不开专注模式，
+A 完全够用，将来要了再走 B，成本一样。
 
 ---
 
