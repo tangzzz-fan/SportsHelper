@@ -26,7 +26,7 @@
 |---|---|---|
 | 8 | 点「+15 秒」延长 | 模拟器是 headless（`Simulator.app` 未运行），没有触控注入通道；`simctl` 不提供 tap。运算本身由 `RestProgressTests.extendGrowsTotal` 覆盖，**但按钮命中区与点击链没验** |
 | 9 | 点「完成本组」跳过休息 | 同上 |
-| 10 | 通知到点 ±5 秒、点通知进入 App | 需要通知权限 + 提醒排程 + 手机镜像到手表；头戴式模拟器无法走完整链路 |
+| 10 | 通知到点 ±5 秒、点通知进入 App | **只能证一半**（2026-12-06 补试）：`DK_REQUEST_PROVISIONAL=1` + `DK_PREVIEW=rest` 能把排程写进系统（日志 `Got 3 pending notification`，`PendingNotifications.plist` 被改写），但 `DeliveredNotifications.plist` 在前后台两种等法下都是空的——分不清「前台丢弃」与「授权没拿到」，见 `.scratch/findings/2026-12-06-notification-delivery-cannot-be-verified-headless.md` |
 | 11 | VoiceOver 读出「第 1 组，共 4 组，目标 12 次」与每 10 秒播报 | 需要开 VoiceOver 并听音频，模拟器没有音频回采 |
 | 12 | 触觉时机 | 模拟器无触觉 |
 
