@@ -99,6 +99,10 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: 动刻
         # App Group 与 iPhone 同组；Time Sensitive 通知能力见 W1.2。
         CODE_SIGN_ENTITLEMENTS: DongKeWatch/DongKeWatch.entitlements
+        # 少了 /Frameworks 这一段，App 能编、装上却启动就崩：
+        # dyld 会去 App 根目录找 DongKeCore.framework，报 Library not loaded。
+        # Xcode 在这台机器的 watchOS 上没有给默认值，必须显式写。
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
   DongKeCoreTests:
     type: bundle.unit-test
     platform: iOS

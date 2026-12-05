@@ -87,6 +87,16 @@ final class WatchWorkoutSession {
         Int(RestTimerStateMachine.remaining(restState, now: now).rounded(.up))
     }
 
+    /// 环形进度画多少弧。分母含「+15 秒」加出来的时间，所以加时是往回长一截。
+    var restProgress: Double {
+        RestTimerStateMachine.progress(restState, now: now)
+    }
+
+    /// 只剩最后 10 秒就转提醒色。不闪烁、不抖动——抬腕看表时闪动只会更难读。
+    var isFinalStretch: Bool {
+        isResting && remainingSeconds <= 10
+    }
+
     func resolvedStepIndex(in context: WatchContext) -> Int {
         guard context.checkpoint.sessionId == contextSessionId else {
             return context.checkpoint.stepIndex

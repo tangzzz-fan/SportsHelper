@@ -88,4 +88,21 @@ public enum RestTimerStateMachine {
             return 0
         }
     }
+
+    /// 环形进度要画多少弧：剩余 / 整段，0…1。
+    ///
+    /// 分母是「这一段休息最长到过多少」——`extend` 会把 `totalSeconds` 一起加上，
+    /// 所以点「+15 秒」时环是往回长一截，而不是顶到满圈。
+    public static func progress(_ state: RestState, now: Date) -> Double {
+        let total: Int
+        switch state {
+        case .running(_, let totalSeconds), .paused(_, let totalSeconds),
+             .finished(let totalSeconds):
+            total = totalSeconds
+        case .idle:
+            return 0
+        }
+        guard total > 0 else { return 0 }
+        return min(1, max(0, remaining(state, now: now) / Double(total)))
+    }
 }

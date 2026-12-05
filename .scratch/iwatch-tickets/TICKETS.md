@@ -156,6 +156,11 @@ Watch 侧倒计时显示与状态管理，复用 iPhone 侧的 `RestTimerStateMa
 **未做（与 IWATCH.md 交付清单的偏差）**：`IWATCH.md` §13 写「倒计时环形进度」，
 当前是文本倒计时；§4 的界面草图本身没有环。要么补环，要么改交付清单，别两边都挂着。
 
+**2026-12-05 已补环**：满屏环方案（环贴边、秒数在环内、按钮压环底），
+最后 10 秒转暖橙；46mm 与 42mm 模拟器实跑过。设计取舍与偏差见
+`.scratch/iwatch-tickets/issues/02-rest-ring.md`。**同时发现 Watch App 从来没能启动**
+（rpath 缺 `/Frameworks`），见 `.scratch/findings/2026-12-05-watch-app-rpath-and-stale-blockers.md`。
+
 ---
 
 ### 📋 TICKET-W1.4：训练页基础布局

@@ -927,6 +927,9 @@ App Group 里的三件东西与本机 SwiftData 的分工见 `docs/specs/IWATCH-
 
 1. SwiftData 的 `ModelConfiguration()` 默认 `groupContainer: .automatic`，一加 App Group 就把整库搬走；必须 `.none`（§6.33）。
 2. Watch 的本地休息只在上下文 `updatedAt` 变化时被覆盖，否则「+15 秒」会被旧上下文抹掉。
+3. **Watch App 的 `LD_RUNPATH_SEARCH_PATHS` 必须显式写 `@executable_path/Frameworks`。**
+   project.yml 里不写，Xcode 在这台机器的 watchOS target 上不会补默认值：App 能编、
+   `simctl launch` 还返回 PID，但 dyld 找不到 `DongKeCore` 直接崩回表盘。见 §6.36。
 
 **编译验证**：
 
@@ -969,3 +972,33 @@ iPhone 侧就只有 `SetLog`、没有会话事实。这不是边缘路径。
 一次灌满 outbox 验的是一条不存在的路径。
 
 全量单测 1018 条（`SessionRecoveryTests` 11 条）。
+
+## 6.36 「能编译」不是「能启动」（2026-12-05）
+
+**症状**：`xcodebuild -scheme DongKeWatch build` 成功，`simctl install` 成功，
+`simctl launch` 还返回了 PID，但屏幕上还是表盘。
+
+**本质**：主程序 rpath 只有 `@executable_path`，没有 `@executable_path/Frameworks`。
+`DongKeCore.framework` 的 install name 是 `@rpath/DongKeCore.framework/DongKeCore`，
+dyld 于是去 App 根目录找框架，而它躺在 `App/Frameworks/` 下：
+
+```
+dyld: Library not loaded: @rpath/DongKeCore.framework/DongKeCore
+```
+
+**规矩**：
+
+1. 加可执行 target 后，第一条命令是 `simctl install` + `simctl launch --console-pty` + 截图，
+   不是 `build`。**PID 存在不等于启动成功。**
+2. watchOS target 必须在 `project.yml` 里写 `LD_RUNPATH_SEARCH_PATHS`（iOS 侧有默认值，
+   会掩盖这个缺口）。
+3. 环境前置要现查，别沿文档旧结论：
+   `xcrun simctl list runtimes`（有没有 watchOS）、`xcrun simctl list pairs`（配对）、
+   `security find-identity -v -p codesigning`（证书）。2026-12-05 时这三项全都齐了，
+   而 tickets 里写的还是「本机没有 runtime / 没有证书」。
+
+**当前可用的走查环境**：watchOS 27.2 runtime；`Apple Watch Series 12 (46mm)`
+（`EBAB9F31-…`，与 iPhone 18 Pro Max 配对）与 `Series 12 (42mm)`（`CB664EFD-…`）。
+手表侧的 `watch-context.json` 可以直接拷进它的 App Group 容器喂给 App
+（`simctl get_app_container <watch-udid> app.dongke.ios.watchkitapp group.com.dongke.shared`），
+用来单独截某一页，不必等配对发送。

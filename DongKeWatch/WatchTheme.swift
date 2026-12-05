@@ -8,4 +8,8 @@ import SwiftUI
 /// `Theme.tintDark` 一致，深色表盘上够亮。
 enum WatchTheme {
     static let accent = Color(red: 52 / 255, green: 179 / 255, blue: 154 / 255)
+
+    /// 休息只剩最后 10 秒时的提醒色。用系统橙而不是纯红：
+    /// 红在黑底上会读成「出错了」，这里只是「快该起来了」。
+    static let warning = Color(red: 1, green: 159 / 255, blue: 10 / 255)
 }

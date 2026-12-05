@@ -161,10 +161,18 @@ W2.3 上线时 `flush` 写的是「send 没抛错就从 outbox 删」，等于�
 
 ## 📱 真机验收前置（W1.5 / W2.7 共用）
 
+> **2026-12-05 更正**：下面第 3、4 条已经过期——本机有开发证书
+> （`Apple Development: zhenzhi Tang`），watchOS 27.2 runtime 已装，
+> 46mm / 42mm 两台手表模拟器都配对好了，Watch App 已在模拟器实跑。
+> 真正还缺的只有：**开发者后台注册 App Group / Time Sensitive**（第 1、2 条）
+> 与**一台实体 Apple Watch**。另外 W1.1 起 Watch App 一直启动不了（rpath），
+> 2026-12-05 才修好——见 `.scratch/findings/2026-12-05-watch-app-rpath-and-stale-blockers.md`。
+
 1. Apple Developer 后台为 `app.dongke.ios` 与 `app.dongke.ios.watchkitapp` 注册 App Group `group.com.dongke.shared`。
 2. Watch App ID 开启 Time Sensitive Notifications capability。
-3. 本机安装开发证书（当前无证书），或配置自动签名可用的 Apple ID。
-4. 配对 Apple Watch Series 9+（或安装 watchOS 27.2 simulator runtime）。
+3. ~~本机安装开发证书~~ —— **已有**（`security find-identity -v -p codesigning` 可见）。
+4. ~~配对 Apple Watch Series 9+ 或安装 watchOS runtime~~ —— **已有**：
+   `watchOS 27.2` runtime，`simctl list pairs` 里 46mm/42mm 均已配对。
 5. 编译/安装：
 
 ```bash

@@ -198,6 +198,7 @@
 		878DC0E62C5993FE39311D52 /* ExerciseNounTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E26A133B3A13BA93DBA66D /* ExerciseNounTests.swift */; };
 		8A2B579EE7A006EB45C90093 /* LoadText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9507DF4E9F57E5B1329B7C10 /* LoadText.swift */; };
 		8A761B270DE386006FA8C786 /* PlanDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE6A1F4AD7591AD6983C576 /* PlanDraft.swift */; };
+		8A9258A8277CD950C94A8134 /* RestProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF590F14A755ADC8C4C1B41E /* RestProgressTests.swift */; };
 		8AC1CBE8BF1940F4ECA76770 /* WatchIntentSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E022DF8630F96FA82939F81 /* WatchIntentSender.swift */; };
 		8ACCC6640A22A6C0A5C02011 /* PlanJSONExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C2A8EFCBCE9FBA6E77CABA /* PlanJSONExtractor.swift */; };
 		8BE4CC139A54B1CABC9C66B8 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7586B4E6B3CEFE75F71141 /* OnboardingView.swift */; };
@@ -702,6 +703,7 @@
 		BDF387A545E2EA53EC10AC76 /* AISettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISettingsStore.swift; sourceTree = "<group>"; };
 		BED05AD05035D57A69C23F0E /* SetTimerStateMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetTimerStateMachineTests.swift; sourceTree = "<group>"; };
 		BEDB90916394C95BA2F38EEC /* DoseAdjustment+Progression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DoseAdjustment+Progression.swift"; sourceTree = "<group>"; };
+		BF590F14A755ADC8C4C1B41E /* RestProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestProgressTests.swift; sourceTree = "<group>"; };
 		BF7D6D2A01E591F53D074CF0 /* AIEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIEndpoint.swift; sourceTree = "<group>"; };
 		BFEE9131C4D93D2F91008CDD /* PlanSchemaJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanSchemaJSON.swift; sourceTree = "<group>"; };
 		C23CB30472A893A7C9508EFA /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
@@ -1388,6 +1390,7 @@
 				102F550CF1AA854CF2A097D6 /* ReminderHealthTests.swift */,
 				3D32AA1C6373255B8613CA83 /* ReminderNudgeTests.swift */,
 				821E0A91BCE94A72DB17773E /* ReminderTriggerTests.swift */,
+				BF590F14A755ADC8C4C1B41E /* RestProgressTests.swift */,
 				1D43D2CF4884DAE792BAAFD5 /* RestTimerStateMachineTests.swift */,
 				1370BBFA4E13755BEA79200F /* ResumePromptTests.swift */,
 				B0CD8141C98DF5434EAC9C39 /* SessionCompressorTests.swift */,
@@ -1804,6 +1807,7 @@
 				31234E55FA971E4396F49A1A /* ReminderHealthTests.swift in Sources */,
 				DF73069243D8154AEB247996 /* ReminderNudgeTests.swift in Sources */,
 				4185758B7014D2F8F74A9828 /* ReminderTriggerTests.swift in Sources */,
+				8A9258A8277CD950C94A8134 /* RestProgressTests.swift in Sources */,
 				468DBB22E7F0F320E2D20A62 /* RestTimerStateMachineTests.swift in Sources */,
 				9B1E1EDBED09EEA3BED8B964 /* ResumePromptTests.swift in Sources */,
 				B629C721060C649035E12FC0 /* SessionCompressorTests.swift in Sources */,
@@ -2208,6 +2212,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "动刻";
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = app.dongke.ios;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = app.dongke.ios.watchkitapp;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -2288,6 +2293,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "动刻";
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = app.dongke.ios;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = app.dongke.ios.watchkitapp;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;

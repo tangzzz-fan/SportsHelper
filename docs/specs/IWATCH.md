@@ -420,7 +420,7 @@ DongKeWatchTests/（Watch target 中）
 
 - [x] `DongKeWatch` target 新建（2026-11-24；模拟器/设备 SDK 编译通过，真机签名待注册能力）
 - [ ] 通知处理 + Deep link（W1.2 未开工；载荷改用 dayIndex + planRevision）
-- [ ] 倒计时环形进度显示（当前是文本倒计时；环形未做，见 TICKETS W1.3 偏差）
+- [x] 倒计时环形进度显示（2026-12-05：满屏环方案，46mm / 42mm 模拟器实跑过；见 `TICKETS.md` W1.3 与 `.scratch/iwatch-tickets/issues/02-rest-ring.md`）
 - [ ] 真机验证清单 5 条全绿（阻塞：证书 / 后台 capability / 配对设备）
 - [x] `WatchContext` 数据流打通（W1.2a 代码完成；真实配对收发待真机）
 
