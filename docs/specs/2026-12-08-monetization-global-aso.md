@@ -1,7 +1,7 @@
 # 动刻（DongKe）商业化、双语出海与 ASO 改造方案
 
 > **日期**：2026-12-08 ｜ **分支**：`feat/monetization-global-aso`（基于 `develop@7d9a8c6`）  
-> **状态**：待拍板 §8 的 7 条口径；拍板前不写业务代码（遵循 `AGENTS.md` §5）  
+> **状态**：§8 的 7 条口径已于 2026-12-09 按推荐值放行（见 §8「拍板记录」），票 01 已落地，票 02 起按此施工  
 > **上游依据**：`Re-Init/01-程序员-iOS全栈/07-DongKe-ASO与变现改造方案.md`、`docs/FROZEN-BASELINE.md`、`docs/APPSTORE.md`、`docs/RELEASE.md`、`docs/specs/IWATCH.md`、`docs/adr/0001..0007`  
 > **本地票池**：`.scratch/monetization-global-aso/README.md`（`issues/01..09`）
 
@@ -90,9 +90,9 @@ M2 中英双语出海（en-US + zh-Hans 全链路）  ──┘
 DongKeCore/Monetization/              # 纯 Foundation + Observation，零 StoreKit / SwiftUI 依赖，100% 单测覆盖
 ├── ProTier.swift                     # enum ProTier: free | pro(source: subscription | lifetime)
 ├── ProFeature.swift                  # enum ProFeature: unlimitedImport | watchSync | trainingReceipt | autoDeload
-├── FreeQuotaPolicy.swift             # 纯函数配额判定：FreeUsageSnapshot + ProFeature + ProTier → GateDecision(.allowed | .paywall(reason:))
+├── FreeQuotaPolicy.swift             # 纯函数配额判定：FreeUsageSnapshot + ProFeature + ProTier → GateDecision(.allowed(remainingFree:) | .requiresPro(ProFeature))
 ├── ProProductID.swift                # 商品 ID 常量、方案展示排序、年订折扣计算（纯函数）
-└── PaywallCopy.swift                 # 付费墙利益点与门禁说明的结构化描述符（便于双语与单测验证）
+└── PaywallCopy.swift                 # 付费墙利益点与门禁说明的结构化描述符（便于双语与单测验证；随票 03 落地）
 
 DongKeCore/Ports/
 └── EntitlementProviding.swift        # 协议：tier / products / purchase(_:) / restore()（供业务层与测试注入 stub）
@@ -310,3 +310,19 @@ public enum FreeQuotaPolicy {
    - **推荐**：用 Cloudflare Pages 或 GitHub Pages 免费托管 `docs/appstore/`（补齐 `en` 版与订阅条款页）；需你提供最终对外展示的**联系邮箱**与**版权主体名**（个人英文拼音或品牌名）。
 7. **D7｜App 名称（中国区）是否从 `动刻` 扩展为含 ASO 词的名称**：
    - **推荐**：应用桌面图标名（`CFBundleDisplayName`）保持短小精悍的 **`动刻` / `DongKe`**，App Store 商店名称改为 **`动刻 - AI运动计划与居家健身计时`** / **`DongKe: AI Workout Plan Timer`**，兼顾品牌质感与自然搜索流量。
+
+### 拍板记录（2026-12-09）
+
+Tango 指令「开始做 1.2.0 的票」，按 §8 **七条推荐值**放行，不再逐条确认：
+
+| 决策 | 生效口径 | 落地位置 |
+| :--- | :--- | :--- |
+| D1 | 先上 174 个海外区，中国区等 ICP 备案获批后再勾选 | 票 08（人） |
+| D2 | 1.1.0 折进 1.2.0，一次发版；M1 + M2 合并 | 票 05 / 06 排期 |
+| D3 | 美区 \$29.99 年 / \$4.99 月 / \$49.99 终身；国区 ¥68 / ¥12 / ¥98；免费 2 次导入 + 3 次 Watch 同步 + 1 次回执复制 | 票 01 常量（已落地） |
+| D4 | `ai-defaults.json` 保持空 Key，走纯 BYOK + 粘贴导入，同步删掉 APPSTORE「已内置 DeepSeek」表述 | 票 07 |
+| D5 | Watch 第 4 次会话起提示升级，Watch 端不接支付 | 票 04 |
+| D6 | 待提供对外联系邮箱与版权主体名后托管 `docs/appstore/` | 票 07 / 08（人） |
+| D7 | 桌面名 `动刻` / `DongKe`，商店名带 ASO 词 | 票 08（人） |
+
+若要改配额或价格，改 `FreeQuotaPolicy.maxFree*` 三个常量与 `ProProductID` 的 SKU 字符串，并把对应单测一起改；改价不改代码（价格由 `Product.displayPrice` 动态读取）。
