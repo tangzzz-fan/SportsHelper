@@ -6,19 +6,20 @@ public enum PlanImportService {
     public static func parse(
         _ text: String,
         memory: AliasMemory = .empty,
-        exercises: UserExerciseCatalog = .empty
+        exercises: UserExerciseCatalog = .empty,
+        language: CoreLanguage = .zhHans
     ) -> ParsedPlanDraft {
-        normalized(parseRaw(text, memory: memory, exercises: exercises))
+        normalized(parseRaw(text, memory: memory, exercises: exercises), language: language)
     }
 
-    private static func normalized(_ draft: ParsedPlanDraft) -> ParsedPlanDraft {
+    private static func normalized(_ draft: ParsedPlanDraft, language: CoreLanguage) -> ParsedPlanDraft {
         guard let plan = draft.plan else { return draft }
         var fixed = draft
-        fixed.plan = renamed(plan)
+        fixed.plan = renamed(plan, language: language)
         return fixed
     }
 
-    private static func renamed(_ plan: WorkoutPlan) -> WorkoutPlan {
+    private static func renamed(_ plan: WorkoutPlan, language: CoreLanguage) -> WorkoutPlan {
         var copy = plan
         copy.days = plan.days.map { day in
             var fixedDay = day
@@ -27,7 +28,8 @@ public enum PlanImportService {
                 fixedBlock.items = block.items.map { item in
                     guard let entry = ExerciseLibrary.entry(for: item.catalogId) else { return item }
                     var fixedItem = item
-                    fixedItem.name = entry.name
+                    // 按导入者的语言命名：英文用户粘 `Squat 4x12` 不该被改写成「深蹲」。
+                    fixedItem.name = entry.name(in: language)
                     return fixedItem
                 }
                 return fixedBlock

@@ -168,10 +168,17 @@ public enum DraftTableAdapter {
         var value: Int?
         var targetType: SetTargetType?
         if let repsText = cell(repsIndex), let reps = number(in: repsText) {
-            value = reps
-            targetType = .reps
-            if repsText.contains("-") || repsText.contains("–") || repsText.contains("~") {
-                assumptions.append("写的是 \(repsText) 次，按 \(reps) 算")
+            // 「Reps」列里写「45 sec」不是笔误：英文方案常把次数与时长并成一列，
+            // 一律当次数会把平板支撑练成做 45 个。
+            if durationInText(repsText) {
+                value = reps
+                targetType = .durationSec
+            } else {
+                value = reps
+                targetType = .reps
+                if repsText.contains("-") || repsText.contains("–") || repsText.contains("~") {
+                    assumptions.append("写的是 \(repsText) 次，按 \(reps) 算")
+                }
             }
         } else if let durationText = cell(durationIndex), let seconds = seconds(in: durationText) {
             value = seconds
@@ -208,6 +215,14 @@ public enum DraftTableAdapter {
     private static func number(in text: String) -> Int? {
         guard let match = DraftLineScanner.firstMatch(in: text, pattern: "[0-9]+") else { return nil }
         return Int(String(text[match.range]))
+    }
+
+    private static func durationInText(_ text: String) -> Bool {
+        let lowered = text.lowercased()
+        if lowered.contains("秒") || lowered.contains("sec") || lowered.contains("min") || lowered.contains("分钟") {
+            return true
+        }
+        return lowered.range(of: "(^|[^a-z])s([^a-z]|$)", options: .regularExpression) != nil
     }
 
     private static func seconds(in text: String) -> Int? {

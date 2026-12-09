@@ -13,7 +13,22 @@ extension DraftLineScanner {
         let perSide = containsAny(working.lowercased(), ["每侧", "单侧", "each side", "per side", "each leg", "单腿"])
         let origin = working
 
-        if let match = firstMatch(in: working, pattern: "(?:休息|组间|间隔|rest)\\s*[:：]?\\s*(\\d+(?:\\.\\d+)?)\\s*(分钟|min|分|秒|s|sec)?"),
+        // 英文习惯把休息写在数字前面：「90s rest」「(60s rest)」。先认这种，
+        // 否则整串落到「rest 后面才是数字」的规则里，休息时长永远是默认 60 秒。
+        if let match = firstMatch(
+            in: working,
+            pattern: "(?i)(\\d+(?:\\.\\d+)?)\\s*(分钟|minutes?|mins?|秒|seconds?|secs?|s)\\s*(?:rest|break|interval|休息|组间)"
+        ),
+           let amount = Double(match.groups[0]) {
+            let unit = match.groups.count > 1 ? match.groups[1].lowercased() : ""
+            rest = unit.hasPrefix("分") || unit.hasPrefix("min")
+                ? Int((amount * 60).rounded())
+                : Int(amount.rounded())
+            working.removeSubrange(match.range)
+        }
+
+        if rest == nil,
+           let match = firstMatch(in: working, pattern: "(?:休息|组间|间隔|rest)\\s*[:：]?\\s*(\\d+(?:\\.\\d+)?)\\s*(分钟|min|分|秒|s|sec)?"),
            let amount = Double(match.groups[0]) {
             let unit = match.groups.count > 1 ? match.groups[1].lowercased() : ""
             rest = (unit == "分钟" || unit == "min" || unit == "分")
@@ -53,7 +68,7 @@ extension DraftLineScanner {
         }
 
         if sets == nil,
-           let match = firstMatch(in: working, pattern: "(?i)(\\d+)\\s*(?:组|sets?|series)"),
+           let match = firstMatch(in: working, pattern: "(?i)(\\d+)\\s*(?:组|sets?|series)\\s*(?:of\\s+)?"),
            let parsed = Int(match.groups[0]) {
             sets = parsed
             working.removeSubrange(match.range)
@@ -89,6 +104,20 @@ extension DraftLineScanner {
            let parsed = Double(match.groups[0]) {
             value = Int((parsed * 60).rounded())
             targetType = .durationSec
+            working.removeSubrange(match.range)
+        }
+
+        // 写了组数却把次数写成裸数字：「3 sets of 10」被移除 sets 之后只剩「10」。
+        // 只在这时兜底，且排除重量/百分比这类后缀，避免把「5kg」当成次数。
+        if value == nil,
+           sets != nil,
+           let match = firstMatch(
+               in: working,
+               pattern: "(?<![\\d.])(\\d{1,4})(?!\\s*(?:kg|lbs?|%|min|s|sec)[a-z]*)"
+           ),
+           let parsed = Int(match.groups[0]) {
+            value = parsed
+            targetType = .reps
             working.removeSubrange(match.range)
         }
 
