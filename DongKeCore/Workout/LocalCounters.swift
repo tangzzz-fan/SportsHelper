@@ -12,6 +12,10 @@ public enum LocalCounter: String, CaseIterable, Sendable {
     case checkpointExpired
     case loadRecorded
     case recordAtWeight
+    case paywallShown
+    case paywallDismissed
+    case purchaseSucceeded
+    case restoreTapped
 
     public var key: String { "dk.counter.\(rawValue)" }
 
@@ -28,6 +32,10 @@ public enum LocalCounter: String, CaseIterable, Sendable {
         case .checkpointExpired: "断点 · 过期"
         case .loadRecorded: "记下重量"
         case .recordAtWeight: "分重量破纪录"
+        case .paywallShown: "付费墙 · 展示"
+        case .paywallDismissed: "付费墙 · 关闭"
+        case .purchaseSucceeded: "购买 · 成功"
+        case .restoreTapped: "恢复购买 · 点击"
         }
     }
 }
