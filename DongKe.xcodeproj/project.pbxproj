@@ -18,6 +18,7 @@
 		0735F2CADC0BE5E3E1D060DC /* AIPlanInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 099FB584AA3D573A00D50258 /* AIPlanInterpreter.swift */; };
 		075965F5BDB12590FCA1BFFA /* ProposalMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10F246A23DB6C7CD5CBAB9B /* ProposalMemory.swift */; };
 		08640E78C3F1C4AFDD65D845 /* PlanGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168C6D3E33852EFB889A046D /* PlanGenerator.swift */; };
+		098D880BA937986C37ADFFAA /* EnglishCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CF27447844037D5B74B2C7C /* EnglishCopyTests.swift */; };
 		0A023CE8300460188E144118 /* NotificationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07835A2181449460CC9EC8AB /* NotificationPlanTests.swift */; };
 		0B48053DB700C3CA2877A976 /* AIDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9704C745911EB637CE7655A4 /* AIDefaults.swift */; };
 		0BF68397448AA01C7529030A /* PlanValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2A2581E972C723D503D94E /* PlanValidator.swift */; };
@@ -726,6 +727,7 @@
 		9AA5228A9C1321DD156F6749 /* ExerciseMergeMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseMergeMap.swift; sourceTree = "<group>"; };
 		9B19F978971C4BF449F7A3DC /* WeeklyScheduleGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyScheduleGeneratorTests.swift; sourceTree = "<group>"; };
 		9C764915DEF9F0AFAF97781E /* LoadAdjustSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadAdjustSheet.swift; sourceTree = "<group>"; };
+		9CF27447844037D5B74B2C7C /* EnglishCopyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishCopyTests.swift; sourceTree = "<group>"; };
 		9D0C5FD5DA16C88099E70F2B /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		9D7D1AE5857538E37B133809 /* ConfusableNounTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfusableNounTests.swift; sourceTree = "<group>"; };
 		9F272B540CED7D51A8C54DB9 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
@@ -1497,6 +1499,7 @@
 				94E557F93442D77AA1593C8B /* DoseReportTests.swift */,
 				930FFA9FD566FF041238DE01 /* DoseReserveTests.swift */,
 				361A74D9C66BE56BD904E0E0 /* DoseRulesTests.swift */,
+				9CF27447844037D5B74B2C7C /* EnglishCopyTests.swift */,
 				5AD85468D68A38AF8E96DD98 /* EnglishSpeechTests.swift */,
 				940E71F9A6B35B416DBC7DF0 /* EntitlementEvaluatorTests.swift */,
 				D9784B1F95EBFA597F7DAC94 /* ExerciseLibraryTests.swift */,
@@ -1972,6 +1975,7 @@
 				A1AD88B707CFD751C30608DD /* DoseReportTests.swift in Sources */,
 				8109FCC603664487679CD181 /* DoseReserveTests.swift in Sources */,
 				4A98A9F971D5AA63706090CC /* DoseRulesTests.swift in Sources */,
+				098D880BA937986C37ADFFAA /* EnglishCopyTests.swift in Sources */,
 				3233F6A44DA759FDA3A740F7 /* EnglishSpeechTests.swift in Sources */,
 				2407C4F0E3CA2916E2E9C624 /* EntitlementEvaluatorTests.swift in Sources */,
 				BFE77BF1E9D0DB45C51360C9 /* ExerciseLibraryTests.swift in Sources */,

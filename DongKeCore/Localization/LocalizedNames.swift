@@ -110,3 +110,77 @@ public extension SetTarget {
         }
     }
 }
+
+public extension Weekday {
+    func name(in language: CoreLanguage) -> String {
+        guard language == .en else { return chineseName }
+        return englishName.prefix(1).uppercased() + englishName.dropFirst()
+    }
+}
+
+public extension Sex {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .female: language.pick(zh: "女", en: "female")
+        case .male: language.pick(zh: "男", en: "male")
+        case .unspecified: language.pick(zh: "不说", en: "unspecified")
+        }
+    }
+}
+
+public extension PlanGoal {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .loseFat: language.pick(zh: "减脂", en: "fat loss")
+        case .buildMuscle: language.pick(zh: "增肌", en: "muscle gain")
+        case .endurance: language.pick(zh: "耐力", en: "endurance")
+        case .generalFitness: language.pick(zh: "综合体能", en: "general fitness")
+        case .mobility: language.pick(zh: "灵活性", en: "mobility")
+        }
+    }
+}
+
+public extension TrainingLevel {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .beginner: language.pick(zh: "刚开始", en: "new to training")
+        case .intermediate: language.pick(zh: "练过一阵", en: "some experience")
+        case .advanced: language.pick(zh: "长期训练", en: "experienced")
+        }
+    }
+}
+
+public extension ExercisePurpose {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .warmup: language.pick(zh: "热身", en: "warm-up")
+        case .strength: language.pick(zh: "力量", en: "strength")
+        case .stretch: language.pick(zh: "拉伸", en: "stretch")
+        case .mobility: language.pick(zh: "活动度", en: "mobility")
+        }
+    }
+}
+
+public extension SkipReason {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .noTime: language.pick(zh: "没时间", en: "no time")
+        case .tooHard: language.pick(zh: "太累", en: "too hard")
+        case .pain: language.pick(zh: "疼", en: "pain")
+        case .noEquipment: language.pick(zh: "没器械", en: "no equipment")
+        case .other: language.pick(zh: "其他", en: "other")
+        }
+    }
+}
+
+public extension EffectivePlanBrief {
+    func weekdayText(in language: CoreLanguage) -> String {
+        weekdays.map { $0.name(in: language) }
+            .joined(separator: language.pick(zh: "、", en: ", "))
+    }
+
+    func equipmentText(in language: CoreLanguage) -> String {
+        equipment.map { $0.name(in: language) }
+            .joined(separator: language.pick(zh: "、", en: ", "))
+    }
+}

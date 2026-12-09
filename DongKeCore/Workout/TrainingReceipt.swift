@@ -37,21 +37,28 @@ public struct TrainingReceipt: Equatable, Sendable {
     public var effectiveSets: Int
     public var actions: [ActionLine]
     public var painActions: [String]
+    public var language: CoreLanguage
 
     public init(
         weeks: Int,
         effectiveSets: Int,
         actions: [ActionLine],
-        painActions: [String]
+        painActions: [String],
+        language: CoreLanguage = .zhHans
     ) {
         self.weeks = weeks
         self.effectiveSets = effectiveSets
         self.actions = actions
         self.painActions = painActions
+        self.language = language
     }
 
     /// 正文，不含 schema。空记录时只留一句「没有记录」，不硬凑。
     public var body: String {
+        language == .en ? englishBody : chineseBody
+    }
+
+    private var chineseBody: String {
         var lines: [String] = []
         lines.append("动刻训练回执 · 最近 \(weeks) 周")
         lines.append("")
@@ -86,12 +93,50 @@ public struct TrainingReceipt: Equatable, Sendable {
 
     /// 复制出去的全部内容：正文 + 修订提示 + 计划 schema。
     public var text: String {
-        """
-        \(body)
+        language.pick(
+            zh: """
+            \(body)
 
-        请据此修订计划，并按下面的 schema 输出：
-        \(PlanSchemaJSON.text)
-        """
+            请据此修订计划，并按下面的 schema 输出：
+            \(PlanSchemaJSON.text)
+            """,
+            en: """
+            \(body)
+
+            Revise the plan based on this, and answer in the schema below:
+            \(PlanSchemaJSON.text)
+            """
+        )
+    }
+
+    private var englishBody: String {
+        var lines: [String] = []
+        lines.append("DongKe training receipt · last \(weeks) weeks")
+        lines.append("")
+        guard actions.isEmpty == false else {
+            lines.append("No training recorded in this period.")
+            return lines.joined(separator: "\n")
+        }
+        lines.append("Effective sets: \(effectiveSets)")
+        lines.append("")
+        lines.append("Exercise | Planned | Last session actual | Downgraded | Skipped | Best")
+        for action in actions {
+            var cells = [action.name, action.planText, action.actualText]
+            cells.append("\(action.downgraded)")
+            if action.skipped > 0 {
+                let reasons = action.skipReasons.isEmpty ? "" : " (\(action.skipReasons.joined(separator: ", ")))"
+                cells.append("\(action.skipped)\(reasons)")
+            } else {
+                cells.append("0")
+            }
+            cells.append(action.best > 0 ? "\(action.best)" : "—")
+            lines.append(cells.joined(separator: " | "))
+        }
+        if painActions.isEmpty == false {
+            lines.append("")
+            lines.append("Pain: \(painActions.joined(separator: ", "))")
+        }
+        return lines.joined(separator: "\n")
     }
 
     /// 塞进 AI 提示词的摘要：只留正文，压到 1200 字以内，行不会被拦腰截断。
@@ -111,7 +156,11 @@ public struct TrainingReceipt: Equatable, Sendable {
             used += cost
         }
         let dropped = lines.count - kept.count
-        return kept.joined(separator: "\n") + "\n…（另有 \(dropped) 行未列出）"
+        let tail = language.pick(
+            zh: "\n…（另有 \(dropped) 行未列出）",
+            en: "\n…(\(dropped) more lines not shown)"
+        )
+        return kept.joined(separator: "\n") + tail
     }
 
     public static let summaryLimit = 1200
@@ -125,7 +174,8 @@ public enum TrainingReceiptBuilder {
         plan: WorkoutPlan,
         weeks: Int = 4,
         now: Date = Date(),
-        calendar: Calendar = Calendar(identifier: .gregorian)
+        calendar: Calendar = Calendar(identifier: .gregorian),
+        language: CoreLanguage = .zhHans
     ) -> TrainingReceipt {
         let start = calendar.date(byAdding: .day, value: -7 * weeks, to: now) ?? now
         let recent = logs.filter { $0.completedAt >= start && $0.catalogId != nil }
@@ -145,7 +195,7 @@ public enum TrainingReceiptBuilder {
         var painActions: [String] = []
 
         for (catalogId, group) in grouped {
-            let name = ExerciseLibrary.entry(for: catalogId)?.name
+            let name = ExerciseLibrary.entry(for: catalogId)?.name(in: language)
                 ?? items[catalogId]?.name
                 ?? catalogId
             let ordered = group.sorted { $0.completedAt > $1.completedAt }
@@ -154,7 +204,8 @@ public enum TrainingReceiptBuilder {
                 .filter { $0.sessionId == latestSession && $0.status != .skipped }
                 .sorted { $0.setIndex < $1.setIndex }
 
-            let planText = items[catalogId].map { describe($0) } ?? "未在当前计划里"
+            let planText = items[catalogId].map { describe($0, language: language) }
+                ?? language.pick(zh: "未在当前计划里", en: "not in the current plan")
             let actualText = latest.isEmpty
                 ? "—"
                 : latest.map { "\($0.actualValue)" }.joined(separator: "/")
@@ -165,7 +216,7 @@ public enum TrainingReceiptBuilder {
 
             let downgraded = group.filter { $0.status == .downgraded }.count
             let skipped = group.filter { $0.status == .skipped }
-            let reasons = Array(Set(skipped.compactMap { $0.skipReason?.chineseName })).sorted()
+            let reasons = Array(Set(skipped.compactMap { $0.skipReason?.name(in: language) })).sorted()
             if skipped.contains(where: { $0.skipReason == .pain }) {
                 painActions.append(name)
             }
@@ -186,14 +237,15 @@ public enum TrainingReceiptBuilder {
             weeks: weeks,
             effectiveSets: effective,
             actions: actions.sorted { $0.name < $1.name },
-            painActions: painActions.sorted()
+            painActions: painActions.sorted(),
+            language: language
         )
     }
 
-    private static func describe(_ item: ExercisePrescription) -> String {
+    private static func describe(_ item: ExercisePrescription, language: CoreLanguage) -> String {
         let target = item.target
-        let perSide = target.perSide ? "/侧" : ""
+        let perSide = target.perSide ? language.pick(zh: "/侧", en: "/side") : ""
         let load = item.load.shortText.map { " · \($0)" } ?? ""
-        return "\(item.sets)×\(target.doseText)\(perSide)\(load)"
+        return "\(item.sets)×\(target.doseText(in: language))\(perSide)\(load)"
     }
 }

@@ -124,6 +124,16 @@ public enum PlanBriefParser {
             return 7
         }
 
+        let lowered = text.lowercased()
+        if lowered.contains("every day") || lowered.contains("daily") {
+            return 7
+        }
+        if let raw = firstCapture("([0-9]+)\\s*(?:x|times|days?)\\s*(?:a|per|/)\\s*week", in: lowered),
+           let value = Int(raw),
+           (1...7).contains(value) {
+            return value
+        }
+
         let patterns = [
             "(?:每周|一周|每星期|每个星期|一个星期)[^，。；,;]{0,6}?([0-9]+|[一二三四五六七两])\\s*(?:天|次|练)",
             "(?:练|训练|安排)[^，。；,;]{0,4}?([0-9]+|[一二三四五六七两])\\s*天",
@@ -186,9 +196,13 @@ public enum PlanBriefParser {
 
     private static func parseEquipment(_ text: String, unparsed: inout [String]) -> [Equipment]? {
         var result: [Equipment] = []
-        if text.contains("哑铃") { result.append(.dumbbell) }
-        if text.contains("弹力带") || text.contains("阻力带") { result.append(.band) }
-        if text.contains("壶铃") { result.append(.kettlebell) }
+        let lowered = text.lowercased()
+        if text.contains("哑铃") || lowered.contains("dumbbell") { result.append(.dumbbell) }
+        if text.contains("弹力带") || text.contains("阻力带")
+            || lowered.contains("resistance band") || lowered.contains("band") {
+            result.append(.band)
+        }
+        if text.contains("壶铃") || lowered.contains("kettlebell") { result.append(.kettlebell) }
         if text.contains("卧凳") || text.contains("哑铃凳") || text.lowercased().contains("bench") {
             result.append(.bench)
         }
@@ -205,6 +219,10 @@ public enum PlanBriefParser {
         if bodyweightWords.contains(where: { text.contains($0) }) {
             return [.bodyweight]
         }
+        let bodyweightEnglish = ["bodyweight", "body weight", "no equipment", "no gear", "just a mat", "at home", "nothing but a mat"]
+        if bodyweightEnglish.contains(where: { lowered.contains($0) }) {
+            return [.bodyweight]
+        }
         return nil
     }
 
@@ -216,6 +234,21 @@ public enum PlanBriefParser {
         if containsAny(["耐力", "心肺", "有氧", "跑步"], in: text) { return .endurance }
         if containsAny(["体能", "综合"], in: text) { return .generalFitness }
         if containsAny(["拉伸", "灵活", "柔韧", "放松", "瑜伽"], in: text) { return .mobility }
+
+        let lowered = text.lowercased()
+        if containsAny(["lose fat", "fat loss", "lose weight", "weight loss", "get lean", "cut"], in: lowered) {
+            return .loseFat
+        }
+        if containsAny(["build muscle", "gain muscle", "put on muscle", "get bigger", "bulk", "hypertrophy"], in: lowered) {
+            return .buildMuscle
+        }
+        if containsAny(["endurance", "cardio", "stamina", "conditioning"], in: lowered) { return .endurance }
+        if containsAny(["general fitness", "overall fitness", "get fit", "stay fit"], in: lowered) {
+            return .generalFitness
+        }
+        if containsAny(["mobility", "flexibility", "stretch", "yoga", "loosen up"], in: lowered) {
+            return .mobility
+        }
         return nil
     }
 
@@ -251,6 +284,19 @@ public enum PlanBriefParser {
         let symptoms = "不舒服|不好|有伤|受伤|拉伤|发麻|弹响|咯噔|疼|痛|不适|酸|僵|麻"
         for groups in matches("((?:\(parts))(?:也|有点|有些|最近|一直|老是|总是|还)?\\s*(?:\(symptoms)))", in: text) {
             if let phrase = groups.first, phrase.isEmpty == false {
+                result.append(phrase)
+            }
+        }
+
+        let lowered = text.lowercased()
+        let englishSymptoms = ["hurt", "hurts", "pain", "painful", "sore", "ache", "aches", "injury", "injured", "bad"]
+        let englishParts = ["knee", "knees", "lower back", "low back", "back", "shoulder", "shoulders",
+                            "wrist", "wrists", "elbow", "elbows", "ankle", "ankles", "neck"]
+        for part in englishParts where englishSymptoms.contains(where: { lowered.contains("\(part) \($0)") || lowered.contains("\($0) \(part)") }) {
+            result.append(part)
+        }
+        for groups in matches("(?i)(?:avoid|no|skip|can't|cannot|without)\\s+([a-z][a-z \\-]{2,18})(?:[.,;]|$)", in: lowered) {
+            if let phrase = groups.first?.trimmingCharacters(in: .whitespaces), phrase.isEmpty == false {
                 result.append(phrase)
             }
         }
