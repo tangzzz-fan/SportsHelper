@@ -1,7 +1,28 @@
 # 05: Core 与 58 动作库英文层、英文解析与播报
 
-Status: needs-info
-Blocked by: spec §8 D2（确认 1.2.0 是否含双语出海）
+Status: in-progress（两片已提交，剩回执 / 提示词 / UI 层）
+Blocked by: —
+
+## 进度（2026-12-10）
+
+| 片 | 内容 | 提交 | 验证 |
+| :--- | :--- | :--- | :--- |
+| 1 | `CoreLanguage` + `LocalizedNames` + `ExerciseCatalogEN`（58 条）+ `renamed(_:language:)` + 三处英文解析缺口 | `fa788e3` | Core 1102 / 118 |
+| 2 | `WorkoutAnnouncement.text(in:)`、Builder 语言化、`SessionNarrative` 英文两句 | `50f195d` | Core 1108 / 119 |
+| 3 | 英文 `TrainingReceipt`、英文 `AIPromptBuilder`、`PlanBriefParser` 英文兜底 | 待做 | — |
+| 4 | `VoiceService` / `SystemSpeechRenderer` 选 `en-US` 系统音色并实测 | 待做 | 模拟器手点 |
+
+### 第一片顺带修掉的三个真缺陷（探针实测发现）
+
+1. `renamed` 把英文动作名强行覆写成中文 —— 英文用户粘 `Squat 4x12` 会看到「深蹲」。
+2. 休息写在数字前面的英文习惯（`90s rest` / `(60s rest)`）根本不认，所有英文计划的休息时长都停在默认 60 秒。
+3. 表格「次数」列写 `45 sec` 当成 45 个（平板支撑被练成做 45 次）；`3 sets of 10 per side` 丢次数。
+
+### 两处口径说明
+
+- **Core 不引 `.xcstrings`**：spec §4.2 写的是 `String(localized:bundle:)`，这里改用「显式 `CoreLanguage` 参数 + 代码内双语表」。理由是 1100 多条单测不该依赖宿主机语言，且 `DongKeCore` 目前没有资源包；UI 层的 `.xcstrings` 仍按票 06 做。
+- **英文口令 ≤8 词**（中文仍按 32 字）：TTS 念长了会被下一条提示截断。时长两分钟内一律说 `seconds`，`min` 容易被念糊。
+
 
 ## What to build
 
