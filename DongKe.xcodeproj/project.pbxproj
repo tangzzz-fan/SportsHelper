@@ -71,6 +71,7 @@
 		30B506F14AA418D5450C5508 /* StoreKitViewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E044E44CC661013FE455D3 /* StoreKitViewSupport.swift */; };
 		31160E96EB2E9C01A809C9A7 /* SessionRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061E0BAC4F7CCCF328D7BF9D /* SessionRecovery.swift */; };
 		31234E55FA971E4396F49A1A /* ReminderHealthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102F550CF1AA854CF2A097D6 /* ReminderHealthTests.swift */; };
+		3233F6A44DA759FDA3A740F7 /* EnglishSpeechTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AD85468D68A38AF8E96DD98 /* EnglishSpeechTests.swift */; };
 		329D515DEBE92A77668191AC /* SystemSpeechTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A47005292FC71C12907C981 /* SystemSpeechTranscriber.swift */; };
 		32A3FBCBAFE3E32027B8DA05 /* WorkoutVoiceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0045C11A42F69B5F03C23C1E /* WorkoutVoiceSession.swift */; };
 		33123D3779BB7E478CFB4CFE /* Muscle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222AC7A4888E668A98AB1790 /* Muscle.swift */; };
@@ -620,6 +621,7 @@
 		57E436FBB014D91A4C2ACF94 /* PlanDayNamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanDayNamingTests.swift; sourceTree = "<group>"; };
 		58D74337FA0BC562173BC27F /* ClipSpeechRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipSpeechRenderer.swift; sourceTree = "<group>"; };
 		59FF945115A20FDBA5E04E35 /* FreeUsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeUsageStore.swift; sourceTree = "<group>"; };
+		5AD85468D68A38AF8E96DD98 /* EnglishSpeechTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishSpeechTests.swift; sourceTree = "<group>"; };
 		5B88DD95580969415B666204 /* ExercisePurpose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExercisePurpose.swift; sourceTree = "<group>"; };
 		5BF06BC639BB4568FD35A609 /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		5C503D8CBA8362E6C483DDA1 /* StoreKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitService.swift; sourceTree = "<group>"; };
@@ -1495,6 +1497,7 @@
 				94E557F93442D77AA1593C8B /* DoseReportTests.swift */,
 				930FFA9FD566FF041238DE01 /* DoseReserveTests.swift */,
 				361A74D9C66BE56BD904E0E0 /* DoseRulesTests.swift */,
+				5AD85468D68A38AF8E96DD98 /* EnglishSpeechTests.swift */,
 				940E71F9A6B35B416DBC7DF0 /* EntitlementEvaluatorTests.swift */,
 				D9784B1F95EBFA597F7DAC94 /* ExerciseLibraryTests.swift */,
 				339585D7FCB670DF5AB70DD3 /* ExerciseMergeMapTests.swift */,
@@ -1969,6 +1972,7 @@
 				A1AD88B707CFD751C30608DD /* DoseReportTests.swift in Sources */,
 				8109FCC603664487679CD181 /* DoseReserveTests.swift in Sources */,
 				4A98A9F971D5AA63706090CC /* DoseRulesTests.swift in Sources */,
+				3233F6A44DA759FDA3A740F7 /* EnglishSpeechTests.swift in Sources */,
 				2407C4F0E3CA2916E2E9C624 /* EntitlementEvaluatorTests.swift in Sources */,
 				BFE77BF1E9D0DB45C51360C9 /* ExerciseLibraryTests.swift in Sources */,
 				38FBD483312173981B322239 /* ExerciseMergeMapTests.swift in Sources */,
