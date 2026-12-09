@@ -10,6 +10,9 @@ struct ProProductIDTests {
         #expect(ProProductID.Plan.monthly.productID == "app.dongke.pro.monthly")
         #expect(ProProductID.Plan.lifetime.productID == "app.dongke.pro.lifetime")
         #expect(ProProductID.displayOrder == [.yearly, .monthly, .lifetime])
+        #expect(ProProductID.plan(for: "app.dongke.pro.yearly") == .yearly)
+        #expect(ProProductID.plan(for: "app.dongke.pro.lifetime") == .lifetime)
+        #expect(ProProductID.plan(for: "com.other.pro") == nil)
     }
 
     @Test("年订相对按月付费的折扣率取整，异常价格与不划算时不输出数字")

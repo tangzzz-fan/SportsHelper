@@ -69,6 +69,17 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E8F60F7FB8D8C10D31BB27DE"
+               BuildableName = "DongKeAppTests.xctest"
+               BlueprintName = "DongKeAppTests"
+               ReferencedContainer = "container:DongKe.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "0DDB01FA4600953CEADDB6F2"
                BuildableName = "DongKeUITests.xctest"
                BlueprintName = "DongKeUITests"
@@ -101,6 +112,9 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
       </CommandLineArguments>
+      <StoreKitConfigurationFileReference
+         identifier = "../../DongKe/Resources/DongKe.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

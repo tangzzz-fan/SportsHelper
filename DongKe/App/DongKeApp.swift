@@ -21,6 +21,8 @@ struct DongKeApp: App {
     @State private var userExerciseStore: UserExerciseStore
     @State private var microDoseStore: MicroDoseStore
     @State private var aiSettings = AISettingsStore.shared
+    @State private var storeKit = StoreKitService.shared
+    @State private var freeUsage = FreeUsageStore.shared
 
     init() {
         #if DEBUG
@@ -55,6 +57,9 @@ struct DongKeApp: App {
         }
         self.container = container
         WatchSyncService.shared.activate()
+        // 权益要在首帧就能读：付费墙与门禁都直接读 `tier`，
+        // 交易监听挂在服务单例上，随进程活到结束，不随视图重建。
+        StoreKitService.shared.activate()
         let sessions = SessionStore(context: container.mainContext)
         _store = State(initialValue: sessions)
         let setLogs = SetLogStore(context: container.mainContext)
@@ -278,6 +283,8 @@ struct DongKeApp: App {
                 .environment(userExerciseStore)
                 .environment(microDoseStore)
                 .environment(aiSettings)
+                .environment(storeKit)
+                .environment(freeUsage)
                 .environment(NotificationService.shared)
         }
         .modelContainer(container)

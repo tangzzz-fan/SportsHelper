@@ -48,6 +48,11 @@ targets:
     platform: iOS
     sources:
       - path: DongKe
+        excludes:
+          - "Resources/DongKe.storekit"
+      # 本地沙盒配置只给 scheme 的 Run 用，不进包：进包等于把「本地调试价格」发出去。
+      - path: DongKe/Resources/DongKe.storekit
+        buildPhase: none
       - path: Shared
       - path: VoiceClips
         type: folder
@@ -114,6 +119,23 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.dongke.core.tests
         GENERATE_INFOPLIST_FILE: YES
+  # 宿主是 App 本身：StoreKit 的本地沙盒（StoreKitTest）要有真实 bundle id 才能起，
+  # 纯 Core 测试包跑不起来。它只验交易与权益，不点任何界面。
+  DongKeAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DongKeAppTests
+      - path: DongKe/Resources/DongKe.storekit
+        buildPhase: resources
+    dependencies:
+      - target: DongKe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dongke.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DongKe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DongKe"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   # 只有一条用例：重量落库后杀掉重进还在不在。
   # 单测不碰 SwiftData，这条链断在哪一层只有它能看出来。
   # 不进默认测试，用 scripts/ui-test.sh 单独跑——理由见 docs/HANDOFF.md §6.6。
@@ -136,10 +158,13 @@ schemes:
         DongKeCore: all
     run:
       config: Debug
+      # 本地 StoreKit 沙盒：只在 Xcode 里 Run 生效，`simctl launch` 不带它。
+      storeKitConfiguration: DongKe/Resources/DongKe.storekit
     test:
       config: Debug
       targets:
         - DongKeCoreTests
+        - DongKeAppTests
         - DongKeUITests
   DongKeWatch:
     build:

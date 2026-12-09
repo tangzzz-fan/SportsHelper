@@ -17,6 +17,12 @@ public enum ProProductID {
 
     public static let displayOrder: [Plan] = [.yearly, .monthly, .lifetime]
 
+    public static func plan(for productID: String) -> Plan? {
+        allPlans.first { $0.productID == productID }
+    }
+
+    private static let allPlans = Plan.allCases
+
     public static func yearlySavingPercent(yearlyPrice: Double, monthlyPrice: Double) -> Int? {
         guard yearlyPrice.isFinite, monthlyPrice.isFinite,
               yearlyPrice > 0, monthlyPrice > 0 else { return nil }

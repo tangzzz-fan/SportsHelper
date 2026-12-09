@@ -110,6 +110,7 @@ struct MonetizationPolicyTests {
         #expect(LocalCounter(rawValue: "paywallShown")?.title.isEmpty == false)
     }
 
+    @MainActor
     @Test("业务层只靠权益端口就能判定门禁，不需要 StoreKit")
     func gateFromEntitlementPort() async throws {
         let freeStore = StubEntitlement(tier: .free)
@@ -126,8 +127,13 @@ struct MonetizationPolicyTests {
     }
 }
 
-private struct StubEntitlement: EntitlementProviding {
+@MainActor
+private final class StubEntitlement: EntitlementProviding {
     let tier: ProTier
+
+    init(tier: ProTier) {
+        self.tier = tier
+    }
 
     var availablePlans: [ProProductID.Plan] { ProProductID.displayOrder }
 
