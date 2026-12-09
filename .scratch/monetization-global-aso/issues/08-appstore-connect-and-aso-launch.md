@@ -17,7 +17,7 @@ Blocked by: 07, spec §8 D1/D6
 3. **App Store Connect 商业化与 ASO 配置**
    - [ ] 创建/更新 `app.dongke.ios` 记录，申请 **App Store Small Business Program（15% 抽成）**
    - [ ] 创建订阅组 `dongke.pro` 与 3 个商品：
-     - `app.dongke.pro.yearly`（\$29.99/年 + 7 天免费试用，国区 ¥68/年）
+     - `app.dongke.pro.yearly`（\$29.99/年 + 14 天免费试用，国区 ¥68/年）
      - `app.dongke.pro.monthly`（\$4.99/月，国区 ¥12/月）
      - `app.dongke.pro.lifetime`（Non-Consumable，\$49.99，国区 ¥98）
    - [ ] 填写 `en-US` 与 `zh-Hans` 双语 ASO 标题、副标题、关键词、描述、5 张商品图（1206×2622）、年龄分级、隐私问卷与审核备注（唯一来源 `docs/APPSTORE.md`）

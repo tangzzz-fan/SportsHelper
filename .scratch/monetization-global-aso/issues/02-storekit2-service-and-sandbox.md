@@ -13,7 +13,7 @@ Blocked by: 无（票 01 已落地）
 - `DongKe/Services/FreeUsageStore.swift`（账本读写，Keychain 账号 `dongke.quota.ledger`）
 - `DongKeCore/Monetization/EntitlementEvaluator.swift`（交易快照 → `ProTier`，可注入 `now`）
 - `DongKeCore/Monetization/FreeQuotaLedger.swift`（三个计数 + 最近十节会话去重，`Codable`）
-- `DongKe/Resources/DongKe.storekit`（StoreKit 配置 v6.3：年 / 月 / 终身，年订含 7 天免费试用）
+- `DongKe/Resources/DongKe.storekit`（StoreKit 配置 v6.3：年 / 月 / 终身，年订含 14 天免费试用）
 - `DongKe/App/DongKeApp.swift`（注入两个服务，启动时 `activate()`）
 - `project.yml`（scheme 的 `run.storeKitConfiguration`；`DongKe.storekit` 不进包，只给 Run 用）
 - `DongKeAppTests/`（宿主单测，见 Review）

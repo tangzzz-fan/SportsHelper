@@ -71,7 +71,7 @@ M2 中英双语出海（en-US + zh-Hans 全链路）  ──┘
 
 | 档位 | Product ID（建议） | 类型 | 美区参考价（USD） | 国区参考价（RMB） | 试错策略 |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **年度会员（主推）** | `app.dongke.pro.yearly` | Auto-Renewable Subscription (1 Year) | **\$29.99 / 年**（含 7 天免费试用 Introductory Offer） | **¥68 / 年**（含 7 天免费试用） | 默认高亮选中；换算仅 \$2.50/月，锚定最高 LTV |
+| **年度会员（主推）** | `app.dongke.pro.yearly` | Auto-Renewable Subscription (1 Year) | **\$29.99 / 年**（含 14 天免费试用 Introductory Offer） | **¥68 / 年**（含 14 天免费试用） | 默认高亮选中；换算仅 \$2.50/月，锚定最高 LTV |
 | **月度会员（锚点）** | `app.dongke.pro.monthly` | Auto-Renewable Subscription (1 Month) | **\$4.99 / 月** | **¥12 / 月** | 用于衬托年订性价比（省 50%） |
 | **终身早鸟买断** | `app.dongke.pro.lifetime` | Non-Consumable | **\$49.99**（上线首季早鸟价） | **¥98** | 承接 Reddit `r/iosapps` / `r/AppleWatchFitness` 痛恨订阅的高付费用户 |
 
@@ -303,7 +303,7 @@ public enum FreeQuotaPolicy {
 2. **D2｜发布节奏（M1 与 M2 是否合并发 1.2.0）**：
    - **推荐**：若走海外首发，**M1（StoreKit 2）+ M2（中英双语）合并发 1.2.0**（14 天内）；若你已有 ICP 且想先在国区小步测付费，可先用 5 天发 **1.2.0（仅中文 + StoreKit 2）**，再用 7 天发 **1.3.0（中英双语出海）**。
 3. **D3｜定价档位与免费体验配额**：
-   - **推荐**：美区 **\$29.99/年（7 天试用）｜\$4.99/月｜\$49.99 终身买断**；国区 **¥68/年（7 天试用）｜¥12/月｜¥98 终身买断**。免费额度：**2 次 AI/文本粘贴保存 + 3 次 Apple Watch 会话同步 + 1 次训练回执复制**（本地排课与 iPhone 完整跟练永久免费）。
+   - **推荐**：美区 **\$29.99/年（14 天试用）｜\$4.99/月｜\$49.99 终身买断**；国区 **¥68/年（14 天试用）｜¥12/月｜¥98 终身买断**。免费额度：**2 次 AI/文本粘贴保存 + 3 次 Apple Watch 会话同步 + 1 次训练回执复制**（本地排课与 iPhone 完整跟练永久免费）。
 4. **D4｜内置 DeepSeek API Key 策略（承接 `docs/RELEASE.md` §1.1）**：
    - **推荐**：**1.2.0 保持 `ai-defaults.json` 空 Key（纯 BYOK + 粘贴任意 AI 文案为主路径）**。零 API 烧钱风险、零密钥泄露风险、审核最省心；并同步删掉 `APPSTORE.md` 中「已内置 DeepSeek」的表述。
 5. **D5｜Apple Watch 同步的 Pro 门禁交互**：
