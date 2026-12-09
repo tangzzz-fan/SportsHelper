@@ -77,6 +77,58 @@ public enum WorkoutAnnouncement: Equatable, Sendable {
         return false
     }
 
+    /// 英文口令。ADR-0007 的口径是「一拍一句、封闭词表」，所以英文也走同一套结构，
+    /// 只是把中文逗号换成短停顿、把长度上限从字符数换成单词数（8 词以内）。
+    public func text(in language: CoreLanguage) -> String {
+        language == .en ? englishText : text
+    }
+
+    private var englishText: String {
+        switch self {
+        case let .sessionStart(exerciseCount, totalSets):
+            return Self.composeEnglish([
+                ("Starting session", true),
+                (totalSets > 0 ? "\(totalSets) sets" : "", false),
+                (exerciseCount > 0 ? "\(exerciseCount) exercises" : "", false)
+            ])
+        case let .setStart(name, setIndex, totalSets, dose):
+            return Self.composeEnglish([
+                (name, true),
+                ("set \(setIndex) of \(totalSets)", true),
+                (dose, true)
+            ])
+        case let .restStart(seconds):
+            return Self.composeEnglish([("Rest \(Self.durationText(seconds, in: .en))", true)])
+        case let .restCountdown(secondsLeft):
+            return "\(secondsLeft)"
+        case .restFinished:
+            return "Rest over"
+        case let .blockBreak(seconds, nextLabel):
+            let label = nextLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+            return Self.composeEnglish([
+                ("Rest", true),
+                (Self.durationText(seconds, in: .en), true),
+                (label.isEmpty ? "" : "then \(label)", false)
+            ])
+        case let .setPrompt(prompt):
+            switch prompt {
+            case let .focus(cue): return cue
+            case let .remaining(secondsLeft): return "\(secondsLeft)"
+            }
+        case let .finished(completedSets, plannedSets):
+            return Self.composeEnglish([
+                ("\(completedSets) sets done", true),
+                ("\(Self.percent(completedSets, plannedSets))% complete", false)
+            ])
+        case let .finishedWithExtras(completedSets, plannedSets, extraSets):
+            return Self.composeEnglish([
+                ("\(completedSets) sets done", true),
+                ("\(Self.percent(completedSets, plannedSets))% complete", false),
+                ("plus \(extraSets) extra sets", false)
+            ])
+        }
+    }
+
     public var priority: SpeechPriority {
         switch self {
         case .sessionStart, .setStart, .finished, .finishedWithExtras,
@@ -92,6 +144,25 @@ public enum WorkoutAnnouncement: Equatable, Sendable {
         let minutes = seconds / 60
         let rest = seconds % 60
         return rest == 0 ? "\(minutes) 分钟" : "\(minutes) 分 \(rest) 秒"
+    }
+
+    public static func durationText(_ seconds: Int, in language: CoreLanguage) -> String {
+        guard language == .en else { return durationText(seconds) }
+        // 英文 TTS 念 "min" 容易含混，两分钟内一律说 seconds；再长才折成分钟。
+        guard seconds >= 120 else { return "\(seconds) seconds" }
+        let minutes = seconds / 60
+        let rest = seconds % 60
+        return rest == 0 ? "\(minutes) minutes" : "\(minutes) minutes \(rest) seconds"
+    }
+
+    /// 英文口令 ≤ 8 词：TTS 念得太长会被下一个提示截断，反而听不全。
+    private static func composeEnglish(_ parts: [(text: String, required: Bool)]) -> String {
+        var kept = parts.filter { $0.text.isEmpty == false }
+        while kept.count > 1, kept.map(\.text).joined(separator: " ").split(separator: " ").count > 8 {
+            guard let index = kept.lastIndex(where: { $0.required == false }) else { break }
+            kept.remove(at: index)
+        }
+        return kept.map(\.text).joined(separator: ", ")
     }
 
     private static func percent(_ completed: Int, _ planned: Int) -> Int {

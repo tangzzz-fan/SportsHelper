@@ -12,8 +12,15 @@ public struct WorkoutAnnouncementBuilder: Sendable {
     private let exercises: [String: Exercise]
     private let setCounts: [String: Int]
     private let basePlannedSets: Int
+    private let language: CoreLanguage
 
-    public init(plan: WorkoutPlan, dayIndex: Int, steps: [FlowStep]? = nil) {
+    public init(
+        plan: WorkoutPlan,
+        dayIndex: Int,
+        steps: [FlowStep]? = nil,
+        language: CoreLanguage = .zhHans
+    ) {
+        self.language = language
         let flow = WorkoutFlowModel(plan: plan, dayIndex: dayIndex)
         self.steps = steps ?? flow.steps
         self.setCounts = flow.setCounts
@@ -61,7 +68,7 @@ public struct WorkoutAnnouncementBuilder: Sendable {
                 name: exercise.name,
                 setIndex: setIndex,
                 totalSets: total,
-                dose: Self.doseText(target)
+                dose: Self.doseText(target, in: language)
             )
         case .roundBreak, .blockBreak, .finished:
             return nil
@@ -75,7 +82,7 @@ public struct WorkoutAnnouncementBuilder: Sendable {
         else { return [] }
         return WorkoutPromptPlanner.prompts(
             target: target,
-            cue: ExerciseLibrary.entry(for: exercise.catalogId)?.cues.first,
+            cue: ExerciseLibrary.entry(for: exercise.catalogId)?.cues(in: language).first,
             includesFocus: setIndex == 1
         )
     }
@@ -103,7 +110,10 @@ public struct WorkoutAnnouncementBuilder: Sendable {
         for step in steps.dropFirst(index + 1) {
             if case let .set(prescriptionId, _, target, _) = step,
                let exercise = exercises[prescriptionId] {
-                return "\(exercise.name)，\(Self.doseText(target))"
+                return language.pick(
+                    zh: "\(exercise.name)，\(Self.doseText(target))",
+                    en: "\(exercise.name), \(Self.doseText(target, in: .en))"
+                )
             }
         }
         return nil
@@ -118,6 +128,22 @@ public struct WorkoutAnnouncementBuilder: Sendable {
             )
         }
         return .finished(completedSets: completedSets, plannedSets: plannedSets)
+    }
+
+    public static func doseText(_ target: SetTarget, in language: CoreLanguage) -> String {
+        guard language == .en else { return doseText(target) }
+        let value = target.perSide ? "\(target.value) each side" : "\(target.value)"
+        switch target.type {
+        case .reps: return "\(value) reps"
+        case .durationSec: return "\(value) sec"
+        case .distanceM:
+            guard target.value >= 1000 else { return "\(value) m" }
+            let kilometers = Double(target.value) / 1000
+            let text = kilometers == kilometers.rounded()
+                ? "\(Int(kilometers))"
+                : String(format: "%.1f", kilometers)
+            return "\(text) km"
+        }
     }
 
     public static func doseText(_ target: SetTarget) -> String {
