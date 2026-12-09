@@ -92,10 +92,12 @@ DongKeCore/Monetization/              # 纯 Foundation + Observation，零 Store
 ├── ProFeature.swift                  # enum ProFeature: unlimitedImport | watchSync | trainingReceipt | autoDeload
 ├── FreeQuotaPolicy.swift             # 纯函数配额判定：FreeUsageSnapshot + ProFeature + ProTier → GateDecision(.allowed(remainingFree:) | .requiresPro(ProFeature))
 ├── ProProductID.swift                # 商品 ID 常量、方案展示排序、年订折扣计算（纯函数）
+├── EntitlementEvaluator.swift        # 交易快照 → ProTier（到期、撤销、终身优先），可注入 now
+├── FreeQuotaLedger.swift             # 免费额度账本：三个计数 + 最近十节会话去重，Codable
 └── PaywallCopy.swift                 # 付费墙利益点与门禁说明的结构化描述符（便于双语与单测验证；随票 03 落地）
 
 DongKeCore/Ports/
-└── EntitlementProviding.swift        # 协议：tier / products / purchase(_:) / restore()（供业务层与测试注入 stub）
+└── EntitlementProviding.swift        # @MainActor 协议：tier / availablePlans / purchase(_:) / restore()（供业务层与测试注入 stub）
 
 DongKe/Services/
 ├── StoreKitService.swift             # @MainActor @Observable，唯一 import StoreKit 的服务；管理 Product 加载、Transaction.updates、currentEntitlements、AppStore.sync()

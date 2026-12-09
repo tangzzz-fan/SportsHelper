@@ -22,6 +22,8 @@ xcodebuild -project DongKe.xcodeproj -scheme DongKe \
 
 验收只有一档：**`DongKeCoreTests` 全绿**。没有 UI 测试（HANDOFF §6.6，已删除）。
 
+唯一的例外是 `DongKeAppTests`（宿主为 App 的单测，**不点任何界面**）：只放 `StoreKitTest` 本地沙盒交易与 Keychain 额度账本这类「没有 App 宿主就跑不起来」的验收，随默认测试一起跑，现在 8 条、1 秒内。它不进 UI 自动化，也不许拿它替代 Core 单测。
+
 Watch target 单独验编译：
 
 ```bash

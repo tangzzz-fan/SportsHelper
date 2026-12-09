@@ -26,7 +26,7 @@ M3｜清障、双语 ASO 与冷启动
 | 票 | 标题 | 阶段 | 状态 | 阻塞依赖 | 关键 Seam / 交付物 |
 | :---: | :--- | :---: | :---: | :--- | :--- |
 | [01](issues/01-entitlement-policy-core.md) | Core 权益模型与免费配额策略 | M1 | `done` | — | `DongKeCore/Monetization/` + `MonetizationPolicyTests` / `ProProductIDTests` |
-| [02](issues/02-storekit2-service-and-sandbox.md) | 原生 StoreKit 2 服务与本地沙盒配置 | M1 | `needs-info` | 01 | `StoreKitService` / `FreeUsageStore` / `DongKe.storekit` |
+| [02](issues/02-storekit2-service-and-sandbox.md) | 原生 StoreKit 2 服务与本地沙盒配置 | M1 | `done` | — | `StoreKitService` / `FreeUsageStore` / `DongKe.storekit` / `DongKeAppTests` |
 | [03](issues/03-paywall-ui-and-settings-entry.md) | Apple 原生玻璃付费墙与设置页入口 | M1 | `needs-info` | 02 | `PaywallSheet` / `SettingsSheet` Pro 卡 / 3.1.2 合规底栏 |
 | [04](issues/04-feature-gating-import-watch-receipt.md) | 导入、Watch 同步、回执与减载门禁接线 | M1 | `needs-info` | 01, 02, 03 | `ImportView` / `WatchSyncService` / `ReceiptSheet` / `LocalCounters` |
 | [05](issues/05-localization-core-and-catalog-en.md) | Core 与 58 动作库英文层、英文解析与播报 | M2 | `needs-info` | 等待 spec §8 D2 拍板 | `ExerciseCatalogEN` / `PlanImportService` / 英文 TTS |
