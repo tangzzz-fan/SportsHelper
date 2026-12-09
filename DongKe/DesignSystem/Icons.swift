@@ -18,4 +18,10 @@ enum Icons {
     static let mic = "mic"
     static let micStop = "stop.circle"
     static let microDose = "figure.flexibility"
+    static let pro = "sparkles"
+    static let watch = "applewatch"
+    static let receipt = "doc.text"
+    static let deload = "chart.bar"
+    static let retry = "arrow.clockwise"
+    static let paywallCheck = "checkmark"
 }

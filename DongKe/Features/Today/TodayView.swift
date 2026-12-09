@@ -16,6 +16,7 @@ struct TodayView: View {
     @State private var showSettings: Bool
     @State var showSkipConfirm = false
     @State private var showMicroDose = false
+    @State private var showPaywall = false
     private let settingsStore = ReminderSettingsStore.shared
     @Bindable var daySkip = DaySkipStore.shared
     @Environment(NotificationService.self) private var notifications
@@ -39,12 +40,15 @@ struct TodayView: View {
         self.deloadNote = deloadNote
         var initial = false
         var microDoseInitial = false
+        var paywallInitial = false
         #if DEBUG
         initial = ProcessInfo.processInfo.environment["DK_PREVIEW"] == "settings"
         microDoseInitial = ProcessInfo.processInfo.environment["DK_PREVIEW"] == "microdose"
+        paywallInitial = ProcessInfo.processInfo.environment["DK_PREVIEW"] == "paywall"
         #endif
         _showSettings = State(initialValue: initial)
         _showMicroDose = State(initialValue: microDoseInitial)
+        _showPaywall = State(initialValue: paywallInitial)
     }
 
     @Environment(\.colorScheme) var colorScheme
@@ -165,8 +169,19 @@ struct TodayView: View {
                 MicroDoseView(dose: dose)
             }
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallSheet(feature: .unlimitedImport)
+        }
         .task {
             await notifications.refreshStatus()
+            #if DEBUG
+            // 预览态在首帧同一轮就置 true 时，系统 sheet 偶尔会被丢掉；
+            // 挪到视图真正上屏之后再弹，截图才稳定。
+            if ProcessInfo.processInfo.environment["DK_PREVIEW"] == "paywall" {
+                try? await Task.sleep(for: .milliseconds(600))
+                showPaywall = true
+            }
+            #endif
         }
         .confirmationDialog(
             "今天先不练？本周目标会少一次，今天不会记成「漏练」。明天照常。",

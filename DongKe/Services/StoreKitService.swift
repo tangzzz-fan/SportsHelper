@@ -28,6 +28,8 @@ final class StoreKitService: EntitlementProviding {
 
     private(set) var tier: ProTier = .free
     private(set) var displayPrices: [ProProductID.Plan: String] = [:]
+    private(set) var numericPrices: [ProProductID.Plan: Double] = [:]
+    private(set) var trialDays: [ProProductID.Plan: Int] = [:]
     private(set) var isLoadingProducts = false
 
     private var products: [String: Product] = [:]
@@ -53,6 +55,14 @@ final class StoreKitService: EntitlementProviding {
 
     func activate() {
         guard updatesTask == nil else { return }
+        #if DEBUG
+        // 截图模式：不碰 StoreKit 的真实查询。模拟器上没有沙盒配置时，
+        // `currentEntitlements` 会拉出系统 Apple 账户登录框，挡住整屏。
+        if ProcessInfo.processInfo.environment["DK_FAKE_PRODUCTS"] == "1" {
+            Task { await loadProducts() }
+            return
+        }
+        #endif
         guard forcedTier == nil else {
             // 截图/调试时权益被强制，但付费墙仍要有真实价格，否则商品卡片是空的。
             moneyLog.notice("tier forced by env, transaction listener skipped")
@@ -71,6 +81,23 @@ final class StoreKitService: EntitlementProviding {
     func loadProducts() async {
         isLoadingProducts = true
         defer { isLoadingProducts = false }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["DK_PRODUCTS_FAIL"] == "1" {
+            displayPrices = [:]
+            trialDays = [:]
+            moneyLog.notice("products forced empty by env")
+            return
+        }
+        // 截图专用：`simctl launch` 不带 scheme 的 StoreKit 配置，商品恒为空，
+        // 付费墙永远停在失败态。给一组固定价目只为校对排版，不参与任何判断。
+        if ProcessInfo.processInfo.environment["DK_FAKE_PRODUCTS"] == "1" {
+            displayPrices = [.yearly: "$29.99", .monthly: "$4.99", .lifetime: "$49.99"]
+            numericPrices = [.yearly: 29.99, .monthly: 4.99, .lifetime: 49.99]
+            trialDays = [.yearly: 14]
+            moneyLog.notice("products faked by env")
+            return
+        }
+        #endif
         do {
             let loaded = try await Product.products(for: availablePlans.map(\.productID))
             products = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
@@ -82,9 +109,36 @@ final class StoreKitService: EntitlementProviding {
                     return (plan, product.displayPrice)
                 }
             )
+            trialDays = Dictionary(
+                uniqueKeysWithValues: loaded.compactMap { product in
+                    guard let plan = availablePlans.first(where: { $0.productID == product.id }),
+                          let offer = product.subscription?.introductoryOffer,
+                          offer.paymentMode == .freeTrial
+                    else { return nil }
+                    return (plan, Self.days(in: offer.period))
+                }
+            )
+            numericPrices = Dictionary(
+                uniqueKeysWithValues: loaded.compactMap { product in
+                    guard let plan = availablePlans.first(where: { $0.productID == product.id }) else {
+                        return nil
+                    }
+                    return (plan, NSDecimalNumber(decimal: product.price).doubleValue)
+                }
+            )
             moneyLog.notice("products=\(loaded.count, privacy: .public)")
         } catch {
             moneyLog.error("loadProducts failed: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    private static func days(in period: Product.SubscriptionPeriod) -> Int {
+        switch period.unit {
+        case .day: period.value
+        case .week: period.value * 7
+        case .month: period.value * 30
+        case .year: period.value * 365
+        @unknown default: period.value
         }
     }
 

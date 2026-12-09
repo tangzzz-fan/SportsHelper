@@ -30,6 +30,7 @@ struct SettingsSheet: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(spacing: 16) {
+                        ProSettingsCard()
                         reminderCard
                         statusCard
                         voiceCard

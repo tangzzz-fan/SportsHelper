@@ -120,7 +120,26 @@ enum A11y {
         static let healthNotice = "settings.healthNotice"
         static let healthNoticeEntry = "settings.healthNotice.entry"
         static let countersEntry = "settings.counters.entry"
+        static let proCard = "settings.proCard"
+        static let proUpgrade = "settings.pro.upgrade"
+        static let proRestore = "settings.pro.restore"
+        static let proManage = "settings.pro.manage"
         static let done = "settings.done"
         static let erase = "settings.erase"
+    }
+
+    enum Paywall {
+        static let root = "paywall.root"
+        static let title = "paywall.title"
+        static let headline = "paywall.headline"
+        static let close = "paywall.close"
+        static let purchase = "paywall.purchase"
+        static let restore = "paywall.restore"
+        static let offerCode = "paywall.offerCode"
+        static let finePrint = "paywall.finePrint"
+        static let loading = "paywall.loading"
+        static let failure = "paywall.failure"
+        static let retry = "paywall.retry"
+        static func plan(_ id: String) -> String { "paywall.plan.\(id)" }
     }
 }
