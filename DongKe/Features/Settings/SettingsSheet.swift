@@ -10,6 +10,8 @@ struct SettingsSheet: View {
 
     @Environment(NotificationService.self) private var notifications
     @Environment(SessionStore.self) private var sessionStore
+    @Environment(StoreKitService.self) private var store
+    @Environment(FreeUsageStore.self) private var usage
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
@@ -19,6 +21,7 @@ struct SettingsSheet: View {
     @Bindable private var deload = DeloadStore.shared
     @Bindable private var rack = LoadRackStore.shared
     @State private var showRackSheet = false
+    @State private var deloadGate = PaywallGate()
 
     @State private var showEraseConfirm = false
     @State private var showHealthNotice = false
@@ -372,7 +375,7 @@ struct SettingsSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Toggle("", isOn: $deload.isEnabled)
+                Toggle("", isOn: deloadWanted)
                     .labelsHidden()
                     .tint(Theme.accent(for: colorScheme))
                     .accessibilityIdentifier(A11y.Settings.deloadToggle)
@@ -381,6 +384,22 @@ struct SettingsSheet: View {
             .padding(16)
         }
         .glassSurface(radius: Theme.Radius.card)
+        .paywallGate($deloadGate) { _ in deload.isEnabled = true }
+    }
+
+    /// 免费态拨过去只会被弹回原位，所以先判定再改值——关掉永远允许。
+    private var deloadWanted: Binding<Bool> {
+        Binding(
+            get: { deload.isEnabled },
+            set: { wanted in
+                guard wanted else {
+                    deload.isEnabled = false
+                    return
+                }
+                guard deloadGate.admit(.autoDeload, tier: store.tier, usage: usage.snapshot) else { return }
+                deload.isEnabled = true
+            }
+        )
     }
 
     private var voiceCard: some View {

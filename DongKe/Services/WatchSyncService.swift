@@ -19,6 +19,8 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     private let lock = NSLock()
     private var latestActivity: Data?
     private var latestPlanRevision: Int?
+    /// 最近一次推给手表的训练上下文。权益刚变成 Pro 时用它把被拦下的那一节补推回去。
+    private var latestWorkout: WatchContext?
 
     private override init() {
         session = WCSession.isSupported() ? WCSession.default : nil
@@ -32,8 +34,19 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     }
 
     /// 训练上下文：存一份给会话还原用，同时让手表显示训练页。
+    ///
+    /// 这里同时是腕上跟练的门禁：每推进一组都会走一次，所以按 `sessionId` 记账，
+    /// 同一节只在第一次扣额度。额度用完只影响手表，iPhone 端的训练本体零打断。
+    @MainActor
     func send(_ context: WatchContext) {
         try? WatchContextStore.shared.save(context)
+        lock.lock()
+        latestWorkout = context
+        lock.unlock()
+        guard admitOnWatch(context) else {
+            send(.proRequired(at: Date()))
+            return
+        }
         send(.workout(context))
     }
 
@@ -41,7 +54,39 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     /// 手表那边回待机，不要停在一句「训练已结束」上。
     func endWorkout(_ context: WatchContext) {
         try? WatchContextStore.shared.save(context)
+        lock.lock()
+        latestWorkout = nil
+        lock.unlock()
         send(.idle)
+    }
+
+    @MainActor
+    private func admitOnWatch(_ context: WatchContext) -> Bool {
+        let sessionID = context.checkpoint.sessionId.uuidString
+        switch WatchSyncGate.evaluate(
+            sessionID: sessionID,
+            tier: StoreKitService.shared.tier,
+            ledger: FreeUsageStore.shared.ledger
+        ) {
+        case .requiresPro:
+            watchLog.notice("watch sync blocked: quota used up")
+            return false
+        case .admitted(let consumesQuota):
+            if consumesQuota {
+                FreeUsageStore.shared.recordWatchSync(sessionID: sessionID)
+            }
+            return true
+        }
+    }
+
+    /// 刚买成 Pro：把被拦下的那一节立刻补推回去，别让用户盯着升级页等下一组。
+    @MainActor
+    func republishLastWorkout() {
+        lock.lock()
+        let context = latestWorkout
+        lock.unlock()
+        guard let context else { return }
+        send(context)
     }
 
     func send(_ activity: WatchActivity) {

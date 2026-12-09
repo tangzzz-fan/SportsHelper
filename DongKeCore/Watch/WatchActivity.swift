@@ -55,16 +55,26 @@ public struct WatchActivity: Codable, Equatable, Sendable {
         case idle
         case workout
         case microDose
+        /// 免费额度用完：手机那边训练照常进行，手表只停下来请用户去 iPhone 升级。
+        case proRequired
     }
 
     public var kind: Kind
     public var workout: WatchContext?
     public var microDose: MicroDoseMirror?
+    /// 被拦下的时刻。没有时间兜底，这句提示会一直挂在表盘上。
+    public var proRequiredAt: Date?
 
-    public init(kind: Kind, workout: WatchContext? = nil, microDose: MicroDoseMirror? = nil) {
+    public init(
+        kind: Kind,
+        workout: WatchContext? = nil,
+        microDose: MicroDoseMirror? = nil,
+        proRequiredAt: Date? = nil
+    ) {
         self.kind = kind
         self.workout = workout
         self.microDose = microDose
+        self.proRequiredAt = proRequiredAt
     }
 
     /// 现在没有任何活动。已结束、今天没练、微剂量做完或中途关掉，都发这个。
@@ -76,6 +86,10 @@ public struct WatchActivity: Codable, Equatable, Sendable {
 
     public static func microDose(_ mirror: MicroDoseMirror) -> WatchActivity {
         WatchActivity(kind: .microDose, microDose: mirror)
+    }
+
+    public static func proRequired(at moment: Date) -> WatchActivity {
+        WatchActivity(kind: .proRequired, proRequiredAt: moment)
     }
 
     /// 老版本的载荷只有 `context` 键。升级瞬间两边可能不同版本，
@@ -94,12 +108,16 @@ public enum WatchDisplay: Equatable, Sendable {
     case idle
     case workout(WatchContext)
     case microDose(MicroDoseMirror)
+    case proRequired
 }
 
 public enum WatchActivityResolver {
     /// 相位切换的宽限。手机每推进一组才重发一帧，中间有几百毫秒空窗；
     /// 没有宽限就会在每个相位交界闪一下待机页。
     public static let microDoseGrace: TimeInterval = 90
+
+    /// 升级引导页挂多久。半小时足够用户掏手机，又不至于把一句话挂一整天。
+    public static let proRequiredGrace: TimeInterval = 1800
 
     /// 通道只能传「最后一次快照」，所以「现在还有没有活动」必须由时间兜底：
     /// 跨天、已结束、越界、过期，一律回落待机。
@@ -128,6 +146,13 @@ public enum WatchActivityResolver {
             // 手机不在了（被杀、断连），环会永远停在 00:00——超过宽限直接收起。
             guard now <= dose.endAt.addingTimeInterval(microDoseGrace) else { return .idle }
             return .microDose(dose)
+        case .proRequired:
+            guard let moment = activity.proRequiredAt,
+                  now <= moment.addingTimeInterval(proRequiredGrace)
+            else {
+                return .idle
+            }
+            return .proRequired
         }
     }
 

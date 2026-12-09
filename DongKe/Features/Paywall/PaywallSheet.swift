@@ -3,6 +3,8 @@ import DongKeCore
 
 struct PaywallSheet: View {
     let feature: ProFeature?
+    /// 付费墙怎么收场由这里报出去：买成、恢复，还是关掉。
+    var onResult: (PaywallOutcome) -> Void = { _ in }
 
     @Environment(StoreKitService.self) var store
     @Environment(\.dismiss) var dismiss
@@ -65,6 +67,9 @@ struct PaywallSheet: View {
         .presentationCornerRadius(Theme.Radius.glassSheet)
         .dongKeOfferCodeRedemption(isPresented: $showOfferCode)
         .accessibilityIdentifier(A11y.Paywall.root)
+        .onAppear {
+            LocalCounters.shared.increment(.paywallShown)
+        }
     }
 
     var hasPrices: Bool {
@@ -85,6 +90,8 @@ struct PaywallSheet: View {
             }
             Spacer(minLength: 0)
             Button {
+                LocalCounters.shared.increment(.paywallDismissed)
+                onResult(.dismissed)
                 dismiss()
             } label: {
                 Image(systemName: Icons.close)

@@ -137,6 +137,8 @@ extension PaywallSheet {
                 try await store.purchase(selected)
                 isBusy = false
                 if case .pro = store.tier {
+                    LocalCounters.shared.increment(.purchaseSucceeded)
+                    onResult(.purchased)
                     dismiss()
                 }
             } catch {
@@ -148,6 +150,7 @@ extension PaywallSheet {
 
     private func restore() {
         guard isBusy == false else { return }
+        LocalCounters.shared.increment(.restoreTapped)
         isBusy = true
         notice = nil
         Task {
@@ -156,6 +159,7 @@ extension PaywallSheet {
                 isBusy = false
                 if case .pro = store.tier {
                     notice = "已恢复购买。"
+                    onResult(.restored)
                 } else {
                     notice = "这个 Apple ID 下没有可恢复的动刻 Pro。"
                 }

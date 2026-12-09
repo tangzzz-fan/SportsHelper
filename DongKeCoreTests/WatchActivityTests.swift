@@ -240,4 +240,37 @@ struct WatchActivityTests {
                 == .idle
         )
     }
+
+    @Test("腕上跟练额度用完：停在升级引导页，不是待机也不是训练页")
+    func proRequiredPageShows() {
+        let activity = WatchActivity.proRequired(at: morning)
+        #expect(WatchActivityResolver.display(activity, now: morning, calendar: calendar) == .proRequired)
+        #expect(
+            WatchActivityResolver.display(
+                activity,
+                now: morning.addingTimeInterval(WatchActivityResolver.proRequiredGrace - 1),
+                calendar: calendar
+            ) == .proRequired
+        )
+    }
+
+    @Test("升级引导页会过期：手机再没消息就回待机，别把一句话挂一整天")
+    func proRequiredPageExpires() {
+        let activity = WatchActivity.proRequired(at: morning)
+        #expect(
+            WatchActivityResolver.display(
+                activity,
+                now: morning.addingTimeInterval(WatchActivityResolver.proRequiredGrace + 1),
+                calendar: calendar
+            ) == .idle
+        )
+    }
+
+    @Test("老版本载荷没有升级引导字段也照样解出来")
+    func decodesLegacyPayload() throws {
+        let data = try #require(#"{"kind":"idle"}"#.data(using: .utf8))
+        let decoded = try JSONDecoder().decode(WatchActivity.self, from: data)
+        #expect(decoded.kind == .idle)
+        #expect(decoded.proRequiredAt == nil)
+    }
 }

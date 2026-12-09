@@ -286,6 +286,13 @@ struct DongKeApp: App {
                 .environment(storeKit)
                 .environment(freeUsage)
                 .environment(NotificationService.shared)
+                .onChange(of: storeKit.tier) { _, tier in
+                    // 刚买成 Pro：手表上那句「去 iPhone 升级」要立刻换回训练页，
+                    // 否则用户得等到下一组推送才恢复。
+                    if case .pro = tier {
+                        WatchSyncService.shared.republishLastWorkout()
+                    }
+                }
         }
         .modelContainer(container)
     }

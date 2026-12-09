@@ -27,6 +27,7 @@ struct PlanReviewView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(PlanStore.self) private var planStore
     @Environment(SetLogStore.self) private var setLogStore
+    @Environment(FreeUsageStore.self) private var usage
     @State private var editing: PlanEditRow?
     @State private var soreParts: Set<BodyPart> = []
     /// 只有用户自己勾了才加版本号：导入往往只是同一份计划的小修，
@@ -200,6 +201,9 @@ struct PlanReviewView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("保存") {
+                    // 记账放在真正落库这一步：在校对页改半天又退出，不该消耗一次额度。
+                    // 本地生成与手动创建不计次（ADR-0001：不用 AI 也能开始）。
+                    usage.recordImport(source: planToSave.source)
                     onSave(planToSave)
                 }
                 .font(Typography.buttonLabel)

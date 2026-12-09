@@ -12,6 +12,8 @@ struct AIGenerateCard: View {
     @Environment(ProfileStore.self) private var profiles
     @Environment(SetLogStore.self) private var setLogs
     @Environment(PlanStore.self) private var plans
+    @Environment(StoreKitService.self) private var store
+    @Environment(FreeUsageStore.self) private var usage
     @Environment(\.colorScheme) private var colorScheme
 
     @State private var isGenerating = false
@@ -23,6 +25,7 @@ struct AIGenerateCard: View {
     /// 默认关：多数人第一次生成时还没有记录，开着只会多一段噪声。
     @State private var includesReceipt = false
     @State private var showReceiptPreview = false
+    @State private var gate = PaywallGate()
 
     private struct BriefSheet: Identifiable {
         let id = UUID()
@@ -96,6 +99,14 @@ struct AIGenerateCard: View {
                 generate(brief: edited)
             }
         }
+        // 买成后接着做：导入接着去确认理解，回执开关直接替用户打开。
+        .paywallGate($gate) { feature in
+            switch feature {
+            case .unlimitedImport: prepareBrief()
+            case .trainingReceipt: includesReceipt = true
+            case .watchSync, .autoDeload: break
+            }
+        }
         .task {
             #if DEBUG
             guard didAutoRun == false else { return }
@@ -166,7 +177,7 @@ struct AIGenerateCard: View {
 
     private var receiptToggle: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Toggle(isOn: $includesReceipt) {
+            Toggle(isOn: receiptWanted) {
                 Text("带上最近 4 周记录")
                     .font(Typography.secondary)
             }
@@ -215,8 +226,24 @@ struct AIGenerateCard: View {
         #endif
     }
 
+    /// 关掉永远允许；打开要过门禁——额度不够就先弹付费墙，别先把开关拨过去再报错。
+    private var receiptWanted: Binding<Bool> {
+        Binding(
+            get: { includesReceipt },
+            set: { wanted in
+                guard wanted else {
+                    includesReceipt = false
+                    return
+                }
+                guard gate.admit(.trainingReceipt, tier: store.tier, usage: usage.snapshot) else { return }
+                includesReceipt = true
+            }
+        )
+    }
+
     private func prepareBrief() {
         guard isGenerating == false else { return }
+        guard gate.admit(.unlimitedImport, tier: store.tier, usage: usage.snapshot) else { return }
         errorText = nil
         needsKeyFix = false
         pendingSheet = BriefSheet(brief: PlanBriefParser.parse(sentence))
@@ -238,6 +265,10 @@ struct AIGenerateCard: View {
                     exercises: exercises,
                     receiptSummary: summary
                 )
+                if summary != nil {
+                    // 真拿到计划才算用掉一次出口；网络失败不该吃掉唯一的免费名额。
+                    usage.recordReceiptCopy()
+                }
                 onGenerated(draft)
             } catch let error as AIClientError {
                 if error == .unauthorized {

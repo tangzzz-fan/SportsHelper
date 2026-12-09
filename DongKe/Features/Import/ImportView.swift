@@ -9,12 +9,15 @@ struct ImportView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(UserExerciseStore.self) private var userExercises
     @Environment(ProfileStore.self) private var profiles
+    @Environment(StoreKitService.self) private var store
+    @Environment(FreeUsageStore.self) private var usage
 
     @State private var text = ""
     @State private var aiSentence = ""
     @State private var draft: ParsedPlanDraft?
     @State private var showReview = false
     @State private var copiedPrompt = false
+    @State private var gate = PaywallGate()
     private let memo = AliasMemoStore()
     private let corrections = CorrectionStore()
 
@@ -69,6 +72,13 @@ struct ImportView: View {
                     )
                     .disabled(!canParse)
                     .accessibilityIdentifier(A11y.Import.parse)
+
+                    if let left = freeImportsLeft {
+                        Text("免费还能导入 \(left) 次")
+                            .font(Typography.micro)
+                            .foregroundStyle(.secondary)
+                            .accessibilityIdentifier(A11y.Paywall.remainingHint)
+                    }
 
                     if let draft, draft.plan == nil {
                         failureCard(draft)
@@ -127,10 +137,31 @@ struct ImportView: View {
                 }
             }
         }
+        // 买成之后直接接着识别，不用用户关掉付费墙再点一次「识别」。
+        .paywallGate($gate) { _ in parse() }
+        .task {
+            #if DEBUG
+            // 截图钩子：自动触发一次识别，用来验证「额度用完 → 付费墙」这条路。
+            guard ProcessInfo.processInfo.environment["DK_IMPORT_AUTOPARSE"] == "1" else { return }
+            try? await Task.sleep(for: .milliseconds(800))
+            parse()
+            #endif
+        }
     }
 
     private var canParse: Bool {
         text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+    }
+
+    /// 只在剩最后一次时说一句。用完那次不在这里说，付费墙自己会讲清楚。
+    private var freeImportsLeft: Int? {
+        guard case .free = store.tier else { return nil }
+        guard case .allowed(let remaining) = FreeQuotaPolicy.evaluate(
+            feature: .unlimitedImport,
+            tier: .free,
+            usage: usage.snapshot
+        ) else { return nil }
+        return remaining == 1 ? remaining : nil
     }
 
     private var editor: some View {
@@ -189,6 +220,7 @@ struct ImportView: View {
     }
 
     private func parse() {
+        guard gate.admit(.unlimitedImport, tier: store.tier, usage: usage.snapshot) else { return }
         let parsed = PlanImportService.parse(text, memory: memo.load(), exercises: userExercises.catalog)
         let corrected = corrections.load().applying(to: parsed)
         draft = corrected

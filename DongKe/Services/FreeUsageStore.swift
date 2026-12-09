@@ -20,15 +20,38 @@ final class FreeUsageStore {
     init(secrets: SecretStoring = KeychainService()) {
         self.secrets = secrets
         var ledger = Self.readLedger(from: secrets)
+        var shouldPersist = true
         #if DEBUG
         if ProcessInfo.processInfo.environment["DK_RESET_QUOTA"] == "1" {
             ledger = FreeQuotaLedger()
             quotaLog.notice("quota reset by env")
         }
+        // 截图与演示用：`DK_QUOTA_SEED=2,3,1` 直接把三个计数预设成「已用次数」。
+        // 不落盘：否则去掉这个环境变量再启动，账本还是被预设的样子。
+        if let raw = ProcessInfo.processInfo.environment["DK_QUOTA_SEED"] {
+            ledger = Self.seeded(from: raw)
+            shouldPersist = false
+            quotaLog.notice("quota seeded by env: \(raw, privacy: .public)")
+        }
         #endif
         self.ledger = ledger
-        persist()
+        if shouldPersist {
+            persist()
+        }
     }
+
+    #if DEBUG
+    private static func seeded(from raw: String) -> FreeQuotaLedger {
+        let counts = raw.split(separator: ",").map {
+            Int($0.trimmingCharacters(in: .whitespaces)) ?? 0
+        }
+        return FreeQuotaLedger(
+            importCount: counts.first ?? 0,
+            watchSyncCount: counts.dropFirst().first ?? 0,
+            receiptCopyCount: counts.dropFirst(2).first ?? 0
+        )
+    }
+    #endif
 
     var snapshot: FreeUsageSnapshot { ledger.snapshot }
 

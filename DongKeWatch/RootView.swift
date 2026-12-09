@@ -64,6 +64,8 @@ struct WatchRootView: View {
                         }
                     case let .microDose(mirror):
                         WatchMicroDoseView(mirror: mirror, now: now)
+                    case .proRequired:
+                        WatchProRequiredView()
                     }
                 }
             }

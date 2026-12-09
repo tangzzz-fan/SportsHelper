@@ -7,6 +7,9 @@ import DongKeCore
 struct ReceiptSheet: View {
     @State private var editable: String
     @Environment(\.dismiss) private var dismiss
+    @Environment(StoreKitService.self) private var store
+    @Environment(FreeUsageStore.self) private var usage
+    @State private var gate = PaywallGate()
 
     init(text: String) {
         _editable = State(initialValue: text)
@@ -25,16 +28,28 @@ struct ReceiptSheet: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("复制") {
-                            UIPasteboard.general.string = editable
-                            LocalCounters.shared.increment(.receiptCopied)
-                            dismiss()
+                            guard gate.admit(
+                                .trainingReceipt,
+                                tier: store.tier,
+                                usage: usage.snapshot
+                            ) else { return }
+                            copy()
                         }
                         .accessibilityIdentifier(A11y.Summary.receiptCopy)
                     }
                 }
         }
+        // 买成后接着复制：用户已经看过全文，不该再走一遍关闭再点。
+        .paywallGate($gate) { _ in copy() }
         .onAppear {
             LocalCounters.shared.increment(.receiptViewed)
         }
+    }
+
+    private func copy() {
+        UIPasteboard.general.string = editable
+        usage.recordReceiptCopy()
+        LocalCounters.shared.increment(.receiptCopied)
+        dismiss()
     }
 }

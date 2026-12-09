@@ -140,6 +140,8 @@ enum A11y {
         static let loading = "paywall.loading"
         static let failure = "paywall.failure"
         static let retry = "paywall.retry"
+        /// 免费额度只剩最后一次时，在按钮下方那一行提示。
+        static let remainingHint = "paywall.remainingHint"
         static func plan(_ id: String) -> String { "paywall.plan.\(id)" }
     }
 }
