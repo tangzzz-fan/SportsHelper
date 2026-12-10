@@ -116,6 +116,13 @@ public extension Weekday {
         guard language == .en else { return chineseName }
         return englishName.prefix(1).uppercased() + englishName.dropFirst()
     }
+
+    /// 三字母缩写（`Thu`）：计划行里星期、今天徽章、时间挤在同一行，
+    /// 全名 `Thursday` 在 44pt 槽里会把当天标题挤成两行。
+    func shortName(in language: CoreLanguage) -> String {
+        guard language == .en else { return chineseName }
+        return String(englishName.prefix(3)).capitalized
+    }
 }
 
 public extension Sex {

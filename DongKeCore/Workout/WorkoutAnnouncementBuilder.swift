@@ -31,7 +31,7 @@ public struct WorkoutAnnouncementBuilder: Sendable {
             for block in day.blocks {
                 for item in block.items {
                     collected[item.itemId] = Exercise(
-                        name: item.name,
+                        name: PlanLocalization.name(for: item, language: language),
                         totalSets: max(1, item.sets),
                         target: item.target,
                         catalogId: item.catalogId

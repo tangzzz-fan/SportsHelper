@@ -266,6 +266,7 @@
 		A08351223595F7812F757CCA /* AIResponseMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6777977A3DE4E258F58418FB /* AIResponseMode.swift */; };
 		A13E1F5C2A38031A677C05A4 /* SessionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985560A5C515142CFA28FF51 /* SessionModels.swift */; };
 		A145922B969FA0DD34ED248A /* ProfileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9FAE79CB629F10529FD1AE3 /* ProfileModels.swift */; };
+		A151BC60B170D9619D02281E /* PlanLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C71A66789A719BC1E6C2F50 /* PlanLocalization.swift */; };
 		A1AD88B707CFD751C30608DD /* DoseReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E557F93442D77AA1593C8B /* DoseReportTests.swift */; };
 		A2B74766DDFBD290836F91E1 /* DongKeCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 90A71C3E0AB55004ED7ECB68 /* DongKeCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A2FE1942FCDA40FDE3BB2410 /* WorkoutCheckpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841D1C16419030DE9EA8A270 /* WorkoutCheckpoint.swift */; };
@@ -284,6 +285,7 @@
 		AD12AAEB83C8F0FD65D1A25D /* SpeechCueCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBFA19A1BC52C87ACFDAE30 /* SpeechCueCoordinatorTests.swift */; };
 		AD2BC19CB8AA71CAA50321EF /* LoadPersistenceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763EEB986525785D1137B045 /* LoadPersistenceUITests.swift */; };
 		AD989CEA80D00BACA2DC891C /* LargeTextStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4917E30899C9FB8E4BFAAAE4 /* LargeTextStore.swift */; };
+		B12905A6694663CFCAC5C5C5 /* WatchDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09153A563ACD3E0AC34BBBCA /* WatchDemo.swift */; };
 		B20EAB16993A03B27277C0AF /* ExerciseFigure.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64AE095E82BB634A080D671 /* ExerciseFigure.swift */; };
 		B2B91C42D77FE564C87A4802 /* DoseAdjustment+Reduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68ED2335E642982822F66F35 /* DoseAdjustment+Reduction.swift */; };
 		B2D4B06E5785E34BF11F64C0 /* Prediction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F552ABB5E37AEBE4D0A6355 /* Prediction.swift */; };
@@ -503,6 +505,7 @@
 		07835A2181449460CC9EC8AB /* NotificationPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPlanTests.swift; sourceTree = "<group>"; };
 		07EFACD7A20E5D2454374AB8 /* DoseContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseContext.swift; sourceTree = "<group>"; };
 		08858064C4587155DEFFB92D /* HistoryStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStatsTests.swift; sourceTree = "<group>"; };
+		09153A563ACD3E0AC34BBBCA /* WatchDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchDemo.swift; sourceTree = "<group>"; };
 		096C53DD5AA7F73522E5D890 /* WatchActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchActivity.swift; sourceTree = "<group>"; };
 		099FB584AA3D573A00D50258 /* AIPlanInterpreter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPlanInterpreter.swift; sourceTree = "<group>"; };
 		0A1235595513A4C67691C071 /* ReminderTrigger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTrigger.swift; sourceTree = "<group>"; };
@@ -616,6 +619,7 @@
 		4A20645487ADDC9C7D048E27 /* PlanSafetyChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanSafetyChecker.swift; sourceTree = "<group>"; };
 		4B1CF68D55D6814911F3CCDD /* BriefConfirmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefConfirmView.swift; sourceTree = "<group>"; };
 		4C0522D63756FB13F06FA46F /* ProgressionAxis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressionAxis.swift; sourceTree = "<group>"; };
+		4C71A66789A719BC1E6C2F50 /* PlanLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanLocalization.swift; sourceTree = "<group>"; };
 		4CC1DD2A03906061DF678382 /* WorkoutSession+State.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkoutSession+State.swift"; sourceTree = "<group>"; };
 		4CF95C008A8E4B440012D702 /* DraftLineScanner+Text.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DraftLineScanner+Text.swift"; sourceTree = "<group>"; };
 		4D6E822361477D2A72535146 /* LocalCounterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCounterTests.swift; sourceTree = "<group>"; };
@@ -1222,6 +1226,7 @@
 				77F68BEF1BC704870290426E /* DongKeWatch.entitlements */,
 				67FE319793E09ACBCB7BA527 /* RootView.swift */,
 				04E00B033DD77DD85A1F7546 /* WatchApp.swift */,
+				09153A563ACD3E0AC34BBBCA /* WatchDemo.swift */,
 				0E022DF8630F96FA82939F81 /* WatchIntentSender.swift */,
 				464C1DBB3817AB98F27B1EBC /* WatchLogSender.swift */,
 				970BAE1E2B7F951100198A33 /* WatchMicroDoseView.swift */,
@@ -1440,6 +1445,7 @@
 			children = (
 				4E78DFFE1AD92A8F87AE90EC /* CoreLanguage.swift */,
 				716AA7ED886FB881D0FCBB47 /* LocalizedNames.swift */,
+				4C71A66789A719BC1E6C2F50 /* PlanLocalization.swift */,
 			);
 			path = Localization;
 			sourceTree = "<group>";
@@ -1938,6 +1944,7 @@
 				08640E78C3F1C4AFDD65D845 /* PlanGenerator.swift in Sources */,
 				D39E139CAA137A1E7DFCFB17 /* PlanImportService.swift in Sources */,
 				8ACCC6640A22A6C0A5C02011 /* PlanJSONExtractor.swift in Sources */,
+				A151BC60B170D9619D02281E /* PlanLocalization.swift in Sources */,
 				977C44CBE08E1685E7ED99AA /* PlanModels.swift in Sources */,
 				B3BEEBA5111A92B4E36F1F65 /* PlanNormalizer.swift in Sources */,
 				1C7E2CF97C79440C8347E1BB /* PlanProposal.swift in Sources */,
@@ -2130,6 +2137,7 @@
 			files = (
 				52940F425E8E47520A29B2A6 /* RootView.swift in Sources */,
 				0E6105C64E0DB0B0219AF40C /* WatchApp.swift in Sources */,
+				B12905A6694663CFCAC5C5C5 /* WatchDemo.swift in Sources */,
 				8AC1CBE8BF1940F4ECA76770 /* WatchIntentSender.swift in Sources */,
 				FF331BF3ADF5F6DEC20B6FC1 /* WatchLogSender.swift in Sources */,
 				C9DCB7A477CB23C1496E0855 /* WatchMicroDoseView.swift in Sources */,

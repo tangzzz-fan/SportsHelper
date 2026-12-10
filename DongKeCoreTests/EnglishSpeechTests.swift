@@ -127,6 +127,18 @@ struct EnglishSpeechTests {
         }
     }
 
+    @Test("中文快照的老计划在英文界面也念英文名")
+    func chinesePlanSpeaksEnglishNames() throws {
+        // 老数据与示例计划的动作名是落库时的中文快照，播报不能照着念。
+        let plan = PlanGenerator.makePlan(profile: UserProfile())
+        let dayIndex = try #require(plan.days.first(where: { !$0.isRestDay })?.dayIndex)
+        let builder = WorkoutAnnouncementBuilder(plan: plan, dayIndex: dayIndex, language: .en)
+        let first = try #require(
+            (0..<60).lazy.compactMap { builder.announcement(forStepAt: $0) }.first
+        )
+        #expect(containsHan(first.text(in: .en)) == false, "英文台词里还有中文：\(first.text(in: .en))")
+    }
+
     @Test("结束语：英文说破纪录与降阶，中文原句不变")
     func narrativeEnglish() {
         let load = Load(type: .dumbbell, value: 10)

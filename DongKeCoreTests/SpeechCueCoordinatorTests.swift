@@ -44,6 +44,34 @@ struct SpeechCueCoordinatorTests {
         #expect(renderer.spoken.isEmpty)
     }
 
+    @Test("同一句台词按语言出口：英文不再是中文模板")
+    func speaksInRequestedLanguage() {
+        let (coordinator, renderer) = coordinator()
+        coordinator.announce(
+            .setStart(name: "Squat", setIndex: 1, totalSets: 4, dose: "12 reps"),
+            language: .en
+        )
+        #expect(renderer.spoken == ["Squat, set 1 of 4, 12 reps"])
+        #expect(coordinator.lastSpokenText == renderer.spoken.first)
+    }
+
+    @Test("会话把语言透传到播报：英文课不会用中文音色念中文台词")
+    func voiceSessionForwardsLanguage() {
+        let plan = PlanGenerator.makePlan(profile: UserProfile())
+        let dayIndex = plan.days.first(where: { !$0.isRestDay })?.dayIndex ?? 1
+        let (coordinator, renderer) = coordinator()
+        let session = WorkoutVoiceSession(
+            plan: plan,
+            dayIndex: dayIndex,
+            coordinator: coordinator,
+            language: .en
+        )
+        session.start(atStep: 0)
+        session.restStarted(seconds: 90)
+        #expect(renderer.spoken.last == "Rest 90 seconds")
+    }
+
+
     @Test("三个条件都满足才念，内容与文案一致")
     func speaksWhenAllowed() {
         let (coordinator, renderer) = coordinator()

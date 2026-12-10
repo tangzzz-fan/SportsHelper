@@ -4,6 +4,8 @@ import Foundation
 public final class WorkoutVoiceSession {
     private let plan: WorkoutPlan
     private let dayIndex: Int
+    /// 台词语言。不传就出中文——历史默认值，别让既有调用点改行为。
+    private let language: CoreLanguage
     private var builder: WorkoutAnnouncementBuilder
     private let cues: SpeechCueCoordinator
     private var lastStepIndex: Int?
@@ -26,15 +28,32 @@ public final class WorkoutVoiceSession {
         }
     }
 
-    public init(plan: WorkoutPlan, dayIndex: Int, coordinator: SpeechCueCoordinator, steps: [FlowStep]? = nil) {
+    public init(
+        plan: WorkoutPlan,
+        dayIndex: Int,
+        coordinator: SpeechCueCoordinator,
+        steps: [FlowStep]? = nil,
+        language: CoreLanguage = .zhHans
+    ) {
         self.plan = plan
         self.dayIndex = dayIndex
-        self.builder = WorkoutAnnouncementBuilder(plan: plan, dayIndex: dayIndex, steps: steps)
+        self.language = language
+        self.builder = WorkoutAnnouncementBuilder(
+            plan: plan,
+            dayIndex: dayIndex,
+            steps: steps,
+            language: language
+        )
         self.cues = coordinator
     }
 
     public func updateScript(_ steps: [FlowStep]) {
-        builder = WorkoutAnnouncementBuilder(plan: plan, dayIndex: dayIndex, steps: steps)
+        builder = WorkoutAnnouncementBuilder(
+            plan: plan,
+            dayIndex: dayIndex,
+            steps: steps,
+            language: language
+        )
     }
 
     public var lastSpokenText: String? {
@@ -60,7 +79,7 @@ public final class WorkoutVoiceSession {
         // 那时候念「开始训练」是错的。
         guard index == 0 else { return }
         if case .set = builder.step(at: index) { return }
-        cues.announce(builder.sessionStart())
+        cues.announce(builder.sessionStart(), language: language)
     }
 
     public func stepChanged(to index: Int, silent: Bool = false) {
@@ -69,7 +88,7 @@ public final class WorkoutVoiceSession {
         guard silent == false, case .set? = builder.step(at: index) else { return }
         pendingPrompts = builder.prompts(at: index)
         firedPrompts = []
-        cues.announce(builder.announcement(forStepAt: index))
+        cues.announce(builder.announcement(forStepAt: index), language: language)
     }
 
     public func setElapsed(_ seconds: Int) {
@@ -79,7 +98,7 @@ public final class WorkoutVoiceSession {
         }
         guard let latest = due.last else { return }
         for prompt in due { firedPrompts.insert(prompt.atSecond) }
-        cues.announce(.setPrompt(latest.prompt))
+        cues.announce(.setPrompt(latest.prompt), language: language)
     }
 
     public func restStarted(seconds: Int, at stepIndex: Int? = nil) {
@@ -87,9 +106,9 @@ public final class WorkoutVoiceSession {
         lastCountdown = nil
         guard seconds > 0 else { return }
         if let stepIndex, let label = builder.nextActionLabel(afterBlockBreakAt: stepIndex) {
-            cues.announce(.blockBreak(seconds: seconds, nextLabel: label))
+            cues.announce(.blockBreak(seconds: seconds, nextLabel: label), language: language)
         } else {
-            cues.announce(.restStart(seconds: seconds))
+            cues.announce(.restStart(seconds: seconds), language: language)
         }
     }
 
@@ -98,19 +117,19 @@ public final class WorkoutVoiceSession {
         guard (1...3).contains(secondsLeft) else { return }
         guard secondsLeft != lastCountdown else { return }
         lastCountdown = secondsLeft
-        cues.announce(.restCountdown(secondsLeft: secondsLeft))
+        cues.announce(.restCountdown(secondsLeft: secondsLeft), language: language)
     }
 
     public func restFinished(nextStepIndex: Int?) {
         guard isActive, level.allowsRestCues else { return }
         lastCountdown = nil
-        cues.announce(builder.restFinished(nextStepIndex: nextStepIndex))
+        cues.announce(builder.restFinished(nextStepIndex: nextStepIndex), language: language)
     }
 
     public func finished(completedSets: Int, extraSets: Int = 0) {
         guard isActive, level.isEnabled else { return }
         isActive = false
-        cues.announce(builder.finished(completedSets: completedSets, extraSets: extraSets))
+        cues.announce(builder.finished(completedSets: completedSets, extraSets: extraSets), language: language)
     }
 
     public func stop() {

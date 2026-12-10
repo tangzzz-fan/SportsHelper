@@ -69,6 +69,51 @@ struct LocalizationCoreTests {
         #expect(SetTarget(type: .distanceM, value: 1200, perSide: false).doseText(in: .zhHans) == "1.2 公里")
     }
 
+    @Test("星期：英文全名与三字母缩写，中文侧两者都是「周X」")
+    func weekdayNames() {
+        #expect(Weekday.thursday.name(in: .en) == "Thursday")
+        #expect(Weekday.thursday.shortName(in: .en) == "Thu")
+        #expect(Weekday.thursday.shortName(in: .zhHans) == "周四")
+        #expect(Weekday.thursday.name(in: .zhHans) == "周四")
+
+        let shorts = Weekday.allCases.map { $0.shortName(in: .en) }
+        #expect(shorts.allSatisfy { $0.count == 3 })
+        #expect(shorts.allSatisfy { containsHan($0) == false })
+        #expect(Set(shorts).count == shorts.count)
+    }
+
+    @Test("计划投影：英文界面下中文快照的动作名换成英文，中文界面原样")
+    func planNameProjection() throws {
+        var plan = PlanGenerator.makePlan(profile: UserProfile())
+        let dayIndex = try #require(plan.days.first(where: { !$0.isRestDay })?.dayIndex)
+        let original = try #require(
+            plan.days.first(where: { $0.dayIndex == dayIndex })?.blocks.first?.items.first
+        )
+        #expect(containsHan(original.name))
+
+        let english = PlanLocalization.localized(plan, language: .en)
+        let localized = try #require(
+            english.days.first(where: { $0.dayIndex == dayIndex })?.blocks.first?.items.first
+        )
+        let entry = try #require(ExerciseLibrary.entry(for: original.catalogId))
+        #expect(localized.name == entry.name(in: .en))
+        #expect(containsHan(localized.name) == false)
+
+        let chinese = PlanLocalization.localized(plan, language: .zhHans)
+        #expect(chinese == plan, "中文界面不该改动计划里的任何字")
+
+        // 自定义动作不在内置库里，名字必须原样保留。
+        let custom = ExercisePrescription(
+            itemId: "u1",
+            catalogId: "user_farmer_carry",
+            name: "农夫行走",
+            sets: 3,
+            target: SetTarget(type: .durationSec, value: 40, perSide: false),
+            restSec: 60
+        )
+        #expect(PlanLocalization.name(for: custom, language: .en) == "农夫行走")
+    }
+
     @Test("枚举文案：英文侧无汉字")
     func enumNamesHaveNoResidue() {
         for group in ExerciseGroup.allCases {

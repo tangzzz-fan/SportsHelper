@@ -28,9 +28,11 @@ public final class SpeechCueCoordinator {
         renderer.profile
     }
 
-    public func announce(_ announcement: WorkoutAnnouncement?) {
+    /// `language` 决定台词用哪种语言念：`WorkoutAnnouncement` 只记参数，
+    /// 文本在这里才成形。默认中文，既有调用点行为不变。
+    public func announce(_ announcement: WorkoutAnnouncement?, language: CoreLanguage = .zhHans) {
         guard policy.allowsSpeech, let announcement else { return }
-        let text = announcement.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = announcement.text(in: language).trimmingCharacters(in: .whitespacesAndNewlines)
         guard text.isEmpty == false else { return }
 
         let request = SpeechRequest(text: text, priority: announcement.priority)
