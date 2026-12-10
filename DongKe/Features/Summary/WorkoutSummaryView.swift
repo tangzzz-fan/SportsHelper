@@ -37,7 +37,7 @@ struct WorkoutSummaryView: View {
                             Text("训练完成")
                                 .font(Typography.actionTitle)
                                 .accessibilityIdentifier(A11y.Workout.summaryTitle)
-                            Text("\(title) · \(recap.durationText)")
+                            Text("\(title) · \(recap.durationText(in: AppLanguage.current))")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -160,11 +160,11 @@ struct WorkoutSummaryView: View {
 
     private var statCard: some View {
         HStack(spacing: 0) {
-            stat("完成", recap.percentText(recap.completionRate), detail: "\(recap.completedSets) 组")
+            stat(String(localized: "完成"), recap.percentText(recap.completionRate), detail: AppLanguage.sets(recap.completedSets))
             divider
-            stat("降阶", recap.percentText(recap.downgradeRate), detail: "\(recap.downgradedSets) 组")
+            stat(String(localized: "降阶"), recap.percentText(recap.downgradeRate), detail: AppLanguage.sets(recap.downgradedSets))
             divider
-            stat("跳过", recap.percentText(recap.skipRate), detail: "\(recap.skippedSets) 组")
+            stat(String(localized: "跳过"), recap.percentText(recap.skipRate), detail: AppLanguage.sets(recap.skippedSets))
         }
         .padding(.vertical, 18)
         .glassSurface(radius: Theme.Radius.glassCard)

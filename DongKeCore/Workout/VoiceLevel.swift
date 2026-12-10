@@ -24,19 +24,31 @@ public enum VoiceLevel: String, CaseIterable, Sendable {
         self == .standard
     }
 
-    public var label: String {
+    public var label: String { label(in: .zhHans) }
+
+    public var detail: String { detail(in: .zhHans) }
+
+    public func label(in language: CoreLanguage) -> String {
         switch self {
-        case .quiet: "静音"
-        case .minimal: "精简"
-        case .standard: "标准"
+        case .quiet: language.pick(zh: "静音", en: "Silent")
+        case .minimal: language.pick(zh: "精简", en: "Minimal")
+        case .standard: language.pick(zh: "标准", en: "Standard")
         }
     }
 
-    public var detail: String {
+    public func detail(in language: CoreLanguage) -> String {
         switch self {
-        case .quiet: "训练全程不发声"
-        case .minimal: "只报每组做什么、多少；休息与倒数不出声"
-        case .standard: "再加休息开始、最后 3 秒倒数、首组动作要点"
+        case .quiet: language.pick(zh: "训练全程不发声", en: "No voice cues at all")
+        case .minimal:
+            language.pick(
+                zh: "只报每组做什么、多少；休息与倒数不出声",
+                en: "Only what to do and how much; no rest or countdown cues"
+            )
+        case .standard:
+            language.pick(
+                zh: "再加休息开始、最后 3 秒倒数、首组动作要点",
+                en: "Adds rest start, the last 3 seconds, and first-set cues"
+            )
         }
     }
 }

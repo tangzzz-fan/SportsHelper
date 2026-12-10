@@ -47,7 +47,7 @@ struct BriefConfirmView: View {
                     goalSection
 
                     if brief.focus.isEmpty == false {
-                        readOnlySection("重点部位", field: .focus, values: brief.focus)
+                        readOnlySection(String(localized: "重点部位"), field: .focus, values: brief.focus)
                     }
                     if brief.unparsed.isEmpty == false {
                         unparsedCard
@@ -93,12 +93,13 @@ struct BriefConfirmView: View {
     var constraintText: String {
         var lines: [String] = []
         if injuries.isEmpty == false {
-            lines.append("档案伤病：\(injuries)")
+            lines.append(String(localized: "档案伤病：\(injuries)"))
         }
         if brief.avoid.isEmpty == false {
-            lines.append("这次避开：\(brief.avoid.joined(separator: "、"))")
+            let list = brief.avoid.joined(separator: AppLanguage.listSeparator)
+            lines.append(String(localized: "这次避开：\(list)"))
         }
-        return lines.joined(separator: "；")
+        return lines.joined(separator: AppLanguage.clauseSeparator)
     }
 
     func toggle(_ day: Weekday) {
@@ -123,17 +124,17 @@ struct BriefConfirmView: View {
     func sourceText(for field: PlanBriefField) -> String {
         switch field {
         case .weekdays:
-            return Set(weekdays) == Set(profile.availableWeekdays) ? "沿用档案" : "你说的"
+            return Set(weekdays) == Set(profile.availableWeekdays) ? String(localized: "沿用档案") : String(localized: "你说的")
         case .sessionMinutes:
-            return minutes == profile.sessionMinutes ? "沿用档案" : "你说的"
+            return minutes == profile.sessionMinutes ? String(localized: "沿用档案") : String(localized: "你说的")
         case .equipment:
-            return Set(equipment) == Set(profile.equipment) ? "沿用档案" : "你说的"
+            return Set(equipment) == Set(profile.equipment) ? String(localized: "沿用档案") : String(localized: "你说的")
         case .goal:
-            return goal == profile.goal ? "沿用档案" : "你说的"
+            return goal == profile.goal ? String(localized: "沿用档案") : String(localized: "你说的")
         case .focus:
-            return "你说的"
+            return String(localized: "你说的")
         case .avoid:
-            return brief.avoid.isEmpty ? "沿用档案" : "你说的"
+            return brief.avoid.isEmpty ? String(localized: "沿用档案") : String(localized: "你说的")
         }
     }
 }

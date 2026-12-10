@@ -133,14 +133,14 @@ struct PlanView: View {
                         .padding(.top, 14)
 
                     HStack(spacing: 10) {
-                        entryButton(title: "动作库", symbol: Icons.library) {
+                        entryButton(title: String(localized: "动作库"), symbol: Icons.library) {
                             showLibrary = true
                         }
-                        entryButton(title: "导入计划", symbol: Icons.importPlan) {
+                        entryButton(title: String(localized: "导入计划"), symbol: Icons.importPlan) {
                             showImport = true
                         }
                         .accessibilityIdentifier(A11y.Plan.importPlan)
-                        entryButton(title: "调整", symbol: Icons.edit) {
+                        entryButton(title: String(localized: "调整"), symbol: Icons.edit) {
                             showAdjust = true
                         }
                         .accessibilityIdentifier(A11y.Plan.adjustEntry)
@@ -306,6 +306,12 @@ struct PlanView: View {
         .glassSurface(radius: Theme.Radius.card)
     }
 
+    /// 「20:30 · 约 35 分钟」：时间本身两种语言一样，只有后半句要翻。
+    private static func timeLine(_ time: TimeOfDay, minutes: Int) -> String {
+        let clock = String(format: "%02d:%02d", time.hour, time.minute)
+        return String(localized: "\(clock) · 约 \(minutes) 分钟")
+    }
+
     private func row(_ weekday: Weekday, _ day: PlanDay?) -> some View {
         let isToday = weekday == todayWeekday
         let isTraining = !(day?.isRestDay ?? true)
@@ -313,7 +319,7 @@ struct PlanView: View {
             selectedDay = day
         } label: {
             HStack(spacing: 12) {
-                Text(weekday.chineseName)
+                Text(weekday.name(in: AppLanguage.current))
                     .font(Typography.secondary.weight(isToday ? .semibold : .regular))
                     .foregroundStyle(isToday ? Theme.accent(for: colorScheme) : .secondary)
                     .frame(minWidth: 44, alignment: .leading)
@@ -324,12 +330,12 @@ struct PlanView: View {
                     .frame(width: 6, height: 6)
 
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(day?.title ?? "休息")
+                    Text(day?.title ?? String(localized: "休息"))
                         .font(Typography.rowTitle.weight(isTraining ? .medium : .regular))
                         .foregroundStyle(isTraining ? .primary : .secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if let time = day?.scheduledTime, isTraining {
-                        Text(String(format: "%02d:%02d · 约 %d 分钟", time.hour, time.minute, day?.estimatedMinutes ?? 0))
+                        Text(Self.timeLine(time, minutes: day?.estimatedMinutes ?? 0))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -343,6 +349,8 @@ struct PlanView: View {
                     Text("今天")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(Theme.accent(for: colorScheme))
+                        .lineLimit(1)
+                        .fixedSize()
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(Theme.halo(for: colorScheme), in: Capsule())
@@ -360,6 +368,6 @@ struct PlanView: View {
         .buttonStyle(PressableGlassStyle())
         .disabled(day == nil)
         .accessibilityIdentifier("\(A11y.Plan.dayRow).\(weekday.rawValue)")
-        .accessibilityHint(day?.isRestDay == true ? "休息日" : "查看当天动作")
+        .accessibilityHint(day?.isRestDay == true ? String(localized: "休息日") : String(localized: "查看当天动作"))
     }
 }

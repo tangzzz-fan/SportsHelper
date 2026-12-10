@@ -31,10 +31,10 @@ final class NotificationService: RestNotificationScheduling {
 
     var statusText: String {
         switch status {
-        case .authorized, .provisional, .ephemeral: "已允许"
-        case .denied: "已拒绝"
-        case .notDetermined: "未决定"
-        @unknown default: "未知"
+        case .authorized, .provisional, .ephemeral: String(localized: "已允许")
+        case .denied: String(localized: "已拒绝")
+        case .notDetermined: String(localized: "未决定")
+        @unknown default: String(localized: "未知")
         }
     }
 

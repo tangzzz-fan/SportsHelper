@@ -28,9 +28,9 @@ enum WatchRingFormat {
         let seconds = max(0, remaining) / 10 * 10
         let minutes = seconds / 60
         let rest = seconds % 60
-        if minutes > 0, rest > 0 { return "\(minutes) 分 \(rest) 秒" }
-        if minutes > 0 { return "\(minutes) 分" }
-        return "\(rest) 秒"
+        if minutes > 0, rest > 0 { return String(localized: "\(minutes) 分 \(rest) 秒") }
+        if minutes > 0 { return String(localized: "\(minutes) 分") }
+        return String(localized: "\(rest) 秒")
     }
 }
 

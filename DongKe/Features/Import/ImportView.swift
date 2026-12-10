@@ -186,12 +186,12 @@ struct ImportView: View {
 
     private func failureTitle(_ draft: ParsedPlanDraft) -> String {
         if draft.issues.contains(where: { $0.message.contains("没粘完整") }) {
-            return "这段内容没粘完整"
+            return String(localized: "这段内容没粘完整")
         }
         if draft.issues.contains(where: { $0.message.contains("内容太多") || $0.message.contains("64KB") }) {
-            return "内容太多了"
+            return String(localized: "内容太多了")
         }
-        return draft.path == .lenientJSON ? "这段 JSON 结构不对" : "没能识别出动作"
+        return draft.path == .lenientJSON ? String(localized: "这段 JSON 结构不对") : String(localized: "没能识别出动作")
     }
 
     private func failureCard(_ draft: ParsedPlanDraft) -> some View {
@@ -230,7 +230,7 @@ struct ImportView: View {
     }
 
     private func startManual() {
-        let fallback = PlanGenerator.makePlan(profile: UserProfile())
+        let fallback = PlanGenerator.makePlan(profile: UserProfile(), language: AppLanguage.current)
         draft = ParsedPlanDraft(plan: fallback, issues: [], rawText: text, path: .freeText)
         showReview = true
     }

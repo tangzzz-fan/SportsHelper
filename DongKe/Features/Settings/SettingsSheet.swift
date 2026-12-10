@@ -66,7 +66,7 @@ struct SettingsSheet: View {
                 }
             }
             .confirmationDialog(
-                "清空后训练记录、计划、档案、我的动作与 API Key 都会删除，无法恢复。",
+                String(localized: "清空后训练记录、计划、档案、我的动作与 API Key 都会删除，无法恢复。"),
                 isPresented: $showEraseConfirm,
                 titleVisibility: .visible
             ) {
@@ -273,7 +273,7 @@ struct SettingsSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("提醒时间要不要挪")
                 .font(Typography.rowTitle)
-            Text("最近三次\(nudge.weekday.chineseName)，你都在提醒之后 \(nudge.averageLateMinutes) 分钟才开练。挪到 \(nudge.to.stringValue)？计划里的训练时间不动。")
+            Text("最近三次\(nudge.weekday.name(in: AppLanguage.current))，你都在提醒之后 \(nudge.averageLateMinutes) 分钟才开练。挪到 \(nudge.to.stringValue)？计划里的训练时间不动。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -411,11 +411,11 @@ struct SettingsSheet: View {
                     Spacer(minLength: 8)
                     Picker("语音提示", selection: $voice.level) {
                         ForEach(VoiceLevel.allCases, id: \.self) { level in
-                            Text(level.label).tag(level)
+                            Text(level.label(in: AppLanguage.current)).tag(level)
                         }
                     }
                     .pickerStyle(.segmented)
-                    .frame(width: 186)
+                    .fixedSize()
                     .accessibilityIdentifier(A11y.Settings.voiceToggle)
                 }
                 Text(caption)
@@ -458,7 +458,9 @@ struct SettingsSheet: View {
     }
 
     private var caption: String {
-        voice.level.isEnabled ? "\(voice.level.detail)；静音键打开时不发声" : voice.level.detail
+        let detail = voice.level.detail(in: AppLanguage.current)
+        guard voice.level.isEnabled else { return detail }
+        return String(localized: "\(detail)；静音键打开时不发声")
     }
 
     private var statusCard: some View {

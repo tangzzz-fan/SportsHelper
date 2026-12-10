@@ -70,7 +70,7 @@ struct EditRowSheet: View {
             Picker("动作", selection: $catalogId) {
                 Text("保留原名「\(row.name)」").tag(String?.none)
                 ForEach(ExerciseLibrary.all) { entry in
-                    Text("\(entry.name)（\(entry.equipment.chineseName)）").tag(String?.some(entry.id))
+                    Text("\(entry.localizedName)（\(entry.equipment.name(in: AppLanguage.current))）").tag(String?.some(entry.id))
                 }
                 if myExercises.isEmpty == false {
                     Section("我的动作") {
@@ -84,19 +84,19 @@ struct EditRowSheet: View {
             .padding(.horizontal, 16)
             .padding(.top, 16)
 
-            Stepper("组数  \(sets)", value: $sets, in: 1...20)
+            Stepper(String(localized: "组数  \(sets)"), value: $sets, in: 1...20)
                 .padding(.horizontal, 16)
                 .padding(.top, 22)
 
             Stepper(
-                row.isDuration ? "每组 \(value) 秒" : "每组 \(value) 次",
+                row.isDuration ? String(localized: "每组 \(value) 秒") : String(localized: "每组 \(value) 次"),
                 value: $value,
                 in: 1...300
             )
             .padding(.horizontal, 16)
             .padding(.top, 14)
 
-            Stepper("组间休息 \(rest) 秒", value: $rest, in: 0...600, step: 15)
+            Stepper(String(localized: "组间休息 \(rest) 秒"), value: $rest, in: 0...600, step: 15)
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
 

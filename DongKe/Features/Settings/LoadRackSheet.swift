@@ -30,8 +30,8 @@ struct LoadRackSheet: View {
 
                     VStack(spacing: 0) {
                         choice(
-                            title: "可调哑铃 / 壶铃",
-                            subtitle: "一次能加固定的一档，比如 2.5kg 或 5kg",
+                            title: String(localized: "可调哑铃 / 壶铃"),
+                            subtitle: String(localized: "一次能加固定的一档，比如 2.5kg 或 5kg"),
                             selected: kind == .adjustable
                         ) {
                             kind = .adjustable
@@ -42,8 +42,8 @@ struct LoadRackSheet: View {
                         Divider().overlay(Color.primary.opacity(0.06)).padding(.leading, 16)
 
                         choice(
-                            title: "固定档位",
-                            subtitle: "只有买回来的那几个重量，比如 4 / 6 / 8 / 10kg",
+                            title: String(localized: "固定档位"),
+                            subtitle: String(localized: "只有买回来的那几个重量，比如 4 / 6 / 8 / 10kg"),
                             selected: kind == .fixed
                         ) {
                             kind = .fixed

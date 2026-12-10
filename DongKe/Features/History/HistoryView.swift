@@ -26,8 +26,8 @@ struct HistoryView: View {
 
     private var formatter: DateFormatter {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_CN")
-        formatter.dateFormat = "M 月 d 日"
+        formatter.locale = Locale(identifier: AppLanguage.isEnglish ? "en_US" : "zh_CN")
+        formatter.setLocalizedDateFormatFromTemplate("MMMd")
         return formatter
     }
 
@@ -125,9 +125,9 @@ struct HistoryView: View {
     private var doseCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline, spacing: 24) {
-                metric(value: "\(report.effectiveSets)", label: "本周有效组")
-                metric(value: "\(store.completedDaysThisWeek) / \(weeklyTarget)", label: "训练天")
-                metric(value: "\(store.streakDays) 天", label: "连续")
+                metric(value: "\(report.effectiveSets)", label: String(localized: "本周有效组"))
+                metric(value: "\(store.completedDaysThisWeek) / \(weeklyTarget)", label: String(localized: "训练天"))
+                metric(value: String(localized: "\(store.streakDays) 天"), label: String(localized: "连续"))
                 Spacer()
             }
 
@@ -157,17 +157,17 @@ struct HistoryView: View {
 
     private var footnote: String {
         guard report.isEmpty == false else {
-            return "练完一组记下来，这里会告诉你这一周每块肌肉练了几组。"
+            return String(localized: "练完一组记下来，这里会告诉你这一周每块肌肉练了几组。")
         }
-        var parts = ["完成 \(report.completedSets) 组"]
+        var parts = [String(localized: "完成 \(report.completedSets) 组")]
         if report.extraSets > 0 {
-            parts.append("额外 \(report.extraSets) 组")
+            parts.append(String(localized: "额外 \(report.extraSets) 组"))
         }
         if report.skippedSets > 0 {
-            parts.append("跳过 \(report.skippedSets) 组")
+            parts.append(String(localized: "跳过 \(report.skippedSets) 组"))
         }
         if acceptedThisWeek > 0 {
-            parts.append("计划改过 \(acceptedThisWeek) 次")
+            parts.append(String(localized: "计划改过 \(acceptedThisWeek) 次"))
         }
         return parts.joined(separator: " · ")
     }
@@ -198,7 +198,7 @@ struct HistoryView: View {
 
     private func muscleRow(_ dose: DoseReport.MuscleDose, peak: Int) -> some View {
         HStack(spacing: 10) {
-            Text(dose.muscle.chineseName)
+            Text(dose.muscle.name(in: AppLanguage.current))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(width: 44, alignment: .leading)
@@ -230,9 +230,9 @@ struct HistoryView: View {
 
     private func deltaText(_ dose: DoseReport.MuscleDose) -> String {
         if dose.previous == 0 {
-            return dose.sets > 0 ? "新" : "—"
+            return dose.sets > 0 ? String(localized: "新") : "—"
         }
-        if dose.delta == 0 { return "持平" }
+        if dose.delta == 0 { return String(localized: "持平") }
         return dose.delta > 0 ? "↑\(dose.delta)" : "↓\(-dose.delta)"
     }
 
@@ -274,7 +274,7 @@ struct HistoryView: View {
 
     private func weekLabel(_ index: Int) -> String {
         let remaining = report.weeklySets.count - 1 - index
-        return remaining == 0 ? "本周" : "\(remaining) 周前"
+        return AppLanguage.weeksAgo(remaining)
     }
 
     private var calibrationCard: some View {
@@ -308,7 +308,7 @@ struct HistoryView: View {
             }
             .frame(height: 68)
 
-            if let headline = calibration.headline {
+            if let headline = calibration.headline(in: AppLanguage.current) {
                 Text(headline)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -326,7 +326,7 @@ struct HistoryView: View {
         let current = HistoryStats.weekStart(for: Date(), calendar: calendar)
         let start = calibration.weeks[index].start
         let gap = calendar.dateComponents([.weekOfYear], from: start, to: current).weekOfYear ?? 0
-        return gap <= 0 ? "本周" : "\(gap) 周前"
+        return AppLanguage.weeksAgo(gap)
     }
 
     private var skipCard: some View {
@@ -337,7 +337,7 @@ struct HistoryView: View {
 
             HStack(spacing: 8) {
                 ForEach(report.skips) { slice in
-                    Text("\(slice.reason.chineseName) \(slice.count)")
+                    Text("\(slice.reason.name(in: AppLanguage.current)) \(slice.count)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 9)

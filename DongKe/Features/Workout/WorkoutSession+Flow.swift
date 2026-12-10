@@ -31,7 +31,7 @@ extension WorkoutSession {
             completedAt: now,
             origin: isExtraCurrentSet ? .extra : .prescribed
         ), now: now)
-        beginRestIfNeeded(seconds: restAfterSec, kicker: "组间休息", now: now)
+        beginRestIfNeeded(seconds: restAfterSec, kicker: String(localized: "组间休息"), now: now)
     }
 
     func downgradeSet(now: Date = Date()) {
@@ -54,7 +54,7 @@ extension WorkoutSession {
             completedAt: now,
             origin: isExtraCurrentSet ? .extra : .prescribed
         ), now: now)
-        beginRestIfNeeded(seconds: restAfterSec, kicker: "组间休息", now: now)
+        beginRestIfNeeded(seconds: restAfterSec, kicker: String(localized: "组间休息"), now: now)
     }
 
     func skipSet(reason: SkipReason = .noTime, now: Date = Date()) {

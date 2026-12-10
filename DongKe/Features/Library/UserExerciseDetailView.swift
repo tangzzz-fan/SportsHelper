@@ -29,7 +29,7 @@ struct UserExerciseDetailView: View {
                     Text("默认剂量")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Text("\(exercise.defaultSets) 组 × \(exercise.defaultValue) \(exercise.doseUnit)，组间休息 \(exercise.restSec) 秒")
+                    Text(String(localized: "\(exercise.defaultSets) 组 × \(exercise.defaultValue) \(exercise.doseUnit)，组间休息 \(exercise.restSec) 秒"))
                         .font(Typography.rowTitle)
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)

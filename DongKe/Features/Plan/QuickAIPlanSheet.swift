@@ -27,7 +27,7 @@ struct QuickAIPlanSheet: View {
                         exercises: userExercises.catalog
                     ) { draft in
                         guard let plan = draft.plan else {
-                            failure = draft.issues.first?.message ?? "生成的内容没能识别成计划，可以重试或改用粘贴导入。"
+                            failure = draft.issues.first?.message ?? String(localized: "生成的内容没能识别成计划，可以重试或改用粘贴导入。")
                             return
                         }
                         failure = nil

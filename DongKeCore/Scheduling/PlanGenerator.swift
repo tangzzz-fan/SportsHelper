@@ -9,7 +9,12 @@ public enum PlanGenerator {
         PlanCatalog.blockedIds(for: injuries)
     }
 
-    public static func makePlan(profile: UserProfile, variation: Int = 0, now: Date = Date()) -> WorkoutPlan {
+    public static func makePlan(
+        profile: UserProfile,
+        variation: Int = 0,
+        now: Date = Date(),
+        language: CoreLanguage = .zhHans
+    ) -> WorkoutPlan {
         let blocked = blockedCatalogIds(for: profile.injuries)
         let available = catalog.filter { item in
             !blocked.contains(item.id) && profile.equipment.contains(item.equipment)
@@ -29,7 +34,7 @@ public enum PlanGenerator {
                     dayIndex: dayIndex,
                     weekday: weekday,
                     isRestDay: true,
-                    title: "休息",
+                    title: language.pick(zh: "休息", en: "Rest"),
                     scheduledTime: nil,
                     estimatedMinutes: 0,
                     blocks: []
@@ -47,13 +52,14 @@ public enum PlanGenerator {
                 dose: dose,
                 rest: rest,
                 profile: profile,
-                variation: variation * (dayIndex + 1)
+                variation: variation * (dayIndex + 1),
+                language: language
             ))
         }
 
         return WorkoutPlan(
             meta: PlanMeta(
-                title: "\(profile.goal.chineseName) · \(profile.level.chineseName)",
+                title: "\(profile.goal.name(in: language)) · \(profile.level.name(in: language))",
                 goal: profile.goal,
                 level: profile.level,
                 daysPerWeek: trainingWeekdays.count,
@@ -214,7 +220,8 @@ public enum PlanGenerator {
         dose: SetTarget,
         rest: Int,
         profile: UserProfile,
-        variation: Int = 0
+        variation: Int = 0,
+        language: CoreLanguage = .zhHans
     ) -> PlanDay {
         let warmup = pool.filter(\.isDynamic).first
         let mainCandidates = pool.filter { $0.joint != .core && !$0.isDynamic }
@@ -254,7 +261,7 @@ public enum PlanGenerator {
             blocks.append(ExerciseBlock(
                 blockId: "\(weekday.rawValue)-warmup",
                 kind: .warmup,
-                title: "热身",
+                title: language.pick(zh: "热身", en: "Warm-up"),
                 rounds: 1,
                 restBetweenItemsSec: 20,
                 restBetweenRoundsSec: 0,
@@ -262,7 +269,7 @@ public enum PlanGenerator {
                     ExercisePrescription(
                         itemId: "\(weekday.rawValue)-warmup-1",
                         catalogId: warmup.id,
-                        name: warmup.name,
+                        name: localizedName(warmup.id, fallback: warmup.name, language: language),
                         sets: 1,
                         target: SetTarget(type: .durationSec, value: 40, perSide: false),
                         restSec: 20,
@@ -276,7 +283,7 @@ public enum PlanGenerator {
         blocks.append(ExerciseBlock(
             blockId: "\(weekday.rawValue)-main",
             kind: .main,
-            title: title(for: dayFocus),
+            title: title(for: dayFocus, language: language),
             rounds: 1,
             restBetweenItemsSec: rest,
             restBetweenRoundsSec: 0,
@@ -284,7 +291,7 @@ public enum PlanGenerator {
                 ExercisePrescription(
                     itemId: "\(weekday.rawValue)-main-\(offset + 1)",
                     catalogId: item.id,
-                    name: item.name,
+                    name: localizedName(item.id, fallback: item.name, language: language),
                     sets: mainSets,
                     target: item.isStatic
                         ? SetTarget(type: .durationSec, value: staticSeconds(for: profile.level), perSide: false)
@@ -300,7 +307,7 @@ public enum PlanGenerator {
             blocks.append(ExerciseBlock(
                 blockId: "\(weekday.rawValue)-core",
                 kind: .cooldown,
-                title: "核心收尾",
+                title: language.pick(zh: "核心收尾", en: "Core finisher"),
                 rounds: 1,
                 restBetweenItemsSec: 30,
                 restBetweenRoundsSec: 0,
@@ -308,7 +315,7 @@ public enum PlanGenerator {
                     ExercisePrescription(
                         itemId: "\(weekday.rawValue)-core-1",
                         catalogId: core.id,
-                        name: core.name,
+                        name: localizedName(core.id, fallback: core.name, language: language),
                         sets: max(1, sets - 1),
                         target: core.isStatic
                             ? SetTarget(type: .durationSec, value: staticSeconds(for: profile.level), perSide: false)
@@ -326,7 +333,7 @@ public enum PlanGenerator {
             dayIndex: weekday.rawValue,
             weekday: weekday,
             isRestDay: false,
-            title: title(for: dayFocus),
+            title: title(for: dayFocus, language: language),
             scheduledTime: TimeOfDay(
                 hour: profile.reminderTime.hour,
                 minute: profile.reminderTime.minute
@@ -336,12 +343,16 @@ public enum PlanGenerator {
         )
     }
 
-    private static func title(for focus: Focus) -> String {
+    private static func title(for focus: Focus, language: CoreLanguage) -> String {
         switch focus {
-        case .lower: "下肢力量"
-        case .upper: "上肢与核心"
-        case .full: "全身循环"
+        case .lower: language.pick(zh: "下肢力量", en: "Lower body strength")
+        case .upper: language.pick(zh: "上肢与核心", en: "Upper body & core")
+        case .full: language.pick(zh: "全身循环", en: "Full body circuit")
         }
+    }
+
+    private static func localizedName(_ id: String, fallback: String, language: CoreLanguage) -> String {
+        ExerciseLibrary.entry(for: id)?.name(in: language) ?? fallback
     }
 
     private static func estimatedMinutes(blocks: [ExerciseBlock]) -> Int {

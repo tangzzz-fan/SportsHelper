@@ -13,10 +13,10 @@ enum StoreKitServiceError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .productUnavailable: "商品信息暂时拿不到，请检查网络后重试。"
-        case .verificationFailed: "这笔交易没能通过系统校验，请稍后再试。"
-        case .pending: "购买正在等待批准，通过后会自动生效。"
-        case .userCancelled: "购买已取消。"
+        case .productUnavailable: String(localized: "商品信息暂时拿不到，请检查网络后重试。")
+        case .verificationFailed: String(localized: "这笔交易没能通过系统校验，请稍后再试。")
+        case .pending: String(localized: "购买正在等待批准，通过后会自动生效。")
+        case .userCancelled: String(localized: "购买已取消。")
         }
     }
 }

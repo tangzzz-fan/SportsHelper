@@ -65,7 +65,7 @@ struct SwapExerciseSheet: View {
     private func row(_ entry: ExerciseEntry) -> some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(entry.name)
+                Text(entry.localizedName)
                     .font(Typography.rowTitle)
                     .foregroundStyle(.primary)
                 Text(subtitle(entry))
@@ -84,8 +84,8 @@ struct SwapExerciseSheet: View {
     }
 
     private func subtitle(_ entry: ExerciseEntry) -> String {
-        var parts = ["\(entry.group.title) · \(entry.equipment.chineseName)"]
-        if entry.cues.isEmpty == false, let cue = entry.cues.first {
+        var parts = ["\(entry.group.title) · \(entry.equipment.name(in: AppLanguage.current))"]
+        if entry.localizedCues.isEmpty == false, let cue = entry.localizedCues.first {
             parts.append(cue)
         }
         return parts.joined(separator: " · ")

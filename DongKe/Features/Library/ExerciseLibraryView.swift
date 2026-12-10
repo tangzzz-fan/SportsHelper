@@ -137,7 +137,7 @@ struct ExerciseLibraryView: View {
             )
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(entry.name)
+                Text(entry.localizedName)
                     .font(Typography.rowTitle)
                     .foregroundStyle(.primary)
                 Text(entry.tagText)

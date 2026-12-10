@@ -32,7 +32,24 @@ public struct SessionRecap: Equatable, Sendable {
         "\(Int((min(1, max(0, rate)) * 100).rounded()))%"
     }
 
-    public var durationText: String {
+    public var durationText: String { durationText(in: .zhHans) }
+
+    public func durationText(in language: CoreLanguage) -> String {
+        guard language == .en else { return chineseDurationText }
+        let total = Int(duration.rounded())
+        if total >= 3600 {
+            let hours = total / 3600
+            let minutes = total % 3600 / 60
+            return minutes == 0 ? "\(hours) hr" : "\(hours) hr \(minutes) min"
+        }
+        if total >= 60 {
+            let seconds = total % 60
+            return seconds == 0 ? "\(total / 60) min" : "\(total / 60) min \(seconds) sec"
+        }
+        return "\(total) sec"
+    }
+
+    private var chineseDurationText: String {
         let total = Int(duration.rounded())
         if total >= 3600 {
             return "\(total / 3600) 小时 \(total % 3600 / 60) 分"

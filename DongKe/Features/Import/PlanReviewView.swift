@@ -121,9 +121,9 @@ struct PlanReviewView: View {
 
     private func label(for kind: PlanDiff.Kind) -> String {
         switch kind {
-        case .added: "新增"
-        case .removed: "换下"
-        case .changed: "调整"
+        case .added: String(localized: "新增")
+        case .removed: String(localized: "换下")
+        case .changed: String(localized: "调整")
         }
     }
 
@@ -269,10 +269,10 @@ struct PlanReviewView: View {
 
     private var pathText: String {
         switch draft.path {
-        case .strictJSON: "按 JSON 严格解析"
-        case .lenientJSON: "按 JSON 补齐后解析"
-        case .freeText: "按文字识别"
-        case .blank: "未识别"
+        case .strictJSON: String(localized: "按 JSON 严格解析")
+        case .lenientJSON: String(localized: "按 JSON 补齐后解析")
+        case .freeText: String(localized: "按文字识别")
+        case .blank: String(localized: "未识别")
         }
     }
 
@@ -309,7 +309,7 @@ struct PlanReviewView: View {
         let items = day.blocks.flatMap(\.items)
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("\(day.weekday.chineseName) · \(day.title)")
+                Text("\(day.weekday.name(in: AppLanguage.current)) · \(day.title)")
                     .font(Typography.cardTitle)
                 Spacer()
                 Text("约 \(day.estimatedMinutes) 分钟")
@@ -397,7 +397,7 @@ struct PlanReviewView: View {
     }
 
     private func doseText(_ item: ExercisePrescription) -> String {
-        let perSide = item.target.perSide ? " / 侧" : ""
-        return "\(item.sets) 组 × \(item.target.doseText)\(perSide) · 休息 \(item.restSec) 秒"
+        let perSide = item.target.perSide ? String(localized: " / 侧") : ""
+        return String(localized: "\(item.sets) 组 × \(item.target.doseText)\(perSide) · 休息 \(item.restSec) 秒")
     }
 }

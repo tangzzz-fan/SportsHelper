@@ -15,7 +15,12 @@ extension WorkoutSession {
         guard let day, let setLogStore else { return nil }
         let ids = Array(Set(day.blocks.flatMap(\.items).map(\.catalogId)))
         let history = setLogStore.logs(forCatalogIds: ids, before: startedAt)
-        return SessionNarrative.headline(logs: logs, history: history, recap: recap)
+        return SessionNarrative.headline(
+            logs: logs,
+            history: history,
+            recap: recap,
+            language: AppLanguage.current
+        )
     }
 
     func appendLog(_ log: SetLog, now: Date) {
@@ -105,7 +110,7 @@ extension WorkoutSession {
     func persist(finishedAt: Date? = nil) {
         store?.upsert(
             id: id,
-            title: kind == .short ? "\(sessionTitle) · 短版" : sessionTitle,
+            title: kind == .short ? String(localized: "\(sessionTitle) · 短版") : sessionTitle,
             plannedSets: plannedSets,
             completedSets: completedSets,
             startedAt: startedAt,
@@ -179,9 +184,9 @@ extension WorkoutSession {
     func autoStartRestIfBreak(now: Date) {
         switch currentStep {
         case let .roundBreak(seconds)?:
-            startRest(seconds: seconds, kicker: "回合休息", now: now)
+            startRest(seconds: seconds, kicker: String(localized: "回合休息"), now: now)
         case let .blockBreak(seconds, nextTitle)?:
-            startRest(seconds: seconds, kicker: "下一项 · \(nextTitle)", now: now)
+            startRest(seconds: seconds, kicker: String(localized: "下一项 · \(nextTitle)"), now: now)
         case .finished?:
             finish(now: now)
         default:

@@ -29,9 +29,9 @@ struct RestSheetView: View {
         let seconds = remaining / 10 * 10
         let minutes = seconds / 60
         let rest = seconds % 60
-        if minutes > 0, rest > 0 { return "\(minutes) 分 \(rest) 秒" }
-        if minutes > 0 { return "\(minutes) 分" }
-        return "\(rest) 秒"
+        if minutes > 0, rest > 0 { return String(localized: "\(minutes) 分 \(rest) 秒") }
+        if minutes > 0 { return String(localized: "\(minutes) 分") }
+        return String(localized: "\(rest) 秒")
     }
 
     /// 卡片内的垂直节奏。
@@ -207,9 +207,9 @@ struct RestSheetView: View {
 
     private var buttonRow: some View {
         HStack(spacing: Metrics.buttonSpacing) {
-            sheetButton("+15 秒") { session.extendRest() }
-            sheetButton(isPaused ? "继续" : "暂停") { session.togglePauseRest() }
-            sheetButton("跳过") { session.skipRest() }
+            sheetButton(String(localized: "+15 秒")) { session.extendRest() }
+            sheetButton(isPaused ? String(localized: "继续") : String(localized: "暂停")) { session.togglePauseRest() }
+            sheetButton(String(localized: "跳过")) { session.skipRest() }
                 .accessibilityIdentifier(A11y.Workout.skipRest)
         }
     }

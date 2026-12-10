@@ -9,43 +9,43 @@ extension OnboardingView {
         case .basics:
             VStack(spacing: 12) {
                 chipRow(
-                    title: "字要大一点吗",
-                    options: [(false, "标准"), (true, "大字")],
+                    title: String(localized: "字要大一点吗"),
+                    options: [(false, String(localized: "标准")), (true, String(localized: "大字"))],
                     isSelected: { $0 == largeText.isEnabled }
                 ) { wantsLarge in
                     largeText.isEnabled = wantsLarge
                 }
-                stepperCard("身高", value: "\(draft.profile.heightCm) cm") {
+                stepperCard(String(localized: "身高"), value: "\(draft.profile.heightCm) cm") {
                     draft.profile.heightCm = clamp(draft.profile.heightCm - 1, 120, 230)
                 } onIncrease: {
                     draft.profile.heightCm = clamp(draft.profile.heightCm + 1, 120, 230)
                 }
-                stepperCard("体重", value: String(format: "%.0f kg", draft.profile.weightKg)) {
+                stepperCard(String(localized: "体重"), value: String(format: "%.0f kg", draft.profile.weightKg)) {
                     draft.profile.weightKg = clamp(draft.profile.weightKg - 1, 30, 250)
                 } onIncrease: {
                     draft.profile.weightKg = clamp(draft.profile.weightKg + 1, 30, 250)
                 }
-                stepperCard("年龄", value: "\(draft.profile.age) 岁") {
+                stepperCard(String(localized: "年龄"), value: String(localized: "\(draft.profile.age) 岁")) {
                     draft.profile.age = clamp(draft.profile.age - 1, 14, 90)
                 } onIncrease: {
                     draft.profile.age = clamp(draft.profile.age + 1, 14, 90)
                 }
-                chipRow(title: "性别", options: Sex.allCases.map { ($0, $0.chineseName) }, isSelected: { draft.profile.sex == $0 }) { sex in
+                chipRow(title: String(localized: "性别"), options: Sex.allCases.map { ($0, $0.name(in: AppLanguage.current)) }, isSelected: { draft.profile.sex == $0 }) { sex in
                     draft.profile.sex = sex
                 }
             }
         case .goal:
-            chipGrid(title: "目标", options: goalOptions, isSelected: { draft.profile.goal == $0 }) { goal in
+            chipGrid(title: String(localized: "目标"), options: goalOptions, isSelected: { draft.profile.goal == $0 }) { goal in
                 draft.profile.goal = goal
             }
         case .level:
             VStack(spacing: 16) {
-                chipGrid(title: "当前水平", options: levelOptions, isSelected: { draft.profile.level == $0 }) { level in
+                chipGrid(title: String(localized: "当前水平"), options: levelOptions, isSelected: { draft.profile.level == $0 }) { level in
                     draft.profile.level = level
                 }
                 chipRow(
-                    title: "每次时长",
-                    options: OnboardingDraft.sessionOptions.map { ($0, "\($0) 分钟") },
+                    title: String(localized: "每次时长"),
+                    options: OnboardingDraft.sessionOptions.map { ($0, String(localized: "\($0) 分钟")) },
                     isSelected: { draft.profile.sessionMinutes == $0 }
                 ) { minutes in
                     draft.profile.sessionMinutes = minutes
@@ -54,15 +54,15 @@ extension OnboardingView {
         case .availability:
             VStack(spacing: 16) {
                 chipRow(
-                    title: "能练的日子",
-                    options: Weekday.allCases.map { ($0, $0.chineseName) },
+                    title: String(localized: "能练的日子"),
+                    options: Weekday.allCases.map { ($0, $0.name(in: AppLanguage.current)) },
                     isSelected: { draft.profile.availableWeekdays.contains($0) }
                 ) { weekday in
                     draft.toggleWeekday(weekday)
                 }
                 chipRow(
-                    title: "手边有什么",
-                    options: Equipment.allCases.map { ($0, $0.chineseName) },
+                    title: String(localized: "手边有什么"),
+                    options: Equipment.allCases.map { ($0, $0.name(in: AppLanguage.current)) },
                     isSelected: { draft.profile.equipment.contains($0) }
                 ) { item in
                     draft.toggleEquipment(item)

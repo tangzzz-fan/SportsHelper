@@ -49,7 +49,7 @@ struct WatchSetSummary: Equatable {
             setCount: exercise.setCount,
             targetType: target.type,
             targetValue: target.value,
-            targetText: target.perSide ? "每侧 \(target.doseText)" : target.doseText,
+            targetText: target.perSide ? String(localized: "每侧 \(target.doseText)") : target.doseText,
             restAfterSec: restAfterSec
         )
     }
@@ -191,7 +191,7 @@ final class WatchWorkoutSession {
             completedAt: now
         )
         pendingCount += 1
-        logStatusText = "已记录（同步中）"
+        logStatusText = String(localized: "已记录（同步中）")
         Task { await enqueueAndFlush(log) }
 
         if let steps = context.checkpoint.steps, index + 1 < steps.count {
@@ -205,9 +205,9 @@ final class WatchWorkoutSession {
             let count = (try? await queue.pendingCount()) ?? 0
             pendingCount = count
             if count > 0, (try? await queue.needsUserAlert()) == true {
-                logStatusText = "待同步超过 24 小时，请打开 iPhone"
+                logStatusText = String(localized: "待同步超过 24 小时，请打开 iPhone")
             } else if count > 0 {
-                logStatusText = "待同步（\(count) 组）"
+                logStatusText = String(localized: "待同步（\(count) 组）")
             }
         }
     }
@@ -226,14 +226,14 @@ final class WatchWorkoutSession {
                 switch outcome {
                 case let .sent(count):
                     pendingCount = 0
-                    logStatusText = "已同步（\(count) 组）"
+                    logStatusText = String(localized: "已同步（\(count) 组）")
                     return
                 case .empty:
                     pendingCount = 0
                     return
                 case let .failed(_, remaining, retryAfter):
                     pendingCount = remaining
-                    logStatusText = "待同步（\(remaining) 组）"
+                    logStatusText = String(localized: "待同步（\(remaining) 组）")
                     delay = retryAfter
                 case let .backingOff(until):
                     delay = max(1, until.timeIntervalSinceNow)
@@ -248,7 +248,7 @@ final class WatchWorkoutSession {
         do {
             pendingCount = try await queue.enqueue(log)
         } catch {
-            logStatusText = "本地暂存失败"
+            logStatusText = String(localized: "本地暂存失败")
             return
         }
         flushPending()

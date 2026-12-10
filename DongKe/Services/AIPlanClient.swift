@@ -20,7 +20,7 @@ final class AIPlanClient: AIPlanGenerating {
     ) async throws -> ParsedPlanDraft {
         #if DEBUG
         if ProcessInfo.processInfo.environment["DK_AI_FAKE"] == "1" {
-            let plan = PlanGenerator.makePlan(profile: profile)
+            let plan = PlanGenerator.makePlan(profile: profile, language: AppLanguage.current)
             let data = try JSONEncoder().encode(plan)
             return try AIPlanInterpreter
                 .interpret(String(decoding: data, as: UTF8.self), memory: memory, exercises: exercises)

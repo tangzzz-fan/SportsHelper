@@ -28,12 +28,12 @@ extension WorkoutView {
     var weeklyDone: String? {
         guard let store = session.store else { return nil }
         let target = session.plan.meta.weeklyTarget(skipped: DaySkipStore.shared.skippedThisWeek())
-        return "本周 \(min(store.completedDaysThisWeek, target)) / \(target)"
+        return String(localized: "本周 \(min(store.completedDaysThisWeek, target)) / \(target)")
     }
 
     var completeButtonTitle: String {
-        guard bonusReps > 0, let target = session.currentTarget else { return "完成本组" }
-        return "完成 \(target.value + bonusReps) 次"
+        guard bonusReps > 0, let target = session.currentTarget else { return String(localized: "完成本组") }
+        return String(localized: "完成 \(target.value + bonusReps) 次")
     }
 
     var bonusRow: some View {
@@ -43,7 +43,7 @@ extension WorkoutView {
                 .foregroundStyle(.secondary)
             HStack(spacing: 8) {
                 ForEach(0...3, id: \.self) { value in
-                    chip(value == 0 ? "刚好" : "+\(value)", on: bonusReps == value) {
+                    chip(value == 0 ? String(localized: "刚好") : "+\(value)", on: bonusReps == value) {
                         bonusReps = value
                     }
                     .accessibilityIdentifier(A11y.Workout.bonusReps(value))
@@ -75,25 +75,25 @@ extension WorkoutView {
     }
 
     var effortTitle: String {
-        isHoldTarget ? "这组还能撑几秒？不选也行" : "这组还剩几次力气？不选也行"
+        isHoldTarget ? String(localized: "这组还能撑几秒？不选也行") : String(localized: "这组还剩几次力气？不选也行")
     }
 
     func effortLabel(_ level: Int) -> String {
         if isHoldTarget {
             switch level {
-            case 1: return "很轻松"
-            case 2: return "还能 10 秒"
-            case 3: return "还能 5 秒"
-            case 4: return "还能 2 秒"
-            default: return "已经力竭"
+            case 1: return String(localized: "很轻松")
+            case 2: return String(localized: "还能 10 秒")
+            case 3: return String(localized: "还能 5 秒")
+            case 4: return String(localized: "还能 2 秒")
+            default: return String(localized: "已经力竭")
             }
         }
         switch level {
-        case 1: return "很轻松"
-        case 2: return "还能 3 次"
-        case 3: return "还能 2 次"
-        case 4: return "还能 1 次"
-        default: return "已经力竭"
+        case 1: return String(localized: "很轻松")
+        case 2: return String(localized: "还能 3 次")
+        case 3: return String(localized: "还能 2 次")
+        case 4: return String(localized: "还能 1 次")
+        default: return String(localized: "已经力竭")
         }
     }
 

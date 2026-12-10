@@ -4,7 +4,7 @@ import DongKeCore
 enum SampleData {
     static let plan = WorkoutPlan(
         meta: PlanMeta(
-            title: "居家减脂 · 4 周",
+            title: AppLanguage.text("居家减脂 · 4 周", "Home fat loss · 4 weeks"),
             goal: .loseFat,
             level: .beginner,
             daysPerWeek: 3,
@@ -15,14 +15,14 @@ enum SampleData {
                 dayIndex: 0,
                 weekday: .thursday,
                 isRestDay: false,
-                title: "下肢力量",
+                title: AppLanguage.text("下肢力量", "Lower body strength"),
                 scheduledTime: TimeOfDay(hour: 20, minute: 30),
                 estimatedMinutes: 30,
                 blocks: [
                     ExerciseBlock(
                         blockId: "b0",
                         kind: .main,
-                        title: "下肢力量",
+                        title: AppLanguage.text("下肢力量", "Lower body strength"),
                         rounds: 1,
                         restBetweenItemsSec: 90,
                         restBetweenRoundsSec: 0,
@@ -75,14 +75,14 @@ enum SampleData {
                 dayIndex: 1,
                 weekday: .saturday,
                 isRestDay: false,
-                title: "上肢与核心",
+                title: AppLanguage.text("上肢与核心", "Upper body & core"),
                 scheduledTime: TimeOfDay(hour: 20, minute: 30),
                 estimatedMinutes: 28,
                 blocks: [
                     ExerciseBlock(
                         blockId: "b1",
                         kind: .main,
-                        title: "上肢与核心",
+                        title: AppLanguage.text("上肢与核心", "Upper body & core"),
                         rounds: 1,
                         restBetweenItemsSec: 75,
                         restBetweenRoundsSec: 0,
@@ -125,7 +125,7 @@ enum SampleData {
                 dayIndex: 2,
                 weekday: .sunday,
                 isRestDay: true,
-                title: "休息",
+                title: AppLanguage.text("休息", "Rest"),
                 scheduledTime: nil,
                 estimatedMinutes: 0,
                 blocks: []

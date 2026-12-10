@@ -16,9 +16,12 @@ extension PaywallSheet {
             selected = plan
             notice = nil
         } label: {
-            HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 12) {
+            // 英文的「14-day free trial」比中文长一倍，横排一定挤爆：
+            // 英文与无障碍字号一律走竖排（标题 / 徽章 / 说明 / 价格各占一行）。
+            let stacked = dynamicTypeSize.isAccessibilitySize || AppLanguage.isEnglish
+            HStack(alignment: stacked ? .top : .center, spacing: 12) {
                 radio(isSelected ? Icons.paywallCheck : nil)
-                if dynamicTypeSize.isAccessibilitySize {
+                if stacked {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(planTitle(plan))
                             .font(Typography.buttonLabel)
@@ -113,9 +116,9 @@ extension PaywallSheet {
 
     private func planTitle(_ plan: ProProductID.Plan) -> String {
         switch plan {
-        case .yearly: "年订"
-        case .monthly: "月订"
-        case .lifetime: "终身买断"
+        case .yearly: String(localized: "年订")
+        case .monthly: String(localized: "月订")
+        case .lifetime: String(localized: "终身买断")
         }
     }
 
@@ -124,16 +127,16 @@ extension PaywallSheet {
         case .yearly:
             var result: [String] = []
             if let saving = yearlySaving() {
-                result.append("省 \(saving)%")
+                result.append(AppLanguage.text("省 \(saving)%", "Save \(saving)%"))
             }
             if let days = store.trialDays[.yearly] {
-                result.append("\(days) 天免费试用")
+                result.append(String(localized: "\(days) 天免费试用"))
             }
             return result
         case .monthly:
             return []
         case .lifetime:
-            return ["早鸟价"]
+            return [String(localized: "早鸟价")]
         }
     }
 
@@ -146,12 +149,12 @@ extension PaywallSheet {
     private func planNote(_ plan: ProProductID.Plan) -> String {
         switch plan {
         case .yearly:
-            return store.trialDays[.yearly].map { _ in "试用结束后按年续费，可随时取消" }
-                ?? "按年续费，可随时取消"
+            return store.trialDays[.yearly].map { _ in String(localized: "试用结束后按年续费，可随时取消") }
+                ?? String(localized: "按年续费，可随时取消")
         case .monthly:
-            return "先按月试试，随时可以停"
+            return String(localized: "先按月试试，随时可以停")
         case .lifetime:
-            return "一次付清，不再续费"
+            return String(localized: "一次付清，不再续费")
         }
     }
 
@@ -161,9 +164,9 @@ extension PaywallSheet {
 
     private func unitText(_ plan: ProProductID.Plan) -> String {
         switch plan {
-        case .yearly: "每年"
-        case .monthly: "每月"
-        case .lifetime: "一次"
+        case .yearly: String(localized: "每年")
+        case .monthly: String(localized: "每月")
+        case .lifetime: String(localized: "一次")
         }
     }
 }

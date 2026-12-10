@@ -62,13 +62,13 @@ enum AppShellPreview {
             active.skipRest()
             active.endWorkout()
             // 预览里没有日志库，破纪录算不出来；给一句固定文案，用来校对结束页的排版。
-            active.narrative = "深蹲 10kg 做了 12 个，比上次多 2 个"
+            active.narrative = AppLanguage.text("深蹲 10kg 做了 12 个，比上次多 2 个", "Squat 10 kg for 12 reps, up 2 from last time")
             return Configuration(session: active, tab: nil)
         case "rest":
             let active = WorkoutSession(plan: SampleData.plan, dayIndex: dayIndex)
             active.completeSet()
             // 预览里没有日志库，破纪录判定不会触发；给一张固定的庆祝文案，用来校对休息面板的排版。
-            active.recordCelebration = "深蹲最高纪录 13 个"
+            active.recordCelebration = AppLanguage.text("深蹲最高纪录 13 个", "Squat best is 13 reps")
             return Configuration(session: active, tab: nil)
         default:
             return nil

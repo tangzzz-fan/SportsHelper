@@ -15,7 +15,7 @@ struct AISettingsCard: View {
             header
 
             input(
-                title: "接口地址",
+                title: String(localized: "接口地址"),
                 prompt: "https://api.openai.com/v1",
                 text: $baseURL,
                 isSecure: false,
@@ -23,7 +23,7 @@ struct AISettingsCard: View {
             )
 
             input(
-                title: "模型",
+                title: String(localized: "模型"),
                 prompt: AIConfiguration.defaultModel,
                 text: $model,
                 isSecure: false
@@ -32,8 +32,8 @@ struct AISettingsCard: View {
             input(
                 title: "API Key",
                 prompt: store.usesBuiltInKey
-                    ? "正在用 app 内置的 Key，填新的可覆盖"
-                    : (store.hasKey ? "已保存，输入新的可覆盖" : "sk-…"),
+                    ? String(localized: "正在用 app 内置的 Key，填新的可覆盖")
+                    : (store.hasKey ? String(localized: "已保存，输入新的可覆盖") : "sk-…"),
                 text: $keyDraft,
                 isSecure: true
             )
@@ -48,8 +48,8 @@ struct AISettingsCard: View {
             }
 
             Text(store.usesBuiltInKey
-                 ? "现在用的是 app 内置的 Key，只有你主动点「用 AI 生成」时才会把档案与要求发过去。填自己的 Key 就只走你自己的账户。"
-                 : "Key 存在本机钥匙串，不上传。只有你主动点「用 AI 生成」时才会把档案与要求发给你填的这个服务；其余功能离线可用。")
+                 ? String(localized: "现在用的是 app 内置的 Key，只有你主动点「用 AI 生成」时才会把档案与要求发过去。填自己的 Key 就只走你自己的账户。")
+                 : String(localized: "Key 存在本机钥匙串，不上传。只有你主动点「用 AI 生成」时才会把档案与要求发给你填的这个服务；其余功能离线可用。"))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -124,7 +124,7 @@ struct AISettingsCard: View {
                 Button {
                     store.clearKey()
                     keyDraft = ""
-                    feedback = "已清除，回到 app 内置的 Key"
+                    feedback = String(localized: "已清除，回到 app 内置的 Key")
                 } label: {
                     Text("清除 Key")
                         .font(.subheadline.weight(.medium))
@@ -160,11 +160,11 @@ struct AISettingsCard: View {
             do {
                 try store.saveKey(keyDraft)
             } catch {
-                feedback = "Key 没能存进钥匙串，稍后再试"
+                feedback = String(localized: "Key 没能存进钥匙串，稍后再试")
                 return
             }
         }
         keyDraft = ""
-        feedback = store.isConfigured ? "已保存，可以去导入页生成计划" : "已保存地址与模型，还需要填 API Key"
+        feedback = store.isConfigured ? String(localized: "已保存，可以去导入页生成计划") : String(localized: "已保存地址与模型，还需要填 API Key")
     }
 }

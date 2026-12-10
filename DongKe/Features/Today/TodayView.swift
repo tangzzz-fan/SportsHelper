@@ -64,10 +64,7 @@ struct TodayView: View {
     }
 
     private var dateLine: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_CN")
-        formatter.dateFormat = "M 月 d 日 EEE"
-        return formatter.string(from: Date())
+        AppLanguage.dateText(Date(), template: "MMM d EEE")
     }
 
     var body: some View {
@@ -120,7 +117,7 @@ struct TodayView: View {
                             .padding(.top, 22)
                     }
                     if let next = nextTrainingDay, !isRestToday {
-                        Text("下次训练 \(next.weekday.chineseName) \(timeText(next))")
+                        Text("下次训练 \(next.weekday.name(in: AppLanguage.current)) \(timeText(next))")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, 16)
@@ -184,7 +181,7 @@ struct TodayView: View {
             #endif
         }
         .confirmationDialog(
-            "今天先不练？本周目标会少一次，今天不会记成「漏练」。明天照常。",
+            String(localized: "今天先不练？本周目标会少一次，今天不会记成「漏练」。明天照常。"),
             isPresented: $showSkipConfirm,
             titleVisibility: .visible
         ) {

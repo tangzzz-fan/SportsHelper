@@ -27,9 +27,9 @@ struct PlanOriginNotice: View {
     private var text: String? {
         switch source {
         case .ai:
-            "这份计划由 AI 整理。AI 可能写错动作名、组数或时长，也可能漏掉你的旧伤——保存前逐条看一眼，别照单全收。"
+            String(localized: "这份计划由 AI 整理。AI 可能写错动作名、组数或时长，也可能漏掉你的旧伤——保存前逐条看一眼，别照单全收。")
         case .pasteJSON, .pasteText:
-            "这份计划照搬了你粘贴的内容，原文有错它就有错。保存前逐条看一眼。"
+            String(localized: "这份计划照搬了你粘贴的内容，原文有错它就有错。保存前逐条看一眼。")
         case .generated, .manual:
             nil
         }
@@ -41,7 +41,7 @@ struct PlanOriginBadge: View {
 
     var body: some View {
         if source.isMachineWritten {
-            Text(source.chineseName)
+            Text(source.name(in: AppLanguage.current))
                 .font(Typography.capsLabel)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 7)

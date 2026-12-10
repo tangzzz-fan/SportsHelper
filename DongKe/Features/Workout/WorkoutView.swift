@@ -39,14 +39,15 @@ struct WorkoutView: View {
     }
 
     private var doseText: String {
-        prescription?.workoutDoseLine(load: session.currentLoad) ?? ""
+        prescription?.workoutDoseLine(load: session.currentLoad, language: AppLanguage.current) ?? ""
     }
 
     /// 结束页打开回执时才算一次，不在每次 body 刷新里扫日志。
     private var receiptText: String {
         TrainingReceiptBuilder.build(
             logs: setLogs.recentLogs(limit: 600),
-            plan: session.plan
+            plan: session.plan,
+            language: AppLanguage.current
         ).text
     }
 
@@ -66,11 +67,11 @@ struct WorkoutView: View {
     private var cueLines: [String] {
         guard let id = prescription?.catalogId else { return [] }
         guard let entry = ExerciseLibrary.all.first(where: { $0.id == id }) else { return [] }
-        return Array(entry.cues.prefix(2))
+        return Array(entry.localizedCues.prefix(2))
     }
 
     private var halfTargetTitle: String {
-        prescription?.target.type == .durationSec ? "减一半时间" : "减一半次数"
+        prescription?.target.type == .durationSec ? String(localized: "减一半时间") : String(localized: "减一半次数")
     }
 
     /// 第一次遇到负重动作时问一次。问过之后不再自动弹，设置页能改。
@@ -151,7 +152,7 @@ struct WorkoutView: View {
                                     )
 
                                     VStack(spacing: 2) {
-                                        Text(prescription.name)
+                                        Text(prescription.displayName)
                                             .font(Typography.buttonLabel)
                                         Button {
                                             showLoadSheet = true

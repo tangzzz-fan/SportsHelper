@@ -53,7 +53,7 @@ struct RootView: View {
 
     private func finish(with profile: UserProfile) {
         profiles.save(profile)
-        let generated = PlanGenerator.makePlan(profile: profile)
+        let generated = PlanGenerator.makePlan(profile: profile, language: AppLanguage.current)
         planStore.save(generated)
         guard profile.reminderEnabled else { return }
         Task {

@@ -51,16 +51,27 @@ public struct PredictionCalibration: Equatable, Sendable {
 
     public var latest: Double? { weeks.last?.meanAbsoluteError }
 
-    public var headline: String? {
+    public var headline: String? { headline(in: .zhHans) }
+
+    public func headline(in language: CoreLanguage) -> String? {
         guard isPublishable, let last = weeks.last, let first = weeks.first else { return nil }
-        let unitText = unit == .durationSec ? "秒" : "个"
+        let unitText = unit == .durationSec
+            ? language.pick(zh: "秒", en: "sec")
+            : language.pick(zh: "个", en: "reps")
         let now = String(format: "%.1f", last.meanAbsoluteError)
         let before = String(format: "%.1f", first.meanAbsoluteError)
         let gap = max(1, Int((last.start.timeIntervalSince(first.start) / 604_800).rounded()))
+        let weeks = language.pick(zh: "\(gap) 周前", en: gap == 1 ? "1 week ago" : "\(gap) weeks ago")
         if last.meanAbsoluteError < first.meanAbsoluteError {
-            return "比 \(gap) 周前准了：最近一周平均差 \(now) \(unitText)，之前是 \(before) \(unitText)"
+            return language.pick(
+                zh: "比 \(gap) 周前准了：最近一周平均差 \(now) \(unitText)，之前是 \(before) \(unitText)",
+                en: "Better than \(weeks): off by \(now) \(unitText) this week, \(before) \(unitText) before"
+            )
         }
-        return "最近一周平均差 \(now) \(unitText)，\(gap) 周前是 \(before) \(unitText)"
+        return language.pick(
+            zh: "最近一周平均差 \(now) \(unitText)，\(gap) 周前是 \(before) \(unitText)",
+            en: "Off by \(now) \(unitText) this week, \(before) \(unitText) \(weeks)"
+        )
     }
 }
 

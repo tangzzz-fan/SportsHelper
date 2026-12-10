@@ -201,9 +201,9 @@ struct DongKeApp: App {
         let source = SampleData.plan
         let today = SampleData.weekday(for: Date())
         let templates: [(PlanDay, String)] = [
-            (source.days[0], "下肢力量"),
-            (source.days[1], "上肢与核心"),
-            (source.days[0], "下肢力量"),
+            (source.days[0], AppLanguage.text("下肢力量", "Lower body strength")),
+            (source.days[1], AppLanguage.text("上肢与核心", "Upper body & core")),
+            (source.days[0], AppLanguage.text("下肢力量", "Lower body strength")),
         ]
         let offsets = [0, 2, 4]
 
@@ -224,7 +224,7 @@ struct DongKeApp: App {
                     dayIndex: 3 + offset,
                     weekday: shifted(today, by: offset),
                     isRestDay: true,
-                    title: "休息",
+                    title: AppLanguage.text("休息", "Rest"),
                     scheduledTime: nil,
                     estimatedMinutes: 0,
                     blocks: []

@@ -85,23 +85,35 @@ public enum OnboardingStep: Int, CaseIterable, Sendable {
     case availability = 3
     case healthAndReminder = 4
 
-    public var title: String {
+    public var title: String { title(in: .zhHans) }
+
+    public var subtitle: String { subtitle(in: .zhHans) }
+
+    public func title(in language: CoreLanguage) -> String {
         switch self {
-        case .basics: "先认识一下"
-        case .goal: "你想练成什么样"
-        case .level: "从哪一档开始"
-        case .availability: "什么时候能练"
-        case .healthAndReminder: "最后两件事"
+        case .basics: language.pick(zh: "先认识一下", en: "Let's start with you")
+        case .goal: language.pick(zh: "你想练成什么样", en: "What are you training for?")
+        case .level: language.pick(zh: "从哪一档开始", en: "Where do you start?")
+        case .availability: language.pick(zh: "什么时候能练", en: "When can you train?")
+        case .healthAndReminder: language.pick(zh: "最后两件事", en: "Two last things")
         }
     }
 
-    public var subtitle: String {
+    public func subtitle(in language: CoreLanguage) -> String {
         switch self {
-        case .basics: "这些只用来估算强度和热量，不上传"
-        case .goal: "计划会围绕这个目标排优先级"
-        case .level: "选低一档比选高一档安全"
-        case .availability: "训练日与每次时长，决定排期"
-        case .healthAndReminder: "伤病会被避开；提醒按训练日排"
+        case .basics:
+            language.pick(
+                zh: "这些只用来估算强度和热量，不上传",
+                en: "Only used to estimate intensity and calories. Never uploaded"
+            )
+        case .goal: language.pick(zh: "计划会围绕这个目标排优先级", en: "The plan prioritises around this goal")
+        case .level: language.pick(zh: "选低一档比选高一档安全", en: "One notch lower is safer than one higher")
+        case .availability: language.pick(zh: "训练日与每次时长，决定排期", en: "Training days and session length set the schedule")
+        case .healthAndReminder:
+            language.pick(
+                zh: "伤病会被避开；提醒按训练日排",
+                en: "Injuries get avoided; reminders follow your training days"
+            )
         }
     }
 

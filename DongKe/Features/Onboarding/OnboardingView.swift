@@ -24,12 +24,12 @@ struct OnboardingView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 12)
 
-                Text(step.title)
+                Text(step.title(in: AppLanguage.current))
                     .font(Typography.actionTitle)
                     .padding(.horizontal, 20)
                     .padding(.top, 22)
 
-                Text(step.subtitle)
+                Text(step.subtitle(in: AppLanguage.current))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 20)
@@ -117,11 +117,11 @@ struct OnboardingView: View {
     }
 
     var goalOptions: [(PlanGoal, String)] {
-        PlanGoal.allCases.map { ($0, $0.chineseName) }
+        PlanGoal.allCases.map { ($0, $0.name(in: AppLanguage.current)) }
     }
 
     var levelOptions: [(TrainingLevel, String)] {
-        TrainingLevel.allCases.map { ($0, $0.chineseName) }
+        TrainingLevel.allCases.map { ($0, $0.name(in: AppLanguage.current)) }
     }
 
     private func advance() {

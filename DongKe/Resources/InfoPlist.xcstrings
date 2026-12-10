@@ -1,0 +1,48 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : { "state" : "translated", "value" : "DongKe" }
+        },
+        "zh-Hans" : {
+          "stringUnit" : { "state" : "translated", "value" : "动刻" }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speak your training idea and it becomes text in the input field. Audio is transcribed on this device and never uploaded to our servers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用语音说出你的训练想法，转成文字填进输入框。录音只在本机转写，不会上传到我们的服务器。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns one spoken sentence into text so a training plan can be built from it. Recognition prefers on-device processing and no recording is kept."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把你说的一句话转成文字，用来生成训练计划。优先在本机完成识别，不保存录音。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

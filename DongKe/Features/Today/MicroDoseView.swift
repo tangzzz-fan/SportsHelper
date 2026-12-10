@@ -72,7 +72,7 @@ struct MicroDoseView: View {
             Text(dose.name)
                 .font(Typography.buttonLabel)
             ExerciseFigureView(catalogId: dose.catalogId, figureSize: CGSize(width: 180, height: 212), autoPlays: true)
-            Text(isResting ? "组间休息" : "第 \(setIndex) 组 / 共 \(dose.sets) 组")
+            Text(isResting ? String(localized: "组间休息") : String(localized: "第 \(setIndex) 组 / 共 \(dose.sets) 组"))
                 .font(Typography.meta)
                 .foregroundStyle(.secondary)
             Text(timeText)

@@ -8,7 +8,7 @@ import DongKeCore
 @MainActor
 enum ActivePlanProvider {
     static func raw(planStore: PlanStore, profileStore: ProfileStore) -> WorkoutPlan {
-        planStore.plan ?? PlanGenerator.makePlan(profile: profileStore.profile ?? UserProfile())
+        planStore.plan ?? PlanGenerator.makePlan(profile: profileStore.profile ?? UserProfile(), language: AppLanguage.current)
     }
 
     static func current(

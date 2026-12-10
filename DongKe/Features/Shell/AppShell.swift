@@ -3,9 +3,21 @@ import DongKeCore
 
 struct AppShell: View {
     enum Tab: String, CaseIterable {
-        case today = "今日"
-        case plan = "计划"
-        case history = "记录"
+        case today
+        case plan
+        case history
+
+        /// rawValue 是给日志与状态恢复用的稳定键，不能拿来当文案：
+        /// `Text(String)` 走的是 verbatim 路径，永远查不到 String Catalog。
+        var title: LocalizedStringKey {
+            switch self {
+            case .today: "今日"
+            case .plan: "计划"
+            case .history: "记录"
+            }
+        }
+
+        var stringValue: String { rawValue }
     }
 
     @State private var tab: Tab = .today
@@ -37,7 +49,7 @@ struct AppShell: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack {
             Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
 
             Group {
@@ -59,9 +71,13 @@ struct AppShell: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-
+        }
+        // 标签岛用 safeAreaInset 而不是 ZStack 叠放：叠放只是「盖在内容上」，
+        // 计划页底部的按钮与今日页最后一张卡会被它吃掉一截。
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             TabIsland(selection: $tab)
-                .padding(.bottom, 24)
+                .padding(.bottom, 12)
+                .background(.clear)
         }
         .task {
             #if DEBUG
@@ -125,11 +141,11 @@ struct AppShell: View {
             if ProcessInfo.processInfo.environment["DK_SEED_SESSION"] == "1", store.sessions.isEmpty {
                 // 记录页要有多条才有说服力：一周三次、完成率各不相同。
                 let seed: [(String, Int, Int)] = [
-                    ("下肢力量", 12, 12),
-                    ("上肢与核心", 11, 11),
-                    ("下肢力量", 12, 10),
-                    ("上肢与核心", 11, 11),
-                    ("下肢力量", 12, 12),
+                    (AppLanguage.text("下肢力量", "Lower body strength"), 12, 12),
+                    (AppLanguage.text("上肢与核心", "Upper body & core"), 11, 11),
+                    (AppLanguage.text("下肢力量", "Lower body strength"), 12, 10),
+                    (AppLanguage.text("上肢与核心", "Upper body & core"), 11, 11),
+                    (AppLanguage.text("下肢力量", "Lower body strength"), 12, 12),
                 ]
                 for (index, item) in seed.enumerated() {
                     let day = Calendar.current.startOfDay(for: Date())
@@ -150,7 +166,7 @@ struct AppShell: View {
                 let start = Date().addingTimeInterval(-1_800)
                 store.upsert(
                     id: UUID(),
-                    title: "上肢与核心",
+                    title: AppLanguage.text("上肢与核心", "Upper body & core"),
                     plannedSets: 11,
                     completedSets: 11,
                     startedAt: start,
@@ -440,9 +456,9 @@ struct AppShell: View {
 
     private var resumeHint: String? {
         guard let checkpoint = resumeCandidate else { return nil }
-        let title = activePlan.days.first(where: { $0.dayIndex == checkpoint.dayIndex })?.title ?? "上次训练"
+        let title = activePlan.days.first(where: { $0.dayIndex == checkpoint.dayIndex })?.title ?? String(localized: "上次训练")
         let step = min(checkpoint.stepIndex + 1, checkpoint.totalSteps)
-        return "\(title) · 停在第 \(step)/\(checkpoint.totalSteps) 步"
+        return String(localized: "\(title) · 停在第 \(step)/\(checkpoint.totalSteps) 步")
     }
 }
 
@@ -456,7 +472,7 @@ private struct TabIsland: View {
                 Button {
                     selection = tab
                 } label: {
-                    Text(tab.rawValue)
+                    Text(tab.title)
                         .font(.footnote.weight(selection == tab ? .semibold : .regular))
                         .foregroundStyle(selection == tab ? Theme.accent(for: colorScheme) : Color.secondary)
                         .padding(.horizontal, 18)

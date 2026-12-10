@@ -14,7 +14,7 @@ struct ExerciseDetailView: View {
                         catalogId: entry.id,
                         figureSize: CGSize(width: 190, height: 220)
                     )
-                    Text(entry.name)
+                    Text(entry.localizedName)
                         .font(Typography.detailTitle)
                     Text(entry.tagText)
                         .font(.footnote)
@@ -39,15 +39,15 @@ struct ExerciseDetailView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 8)
 
-                block(title: "要点", symbol: Icons.cue, lines: entry.cues)
-                block(title: "常见错误", symbol: Icons.mistake, lines: entry.mistakes)
+                block(title: String(localized: "要点"), symbol: Icons.cue, lines: entry.localizedCues)
+                block(title: String(localized: "常见错误"), symbol: Icons.mistake, lines: entry.localizedMistakes)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("做不动时换成")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.secondary)
                     HStack(spacing: 10) {
-                        Text(entry.regressionName)
+                        Text(entry.localizedRegressionName)
                             .font(Typography.rowTitle)
                         Spacer()
                         if let id = entry.regressionId, let target = ExerciseLibrary.entry(for: id) {

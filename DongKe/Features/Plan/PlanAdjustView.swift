@@ -38,7 +38,8 @@ struct PlanAdjustView: View {
     private var draftPlan: WorkoutPlan {
         PlanGenerator.makePlan(
             profile: draftProfile,
-            variation: plan.revision + 1
+            variation: plan.revision + 1,
+            language: AppLanguage.current
         ).markingSource(.generated, revision: plan.revision + 1)
     }
 
@@ -105,21 +106,21 @@ struct PlanAdjustView: View {
                     section("目标") {
                         HStack(spacing: 8) {
                             ForEach(PlanGoal.selectable, id: \.self) { value in
-                                chip(value.chineseName, on: goal == value) { goal = value }
+                                chip(value.name(in: AppLanguage.current), on: goal == value) { goal = value }
                             }
                         }
                     }
-                    section("难度") {
+                    section(String(localized: "难度")) {
                         HStack(spacing: 8) {
                             ForEach(TrainingLevel.allCases, id: \.self) { value in
-                                chip(value.chineseName, on: level == value) { level = value }
+                                chip(value.name(in: AppLanguage.current), on: level == value) { level = value }
                             }
                         }
                     }
-                    section("每次时长") {
+                    section(String(localized: "每次时长")) {
                         HStack(spacing: 8) {
                             ForEach(minuteChoices, id: \.self) { value in
-                                chip("\(value) 分", on: minutes == value) { minutes = value }
+                                chip(String(localized: "\(value) 分"), on: minutes == value) { minutes = value }
                             }
                         }
                     }
@@ -159,7 +160,7 @@ struct PlanAdjustView: View {
                 }
             }
             .confirmationDialog(
-                "会用新参数排一份计划，替换现在这份。已经练过的记录不受影响。",
+                String(localized: "会用新参数排一份计划，替换现在这份。已经练过的记录不受影响。"),
                 isPresented: $showsConfirm,
                 titleVisibility: .visible
             ) {

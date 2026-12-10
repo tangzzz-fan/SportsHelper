@@ -56,30 +56,30 @@ extension PaywallSheet {
     }
 
     private var ctaTitle: String {
-        guard hasPrices else { return "请先加载价格" }
+        guard hasPrices else { return String(localized: "请先加载价格") }
         if store.trialDays[selected] != nil {
-            return "开始 \(store.trialDays[selected] ?? 0) 天免费试用"
+            return String(localized: "开始 \(store.trialDays[selected] ?? 0) 天免费试用")
         }
         switch selected {
-        case .yearly, .monthly: return "订阅 Pro"
-        case .lifetime: return "一次买断"
+        case .yearly, .monthly: return String(localized: "订阅 Pro")
+        case .lifetime: return String(localized: "一次买断")
         }
     }
 
     private var finePrint: String {
         guard hasPrices else {
-            return "价格取不到时不会发起任何购买。"
+            return String(localized: "价格取不到时不会发起任何购买。")
         }
         let price = priceText(selected)
         switch selected {
         case .yearly, .monthly:
-            let period = selected == .yearly ? "年" : "月"
+            let period = selected == .yearly ? String(localized: "年") : String(localized: "月")
             if let days = store.trialDays[selected] {
-                return "\(days) 天试用后按 \(price)/\(period) 自动续费，可在系统设置中随时取消。"
+                return String(localized: "\(days) 天试用后按 \(price)/\(period) 自动续费，可在系统设置中随时取消。")
             }
-            return "按 \(price)/\(period) 自动续费，可在系统设置中随时取消。"
+            return String(localized: "按 \(price)/\(period) 自动续费，可在系统设置中随时取消。")
         case .lifetime:
-            return "一次付清 \(price)，不再续费。"
+            return String(localized: "一次付清 \(price)，不再续费。")
         }
     }
 
@@ -92,10 +92,18 @@ extension PaywallSheet {
                     legalLinks
                 }
             } else {
-                HStack(spacing: 12) {
-                    actionLinks
-                    dot
-                    legalLinks
+                // 英文四个链接一行放不下，`ViewThatFits` 自动退回两行；
+                // 3.1.2 只要求它们可见，不强求一行。
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        actionLinks
+                        dot
+                        legalLinks
+                    }
+                    VStack(spacing: 8) {
+                        actionLinks
+                        legalLinks
+                    }
                 }
             }
         }
@@ -158,10 +166,10 @@ extension PaywallSheet {
                 try await store.restore()
                 isBusy = false
                 if case .pro = store.tier {
-                    notice = "已恢复购买。"
+                    notice = String(localized: "已恢复购买。")
                     onResult(.restored)
                 } else {
-                    notice = "这个 Apple ID 下没有可恢复的动刻 Pro。"
+                    notice = String(localized: "这个 Apple ID 下没有可恢复的动刻 Pro。")
                 }
             } catch {
                 isBusy = false
@@ -171,7 +179,7 @@ extension PaywallSheet {
     }
 
     private func message(for error: Error) -> String {
-        (error as? LocalizedError)?.errorDescription ?? "购买没完成，请稍后再试。"
+        (error as? LocalizedError)?.errorDescription ?? String(localized: "购买没完成，请稍后再试。")
     }
 }
 

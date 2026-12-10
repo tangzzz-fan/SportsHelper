@@ -34,7 +34,7 @@ struct WatchRootView: View {
     }
 
     private var declinedMessage: String? {
-        declinedSessionId == nil ? nil : "今天先到这儿\n断点还在，明天接着来"
+        declinedSessionId == nil ? nil : String(localized: "今天先到这儿\n断点还在，明天接着来")
     }
 
     var body: some View {

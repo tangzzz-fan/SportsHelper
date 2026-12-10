@@ -30,10 +30,11 @@ public enum WeightText {
 public extension ExercisePrescription {
     /// 训练页那一行：「10kg · 12 次 × 4 组」。
     /// `load` 来自当前会话（用户可能改过），不是处方里的值；传 nil 就是处方没重量。
-    func workoutDoseLine(load: Load?) -> String {
+    func workoutDoseLine(load: Load?, language: CoreLanguage = .zhHans) -> String {
         let weight = load?.shortText ?? ""
         let prefix = weight.isEmpty ? "" : "\(weight) · "
-        let perSide = target.perSide ? " / 侧" : ""
-        return "\(prefix)\(target.doseText)\(perSide) × \(sets) 组"
+        let perSide = target.perSide ? language.pick(zh: " / 侧", en: " / side") : ""
+        let unit = language == .en ? "sets" : "组"
+        return "\(prefix)\(target.doseText(in: language))\(perSide) × \(sets) \(unit)"
     }
 }

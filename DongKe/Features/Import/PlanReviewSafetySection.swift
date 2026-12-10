@@ -34,7 +34,7 @@ struct PlanSorePicker: View {
                 soreParts.insert(part)
             }
         } label: {
-            Text(part.chineseName)
+            Text(part.name(in: AppLanguage.current))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(on ? Color.white : Color.primary.opacity(0.7))
                 .padding(.horizontal, 11)
@@ -69,7 +69,7 @@ struct PlanSafetyCard: View {
     }
 
     private var names: String {
-        soreParts.chineseNames
+        soreParts.localizedNames
     }
 
     private var cleanCard: some View {
@@ -108,14 +108,14 @@ struct PlanSafetyCard: View {
     }
 
     private func lineText(_ issue: SafetyIssue) -> String {
-        let day = plan.days.first { $0.dayIndex == issue.dayIndex }?.weekday.chineseName ?? "第 \(issue.dayIndex + 1) 天"
+        let day = plan.days.first { $0.dayIndex == issue.dayIndex }?.weekday.name(in: AppLanguage.current) ?? String(localized: "第 \(issue.dayIndex + 1) 天")
         switch issue.remedy {
         case let .alternative(name):
-            return "\(issue.exerciseName) · \(day) · 可换成\(name)"
+            return String(localized: "\(issue.exerciseName) · \(day) · 可换成\(name)")
         case let .regression(name):
-            return "\(issue.exerciseName) · \(day) · 可降阶为\(name)"
+            return String(localized: "\(issue.exerciseName) · \(day) · 可降阶为\(name)")
         case .reduce:
-            return "\(issue.exerciseName) · \(day) · 建议减量"
+            return String(localized: "\(issue.exerciseName) · \(day) · 建议减量")
         }
     }
 }
@@ -128,7 +128,7 @@ struct PlanReliefCard: View {
     var body: some View {
         if reliefs.isEmpty == false {
             VStack(alignment: .leading, spacing: 4) {
-                Text("下面这几个对\(soreParts.chineseNames)有帮助")
+                Text("下面这几个对\(soreParts.localizedNames)有帮助")
                     .font(.footnote.weight(.semibold))
                 Text(reliefs.map(\.name).joined(separator: "、"))
                     .font(.caption)
@@ -151,8 +151,11 @@ struct PlanReliefCard: View {
 }
 
 extension Set where Element == BodyPart {
-    var chineseNames: String {
-        BodyPart.allCases.filter { contains($0) }.map(\.chineseName).joined(separator: "、")
+    var localizedNames: String {
+        BodyPart.allCases
+            .filter { contains($0) }
+            .map { $0.name(in: AppLanguage.current) }
+            .joined(separator: AppLanguage.listSeparator)
     }
 }
 

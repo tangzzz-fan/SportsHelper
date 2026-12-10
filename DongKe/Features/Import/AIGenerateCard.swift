@@ -49,8 +49,8 @@ struct AIGenerateCard: View {
             Text("用一句话生成")
                 .font(Typography.cardTitle)
             Text(canGenerate
-                 ? "说一句你的想法，先核对理解，再生成计划；生成后照常在校对页改。"
-                 : "先填接口地址与 API Key，才能在这里直接生成；也可以复制提示词去网页版，再把结果粘回来。")
+                 ? String(localized: "说一句你的想法，先核对理解，再生成计划；生成后照常在校对页改。")
+                 : String(localized: "先填接口地址与 API Key，才能在这里直接生成；也可以复制提示词去网页版，再把结果粘回来。"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -206,7 +206,7 @@ struct AIGenerateCard: View {
 
     /// 只在真要发的时候才算：一次要扫最近 600 条日志。
     private var receiptSummary: String {
-        let plan = plans.plan ?? PlanGenerator.makePlan(profile: profile)
+        let plan = plans.plan ?? PlanGenerator.makePlan(profile: profile, language: AppLanguage.current)
         return TrainingReceiptBuilder.build(logs: setLogs.recentLogs(limit: 600), plan: plan).summary
     }
 
@@ -273,7 +273,7 @@ struct AIGenerateCard: View {
             } catch let error as AIClientError {
                 if error == .unauthorized {
                     ai.clearKey()
-                    errorText = "API Key 被拒绝，已从本机移除，重新填一个再试"
+                    errorText = String(localized: "API Key 被拒绝，已从本机移除，重新填一个再试")
                 } else {
                     errorText = error.message
                 }
@@ -281,7 +281,7 @@ struct AIGenerateCard: View {
             } catch is CancellationError {
                 errorText = nil
             } catch {
-                errorText = "生成没成功，可以重试，或改用粘贴导入"
+                errorText = String(localized: "生成没成功，可以重试，或改用粘贴导入")
             }
             isGenerating = false
         }

@@ -109,11 +109,11 @@ struct PaywallSheet: View {
 
     private var headline: String {
         switch feature {
-        case .unlimitedImport: "AI 导入体验已用完。升级后，粘贴任意计划都不再计数。"
-        case .watchSync: "Apple Watch 腕上跟练的体验次数用完了。升级后每一节都能同步。"
-        case .trainingReceipt: "回执复制体验已用完。升级后可以随时把最近四周交给 AI 修订。"
-        case .autoDeload: "自动减载是 Pro 能力。也可以继续手动在计划里调整。"
-        case nil: "免费版能练完每一节。Pro 把 AI 导入、腕上跟练和回执补齐。"
+        case .unlimitedImport: String(localized: "AI 导入体验已用完。升级后，粘贴任意计划都不再计数。")
+        case .watchSync: String(localized: "Apple Watch 腕上跟练的体验次数用完了。升级后每一节都能同步。")
+        case .trainingReceipt: String(localized: "回执复制体验已用完。升级后可以随时把最近四周交给 AI 修订。")
+        case .autoDeload: String(localized: "自动减载是 Pro 能力。也可以继续手动在计划里调整。")
+        case nil: String(localized: "免费版能练完每一节。Pro 把 AI 导入、腕上跟练和回执补齐。")
         }
     }
 
@@ -121,23 +121,28 @@ struct PaywallSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             benefit(
                 icon: Icons.pro,
-                title: "无限 AI 导入与粘贴",
-                note: "免费版共 \(FreeQuotaPolicy.maxFreeImports) 次，Pro 不限次数"
+                title: String(localized: "无限 AI 导入与粘贴"),
+                note: String(localized: "免费版共 \(FreeQuotaPolicy.maxFreeImports) 次，Pro 不限次数")
             )
             benefit(
                 icon: Icons.watch,
-                title: "Apple Watch 腕上跟练",
-                note: "免费 \(FreeQuotaPolicy.maxFreeWatchSyncs) 节，Pro 无限节"
+                title: String(localized: "Apple Watch 腕上跟练"),
+                note: String(localized: "免费 \(FreeQuotaPolicy.maxFreeWatchSyncs) 节，Pro 无限节")
             )
             benefit(
                 icon: Icons.receipt,
-                title: "训练回执，带 4 周记录回流 AI",
-                note: "免费可复制 \(FreeQuotaPolicy.maxFreeReceiptCopies) 次，Pro 不限"
+                title: String(localized: "训练回执，带 4 周记录回流 AI"),
+                note: AppLanguage.text(
+                    "免费可复制 \(FreeQuotaPolicy.maxFreeReceiptCopies) 次，Pro 不限",
+                    FreeQuotaPolicy.maxFreeReceiptCopies == 1
+                        ? "1 free copy, unlimited with Pro"
+                        : "\(FreeQuotaPolicy.maxFreeReceiptCopies) free copies, unlimited with Pro"
+                )
             )
             benefit(
                 icon: Icons.deload,
-                title: "每 4 周自动减载",
-                note: "按完成率降量，不靠自觉"
+                title: String(localized: "每 4 周自动减载"),
+                note: String(localized: "按完成率降量，不靠自觉")
             )
         }
     }

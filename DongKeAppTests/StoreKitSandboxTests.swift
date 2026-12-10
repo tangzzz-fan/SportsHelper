@@ -18,7 +18,7 @@ struct StoreKitSandboxTests {
     }
 
     private func waitFor(
-        timeout: TimeInterval = 5,
+        timeout: TimeInterval = 15,
         _ condition: @escaping () async -> Bool
     ) async throws {
         let deadline = Date().addingTimeInterval(timeout)

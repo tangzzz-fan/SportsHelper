@@ -41,10 +41,10 @@ extension BriefConfirmView {
     }
 
     var weekdaySection: some View {
-        section("每周哪天", field: .weekdays) {
+        section(String(localized: "每周哪天"), field: .weekdays) {
             LazyVGrid(columns: chips, alignment: .leading, spacing: 8) {
                 ForEach(Weekday.allCases, id: \.self) { day in
-                    chip(day.chineseName, selected: weekdays.contains(day)) {
+                    chip(day.name(in: AppLanguage.current), selected: weekdays.contains(day)) {
                         toggle(day)
                     }
                 }
@@ -60,7 +60,7 @@ extension BriefConfirmView {
         section("每次多久", field: .sessionMinutes) {
             LazyVGrid(columns: chips, alignment: .leading, spacing: 8) {
                 ForEach(options, id: \.self) { value in
-                    chip("\(value) 分钟", selected: minutes == value) {
+                    chip(String(localized: "\(value) 分钟"), selected: minutes == value) {
                         minutes = value
                     }
                 }
@@ -69,10 +69,10 @@ extension BriefConfirmView {
     }
 
     var equipmentSection: some View {
-        section("器械", field: .equipment) {
+        section(String(localized: "器械"), field: .equipment) {
             LazyVGrid(columns: chips, alignment: .leading, spacing: 8) {
                 ForEach(Equipment.allCases, id: \.self) { item in
-                    chip(item.chineseName, selected: equipment.contains(item)) {
+                    chip(item.name(in: AppLanguage.current), selected: equipment.contains(item)) {
                         toggle(item)
                     }
                 }
@@ -81,10 +81,10 @@ extension BriefConfirmView {
     }
 
     var goalSection: some View {
-        section("目标", field: .goal) {
+        section(String(localized: "目标"), field: .goal) {
             LazyVGrid(columns: chips, alignment: .leading, spacing: 8) {
                 ForEach(PlanGoal.allCases, id: \.self) { item in
-                    chip(item.chineseName, selected: goal == item) {
+                    chip(item.name(in: AppLanguage.current), selected: goal == item) {
                         goal = item
                     }
                 }

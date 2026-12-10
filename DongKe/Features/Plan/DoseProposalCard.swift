@@ -20,7 +20,7 @@ struct DoseProposalCard: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(proposal.changes, id: \.itemId) { change in
-                    Text(change.summary)
+                    Text(change.summary(in: AppLanguage.current))
                         .font(Typography.body.weight(.medium))
                         .foregroundStyle(.primary)
                 }

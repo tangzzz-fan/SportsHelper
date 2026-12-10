@@ -101,7 +101,7 @@ struct WatchRestView: View {
         }
         .onChange(of: spokenRemaining) { _, value in
             guard voiceOverEnabled, session.isResting else { return }
-            AccessibilityNotification.Announcement("休息剩余 \(value)").post()
+            AccessibilityNotification.Announcement(String(localized: "休息剩余 \(value)")).post()
         }
     }
 }

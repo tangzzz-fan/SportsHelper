@@ -23,7 +23,7 @@ struct WatchWorkoutView: View {
                 setPage
             }
         case .planChanged:
-            WatchMessageView(title: "计划已更新", detail: "请回到 iPhone 完成或重新开始本次训练")
+            WatchMessageView(title: String(localized: "计划已更新"), detail: String(localized: "请回到 iPhone 完成或重新开始本次训练"))
         case .notInProgress, .expired:
             // 正常路径上这两态已经由 `WatchActivityResolver` 收回待机了；
             // 留这一支只是兜底，别再把「已结束 / 已过期」挂在表盘上。
@@ -77,7 +77,7 @@ struct WatchWorkoutView: View {
     }
 
     private var accessibilityText: String {
-        guard let display = session.currentSet(in: context) else { return "训练已结束" }
+        guard let display = session.currentSet(in: context) else { return String(localized: "训练已结束") }
         var text = "\(display.name)，第 \(display.setIndex) 组，共 \(display.setCount) 组，目标 \(display.targetText)"
         if let status = session.logStatusText {
             text += "，\(status)"

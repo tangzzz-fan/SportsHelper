@@ -184,3 +184,66 @@ public extension EffectivePlanBrief {
             .joined(separator: language.pick(zh: "、", en: ", "))
     }
 }
+
+public extension PlanSource {
+    func name(in language: CoreLanguage) -> String {
+        switch self {
+        case .generated: language.pick(zh: "本地生成", en: "built on device")
+        case .ai: language.pick(zh: "AI 生成", en: "AI generated")
+        case .pasteJSON, .pasteText: language.pick(zh: "导入", en: "imported")
+        case .manual: language.pick(zh: "手动创建", en: "created by hand")
+        }
+    }
+}
+
+
+public extension PlanProposal.Change {
+    /// 变更行（「深蹲 4 组 → 2 组」）。数据层的单位也要跟着语言走。
+    func summary(in language: CoreLanguage) -> String {
+        let name = ExerciseLibrary.entry(for: itemId)?.name(in: language) ?? name
+        if field == .exercise {
+            let to = toName.map { ExerciseLibrary.entry(for: toId ?? "")?.name(in: language) ?? $0 }
+            return "\(name) → \(to ?? language.pick(zh: "换一个", en: "something else"))"
+        }
+        let unit = language.pick(zh: unit, en: Self.englishUnit(field))
+        return "\(name) \(Self.number(fromValue)) \(unit) → \(Self.number(toValue)) \(unit)"
+    }
+
+    private static func englishUnit(_ field: Field) -> String {
+        switch field {
+        case .reps: "reps"
+        case .hold: "sec"
+        case .sets: "sets"
+        case .load: "kg"
+        case .exercise: ""
+        }
+    }
+
+    private static func number(_ value: Double) -> String {
+        value == value.rounded() ? "\(Int(value))" : String(format: "%.1f", value)
+    }
+}
+
+public extension PlanProposal {
+    func headline(in language: CoreLanguage) -> String {
+        if changes.count == 1, droppedItemIds.isEmpty {
+            return changes[0].summary(in: language)
+        }
+        if changes.isEmpty == false, droppedItemIds.isEmpty == false {
+            return language.pick(
+                zh: "\(changes.count) 个动作变轻，去掉 \(droppedItemIds.count) 个",
+                en: "\(changes.count) exercises get lighter, \(droppedItemIds.count) dropped"
+            )
+        }
+        if changes.isEmpty, droppedItemIds.isEmpty == false {
+            return language.pick(
+                zh: "去掉 \(droppedItemIds.count) 个动作",
+                en: "\(droppedItemIds.count) exercises dropped"
+            )
+        }
+        return language.pick(
+            zh: "\(changes.count) 个动作有变化",
+            en: "\(changes.count) exercises change"
+        )
+    }
+}

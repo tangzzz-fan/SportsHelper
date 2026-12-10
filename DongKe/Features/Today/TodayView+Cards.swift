@@ -87,8 +87,8 @@ extension TodayView {
             }
 
             Text(resting
-                 ? "下次训练 \(day.weekday.chineseName) \(timeText(day)) · \(items.count) 个动作"
-                 : "\(items.count) 个动作 · 约 \(day.estimatedMinutes) 分钟 · \(timeText(day))")
+                 ? String(localized: "下次训练 \(day.weekday.name(in: AppLanguage.current)) \(timeText(day)) · \(items.count) 个动作")
+                 : String(localized: "\(items.count) 个动作 · 约 \(day.estimatedMinutes) 分钟 · \(timeText(day))"))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 
@@ -191,9 +191,9 @@ extension TodayView {
     }
 
     private func buttonTitle(resting: Bool, skipped: Bool, done: Bool) -> String {
-        if done { return "再练一次" }
-        if skipped { return "还是练一次" }
-        return resting ? "提前练一次" : "开始训练"
+        if done { return String(localized: "再练一次") }
+        if skipped { return String(localized: "还是练一次") }
+        return resting ? String(localized: "提前练一次") : String(localized: "开始训练")
     }
 
     var nextTrainingDay: PlanDay? {

@@ -93,12 +93,12 @@ struct WatchResumeChoiceView: View {
     }
 
     private var headline: String {
-        guard let set else { return "有一段没练完" }
-        return "第 \(set.setIndex) 组"
+        guard let set else { return String(localized: "有一段没练完") }
+        return String(localized: "第 \(set.setIndex) 组")
     }
 
     private var detail: String {
-        guard let set else { return "接着上次继续" }
-        return "共 \(set.setCount) 组 · \(set.name)"
+        guard let set else { return String(localized: "接着上次继续") }
+        return String(localized: "共 \(set.setCount) 组 · \(set.name)")
     }
 }

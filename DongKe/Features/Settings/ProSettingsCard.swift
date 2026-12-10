@@ -62,19 +62,19 @@ struct ProSettingsCard: View {
     }
 
     private var title: String {
-        isPro ? "动刻 Pro 已生效" : "动刻 Pro"
+        isPro ? String(localized: "动刻 Pro 已生效") : String(localized: "动刻 Pro")
     }
 
     private var subtitle: String {
         if isPro {
-            return "无限 AI 导入、腕上跟练、训练回执与自动减载都已解锁。"
+            return String(localized: "无限 AI 导入、腕上跟练、训练回执与自动减载都已解锁。")
         }
-        return "无限 AI 导入、Watch 跟练、训练回执与自动减载。免费的本地排课与逐组跟练一直可用。"
+        return String(localized: "无限 AI 导入、Watch 跟练、训练回执与自动减载。免费的本地排课与逐组跟练一直可用。")
     }
 
     private var sourceTag: String? {
         guard case .pro(let source) = store.tier else { return nil }
-        return source == .lifetime ? "终身" : "订阅"
+        return source == .lifetime ? String(localized: "终身") : String(localized: "订阅")
     }
 
     @ViewBuilder
@@ -132,12 +132,12 @@ struct ProSettingsCard: View {
         do {
             try await store.restore()
             if case .pro = store.tier {
-                notice = "已恢复购买。"
+                notice = String(localized: "已恢复购买。")
             } else {
-                notice = "这个 Apple ID 下没有可恢复的动刻 Pro。"
+                notice = String(localized: "这个 Apple ID 下没有可恢复的动刻 Pro。")
             }
         } catch {
-            notice = (error as? LocalizedError)?.errorDescription ?? "恢复失败，请稍后再试。"
+            notice = (error as? LocalizedError)?.errorDescription ?? String(localized: "恢复失败，请稍后再试。")
         }
     }
 }

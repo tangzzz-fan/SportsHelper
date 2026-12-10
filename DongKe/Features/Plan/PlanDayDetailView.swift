@@ -65,7 +65,7 @@ struct PlanDayDetailView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .background(backgroundLayer)
-            .navigationTitle("\(day.weekday.chineseName) · \(day.title)")
+            .navigationTitle("\(day.weekday.name(in: AppLanguage.current)) · \(day.title)")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: Binding(
                 get: { detailEntry != nil },
@@ -73,7 +73,7 @@ struct PlanDayDetailView: View {
             )) {
                 if let entry = detailEntry {
                     ExerciseDetailView(entry: entry)
-                        .navigationTitle(entry.name)
+                        .navigationTitle(entry.localizedName)
                 }
             }
             .toolbar {
@@ -210,8 +210,8 @@ struct PlanDayDetailView: View {
     }
 
     private func doseText(_ item: ExercisePrescription) -> String {
-        let perSide = item.target.perSide ? " / 侧" : ""
-        return "\(item.sets) 组 × \(item.target.doseText)\(perSide) · 休息 \(item.restSec) 秒"
+        let perSide = item.target.perSide ? String(localized: " / 侧") : ""
+        return String(localized: "\(item.sets) 组 × \(item.target.doseText)\(perSide) · 休息 \(item.restSec) 秒")
     }
 
     private func safetyLine(_ issue: SafetyIssue) -> some View {
@@ -228,11 +228,11 @@ struct PlanDayDetailView: View {
 
     private func safetyText(_ issue: SafetyIssue) -> String {
         if let alternative = issue.alternativeName {
-            return "\(issue.partText)吃力，可换\(alternative)"
+            return String(localized: "\(issue.partText)吃力，可换\(alternative)")
         }
         if let lighter = issue.regressionName {
-            return "\(issue.partText)吃力，可降阶为\(lighter)"
+            return String(localized: "\(issue.partText)吃力，可降阶为\(lighter)")
         }
-        return "\(issue.partText)吃力，建议减量"
+        return String(localized: "\(issue.partText)吃力，建议减量")
     }
 }

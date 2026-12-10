@@ -4,6 +4,11 @@ options:
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
+  # 开发语言用 en：没有对应本地化的地区（fr/de/ja…）一律落到英文。
+  # String Catalog 的 sourceLanguage 是 zh-Hans——源码里的键就是中文原文，
+  # 换键等于把 900 多行界面文案全改一遍，收益只有「键好看」。
+  developmentLanguage: en
+  knownRegions: [en, zh-Hans]
 settings:
   base:
     SWIFT_VERSION: "6.0"

@@ -32,7 +32,7 @@ final class WorkoutSession: Identifiable {
     /// 用户不用每一组都重新调。
     var lastLoads: [String: Double] = [:]
     var rest: RestState = .idle
-    var restKicker = "组间休息"
+    var restKicker = String(localized: "组间休息")
     /// 换过的动作：`itemId` → 换成的处方。`itemId` 不变，流程、组数、断点都不用改。
     var swapped: [String: ExercisePrescription] = [:]
     /// `itemId` → 原来的 `catalogId`。落库时写进 `swappedFromCatalogId`，剂量按原动作归肌群。
