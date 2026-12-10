@@ -1178,3 +1178,48 @@ security cms -D -i "<profile>.mobileprovision" > /tmp/p.plist && plutil -p /tmp/
 （只有组日志时会出现「3 有效组 / 0 训练天」的穿帮）。
 
 `DK_PREVIEW=detail` 比 `library` 更适合当「动作库」商品图：图示 + 要点 + 常见错误 + 降阶都在一屏。
+
+## 6.44 手表包没有图标，上传直接被校验拒（2026-12-10）
+
+**症状**：上传 1.2.0 (build 3) 后 App Store Connect 报两条：
+
+```
+Missing Info.plist value. A value for the Info.plist key 'CFBundleIconName' is
+missing in the bundle 'app.dongke.ios.watchkitapp'.
+Missing Icons. No icons found for watch application 'DongKe.app/Watch/DongKeWatch.app'.
+Make sure that its Info.plist file includes entries for CFBundleIconFiles.
+```
+
+**本质**：`DongKeWatch` **根本没有 asset catalog**。它的图标一直没做，工程里也没有
+`ASSETCATALOG_COMPILER_APPICON_NAME`——`GENERATE_INFOPLIST_FILE` 只会生成
+`CFBundleIcons` 这类由 actool 供料的结构，没有 catalog 就什么都没有。
+
+**做法**：
+
+1. 新建 `DongKeWatch/Resources/Assets.xcassets/AppIcon.appiconset`，**单尺寸 1024**
+   （`idiom: universal` / `platform: watchos`），并设 `ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon`。
+   这与 Apple 自家手表 App 同构：`NanoCalculator.app` 的 `Assets.car` 里就是一个 1024 的
+   `AppIcon`，Info.plist 也只有嵌套的 `CFBundleIcons → CFBundlePrimaryIcon → CFBundleIconName`，
+   **没有顶层 `CFBundleIconName`，也没有 `CFBundleIconFiles`**。校验器报的那两个键是「一个图标都没找到」
+   时的通用提示，不是要你去手写。
+2. **不能直接拷 iOS 那张 1024**：表盘按圆形遮罩裁，iOS 版把对勾与星角铺到了画布边缘
+   （最远半径 520 > 512），会被切掉。`scripts/gen-watch-icon.py` 做三件事：
+   用归一化卷积把白图形从渐变底里抹掉、把图形重新居中缩到「最远半径 = 0.80 × 512」、再以白色合成。
+
+**验证**（不看 Xcode UI，直接查产物）：
+
+```bash
+plutil -p ".../DongKeWatch.app/Info.plist" | grep -A3 CFBundleIcons   # 有 CFBundlePrimaryIcon → CFBundleIconName
+xcrun assetutil --info ".../DongKeWatch.app/Assets.car" | grep -A3 AppIcon
+```
+
+归档后再看 `DongKe.app/Watch/DongKeWatch.app` 里同样两份东西——校验器看的是嵌入的那份。
+
+## 6.45 `INFOPLIST_KEY_*` 只认白名单，不认识的静默丢弃（2026-12-10）
+
+想给手表包补顶层 `CFBundleIconName`，试了 `INFOPLIST_KEY_CFBundleIconName: AppIcon`：
+构建成功、plist 里没有。再加一个肯定不存在的 `INFOPLIST_KEY_DKProbeKey: hello` 做对照，
+同样不出现——所以是白名单机制在丢键，不是这条键名写错。
+
+**结论**：需要生僻 Info.plist 键时，别指望 `INFOPLIST_KEY_`；要么自己维护整份 plist
+（关掉 `GENERATE_INFOPLIST_FILE`），要么让工具链生成（actool 供料）。这次属于第二种，不需要手写。

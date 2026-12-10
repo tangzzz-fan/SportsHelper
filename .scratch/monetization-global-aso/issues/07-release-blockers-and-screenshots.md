@@ -68,3 +68,19 @@ Blocked by: 03, 04, 06, spec §8 D4/D6/D7
 
 - `compose.py` 当前写死中文字体 `Hiragino Sans GB.ttc`，生成英文图时需切换为 SF Pro / Helvetica Neue 并调整行距与字距，避免英文字符过宽或发虚。
 - 记得保留 2026 Apple 分档要求：必需传 `1206×2622`（Dynamic Island medium），不要误传 `1320×2868` 到 medium 槽。
+
+## 补：上传后被打回的两条图标错误（2026-12-10 晚）
+
+首次上传 1.2.0 (build 3) 被校验拒，两条都指向 `app.dongke.ios.watchkitapp`：
+
+```
+Missing Info.plist value. A value for the Info.plist key 'CFBundleIconName' is missing…
+Missing Icons. No icons found for watch application 'DongKe.app/Watch/DongKeWatch.app'.
+```
+
+根因是 `DongKeWatch` 一直没有 asset catalog，也没有 `ASSETCATALOG_COMPILER_APPICON_NAME`。
+已补 `DongKeWatch/Resources/Assets.xcassets`（单尺寸 1024，`platform: watchos`），
+图标由 `scripts/gen-watch-icon.py` 从 iOS 版派生并留出圆形安全区。
+
+`build 3` 已在 ASC 登记（哪怕处理失败），重传必须换号，因此 `CURRENT_PROJECT_VERSION` 升到 **4**。
+取证方式与 Apple 自家 Watch App 的对照见 `docs/HANDOFF.md` §6.44 / §6.45。
