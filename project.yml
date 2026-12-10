@@ -25,8 +25,8 @@ settings:
     # 版本号放顶层而不是单个 target：embed 的 framework 缺
     # CFBundleShortVersionString 会被 App Store 校验直接拒
     # （`The bundle 'DongKeCore.framework' is missing plist key`）。
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
 targets:
   # Core 是纯 Foundation 逻辑，iPhone 与 Watch 共用同一份源码；
   # 用多 destination 出两个平台的 framework，避免维护第二份「Watch 专用 Core」。
