@@ -42,6 +42,12 @@ enum AppLanguage {
         return count == 1 ? "1 set" : "\(count) sets"
     }
 
+    /// 「1 day / 3 days」。记录页的「连续」用它，别让英文显示成 `1 days`。
+    static func streakDays(_ days: Int) -> String {
+        guard isEnglish else { return "\(days) 天" }
+        return days == 1 ? "1 day" : "\(days) days"
+    }
+
     /// 日期用模板而不是写死格式：中文是「12 月 10 日」，英文是「Dec 10」。
     static func dateText(_ date: Date, template: String) -> String {
         let formatter = DateFormatter()
@@ -63,4 +69,13 @@ extension ExerciseEntry {
     var localizedCues: [String] { cues(in: AppLanguage.current) }
     var localizedMistakes: [String] { mistakes(in: AppLanguage.current) }
     var localizedRegressionName: String { regressionName(in: AppLanguage.current) }
+    var localizedTagText: String { tagText(in: AppLanguage.current) }
+    var localizedPrimaryMuscleText: String { primaryMuscleText(in: AppLanguage.current) }
+}
+
+extension String {
+    /// 词表里的英文是全小写（`quads`），行首标签要首字母大写。
+    var capitalizedFirst: String {
+        prefix(1).uppercased() + dropFirst()
+    }
 }

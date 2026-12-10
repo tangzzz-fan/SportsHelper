@@ -9,14 +9,21 @@ public struct WeekHighlights: Equatable, Sendable {
         self.actions = actions
     }
 
-    public var headline: String? {
+    public var headline: String? { headline(in: .zhHans) }
+
+    public func headline(in language: CoreLanguage) -> String? {
         guard recordsBroken > 0 else { return nil }
-        return "这周 \(recordsBroken) 个动作破了纪录"
+        return language.pick(
+            zh: "这周 \(recordsBroken) 个动作破了纪录",
+            en: "\(recordsBroken) exercise(s) hit a record this week"
+        )
     }
 
-    public var names: String? {
+    public var names: String? { names(in: .zhHans) }
+
+    public func names(in language: CoreLanguage) -> String? {
         guard actions.isEmpty == false else { return nil }
-        return actions.prefix(2).joined(separator: "、")
+        return actions.prefix(2).joined(separator: language.pick(zh: "、", en: ", "))
     }
 }
 

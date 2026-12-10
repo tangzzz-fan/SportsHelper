@@ -100,11 +100,19 @@ public enum PrimaryMuscleMap {
 public extension ExerciseEntry {
     var primaryMuscles: Set<Muscle> { PrimaryMuscleMap.muscles(for: id) }
 
-    var primaryMuscleText: String {
+    var primaryMuscleText: String { primaryMuscleText(in: .zhHans) }
+
+    /// 英文侧按语言取肌群名，分隔符也随之切换（中文顿号 / 英文逗号）。
+    /// 英文词表本身是小写（`quads`），这里当标签用，首字母大写。
+    func primaryMuscleText(in language: CoreLanguage) -> String {
         Muscle.allCases
             .filter { primaryMuscles.contains($0) }
-            .map(\.chineseName)
-            .joined(separator: "、")
+            .map { muscle in
+                let name = muscle.name(in: language)
+                guard language == .en else { return name }
+                return name.prefix(1).uppercased() + name.dropFirst()
+            }
+            .joined(separator: language.pick(zh: "、", en: ", "))
     }
 
     var isStrength: Bool { purposes.contains(.strength) }

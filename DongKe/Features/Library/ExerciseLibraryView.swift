@@ -140,7 +140,7 @@ struct ExerciseLibraryView: View {
                 Text(entry.localizedName)
                     .font(Typography.rowTitle)
                     .foregroundStyle(.primary)
-                Text(entry.tagText)
+                Text(entry.localizedTagText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

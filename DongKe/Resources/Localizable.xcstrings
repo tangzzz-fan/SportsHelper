@@ -1,6 +1,7 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "": {},
     "\n    增肌计划 第一周\n    周一 深蹲 4组×12次，休息90秒\n    保加利亚分腿蹲 3组 每侧10次\n    农夫行走 3组 40米\n\n    周四 平板支撑 3组 每组45秒，休息45秒\n    臀桥 3组×15次\n    ": {
       "extractionState": "manual",
       "localizations": {
@@ -23,6 +24,7 @@
         }
       }
     },
+    " / 共 %@ 组": {},
     " / 共 %lld 组": {
       "extractionState": "manual",
       "localizations": {
@@ -30,6 +32,47 @@
           "stringUnit": {
             "state": "translated",
             "value": " / %lld sets"
+          }
+        }
+      }
+    },
+    "%@": {},
+    "%@ %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ / %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "%@ / %@ 组": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ / %2$@ 组"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
           }
         }
       }
@@ -100,6 +143,30 @@
         }
       }
     },
+    "%@ 个动作": {},
+    "%@ 个训练日 · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ 个训练日 · %2$@"
+          }
+        }
+      }
+    },
+    "%@ 条": {},
+    "%@ 组 × %@ %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ 组 × %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@ 轮": {},
+    "%@%%": {},
     "%@吃力，可换%@": {
       "extractionState": "manual",
       "localizations": {
@@ -129,6 +196,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ feels strained, suggest less volume"
+          }
+        }
+      }
+    },
+    "%@（%@）": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@（%2$@）"
           }
         }
       }
@@ -386,6 +463,7 @@
         }
       }
     },
+    "2.5kg": {},
     "5 分钟": {
       "extractionState": "manual",
       "localizations": {
@@ -397,6 +475,7 @@
         }
       }
     },
+    "5kg": {},
     "AI 会看到你实际做了多少、用了多重，不再从零开始猜。": {
       "extractionState": "manual",
       "localizations": {
@@ -529,6 +608,31 @@
         }
       }
     },
+    "OpenAI 兼容接口，自己填地址与 Key；不填也能用本地排课与粘贴导入": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring your own OpenAI-compatible endpoint and key. Without one, local planning and pasted imports still work."
+          }
+        }
+      }
+    },
+    "sk-… 粘贴你的 Key": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sk-… paste your key"
+          }
+        }
+      }
+    },
+    "·": {},
+    "· %@": {},
+    "「%@」": {},
     "一次": {
       "extractionState": "manual",
       "localizations": {
@@ -958,6 +1062,16 @@
         }
       }
     },
+    "会替换掉当前这份计划，没有副本；已经练过的记录不受影响。改动写进档案，下次重新生成也沿用。第 %@ 版 → 第 %@ 版。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "会替换掉当前这份计划，没有副本；已经练过的记录不受影响。改动写进档案，下次重新生成也沿用。第 %1$@ 版 → 第 %2$@ 版。"
+          }
+        }
+      }
+    },
     "会替换掉当前这份计划，没有副本；已经练过的记录不受影响。改动写进档案，下次重新生成也沿用。第 %lld 版 → 第 %lld 版。": {
       "extractionState": "manual",
       "localizations": {
@@ -1200,6 +1314,7 @@
         }
       }
     },
+    "免费还能导入 %@ 次": {},
     "免费还能导入 %lld 次": {
       "extractionState": "manual",
       "localizations": {
@@ -1222,6 +1337,7 @@
         }
       }
     },
+    "共 %@ 天": {},
     "共 %lld 天": {
       "extractionState": "manual",
       "localizations": {
@@ -1530,6 +1646,9 @@
         }
       }
     },
+    "另有 %@ 组没有动作归属（旧版本记录），没算进上面的分布。": {},
+    "另有 %@ 组额外加练": {},
+    "另有 %@ 组额外加练，计剂量，不计完成率。": {},
     "另有 %lld 组没有动作归属（旧版本记录），没算进上面的分布。": {
       "extractionState": "manual",
       "localizations": {
@@ -2043,6 +2162,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set added — carry on after the rest"
+          }
+        }
+      }
+    },
+    "已完成 %@ / %@ 组": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "已完成 %1$@ / %2$@ 组"
           }
         }
       }
@@ -2894,6 +3023,16 @@
         }
       }
     },
+    "最近三次%@，你都在提醒之后 %@ 分钟才开练。挪到 %@？计划里的训练时间不动。": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "最近三次%1$@，你都在提醒之后 %2$@ 分钟才开练。挪到 %3$@？计划里的训练时间不动。"
+          }
+        }
+      }
+    },
     "最近三次%@，你都在提醒之后 %lld 分钟才开练。挪到 %@？计划里的训练时间不动。": {
       "extractionState": "manual",
       "localizations": {
@@ -2938,6 +3077,17 @@
         }
       }
     },
+    "有 %@ 个动作会让%@明显吃力": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "有 %1$@ 个动作会让%2$@明显吃力"
+          }
+        }
+      }
+    },
+    "有 %@ 处需要先改掉": {},
     "有 %lld 个动作会让%@明显吃力": {
       "extractionState": "manual",
       "localizations": {
@@ -3158,6 +3308,7 @@
         }
       }
     },
+    "正在听…还能说 %@ 秒": {},
     "正在听…还能说 %lld 秒": {
       "extractionState": "manual",
       "localizations": {
@@ -3198,6 +3349,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatic deload every 4 weeks"
+          }
+        }
+      }
+    },
+    "每周 %@ 天 · 每次 %@ 分钟 · %@ 个动作": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "new",
+            "value": "每周 %1$@ 天 · 每次 %2$@ 分钟 · %3$@ 个动作"
           }
         }
       }
@@ -3477,6 +3638,7 @@
         }
       }
     },
+    "生成第 %@ 版": {},
     "生成第 %lld 版": {
       "extractionState": "manual",
       "localizations": {
@@ -3565,6 +3727,8 @@
         }
       }
     },
+    "第 %@ 版": {},
+    "第 %@ 组": {},
     "第 %lld 天": {
       "extractionState": "manual",
       "localizations": {
@@ -3642,6 +3806,7 @@
         }
       }
     },
+    "约 %@ 分钟": {},
     "约 %lld 分钟": {
       "extractionState": "manual",
       "localizations": {
@@ -4269,6 +4434,7 @@
         }
       }
     },
+    "还有 %@ 条已按同样规则处理": {},
     "还有 %lld 条已按同样规则处理": {
       "extractionState": "manual",
       "localizations": {

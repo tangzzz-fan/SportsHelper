@@ -68,7 +68,7 @@ struct LoadRackSheet: View {
                     }
 
                     if kind == .fixed {
-                        Text(LoadRack.fixedDumbbells.detail)
+                        Text(LoadRack.fixedDumbbells.detail(in: AppLanguage.current))
                             .font(Typography.meta)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)

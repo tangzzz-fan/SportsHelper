@@ -9,16 +9,16 @@ struct VoiceInputOnlineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(VoiceInputCopy.onlineTitle)
+            Text(VoiceInputCopy.localized(.onlineTitle, AppLanguage.current))
                 .font(Typography.cardTitle)
-            Text(VoiceInputCopy.onlineBody)
+            Text(VoiceInputCopy.localized(.onlineBody, AppLanguage.current))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 10) {
                 Button(action: onAccept) {
-                    Text(VoiceInputCopy.onlineAccept)
+                    Text(VoiceInputCopy.localized(.onlineAccept, AppLanguage.current))
                         .font(Typography.meta.weight(.semibold))
                         .foregroundStyle(Theme.callToActionInk(for: colorScheme))
                         .padding(.horizontal, 14)
@@ -32,7 +32,7 @@ struct VoiceInputOnlineCard: View {
                 .accessibilityIdentifier(A11y.Import.voiceOnlineAccept)
 
                 Button(action: onDecline) {
-                    Text(VoiceInputCopy.onlineDecline)
+                    Text(VoiceInputCopy.localized(.onlineDecline, AppLanguage.current))
                         .font(Typography.meta)
                         .foregroundStyle(.secondary)
                         .frame(minHeight: 44)
@@ -60,7 +60,7 @@ struct VoiceInputFailureCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(failure.message)
+            Text(failure.message(in: AppLanguage.current))
                 .font(.caption)
                 .foregroundStyle(Theme.danger(for: colorScheme))
                 .fixedSize(horizontal: false, vertical: true)
@@ -68,7 +68,7 @@ struct VoiceInputFailureCard: View {
             HStack(spacing: 10) {
                 if failure.opensSettings {
                     Button(action: onSettings) {
-                        Text(VoiceInputCopy.openSettings)
+                        Text(VoiceInputCopy.localized(.openSettings, AppLanguage.current))
                             .font(Typography.meta.weight(.semibold))
                             .foregroundStyle(Theme.accent(for: colorScheme))
                             .frame(minHeight: 44)

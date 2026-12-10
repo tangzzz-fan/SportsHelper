@@ -114,6 +114,47 @@ struct LocalizationCoreTests {
         #expect(PlanLocalization.name(for: custom, language: .en) == "农夫行走")
     }
 
+    @Test("Core 的展示文案英文侧不残留汉字（这批都是直接进 Text 的）")
+    func coreDisplayCopyHasNoHanInEnglish() throws {
+        for health in [ReminderHealth.disabled, .denied, .notDetermined, .incomplete(missing: 2)] {
+            #expect(containsHan(health.message(in: .en)) == false)
+            #expect(containsHan(health.actionTitle(in: .en)) == false)
+            #expect(health.message(in: .zhHans) == health.message)
+            #expect(health.actionTitle(in: .zhHans) == health.actionTitle)
+        }
+
+        for failure in VoiceInputFailure.allCases {
+            #expect(containsHan(failure.message(in: .en)) == false)
+            #expect(failure.message(in: .zhHans) == failure.message)
+        }
+
+        let copyKeys: [VoiceInputCopy.Key] = [
+            .actionStart, .actionStop, .actionCancel, .openSettings, .capHint, .privacy,
+            .listeningHint, .onlineTitle, .onlineBody, .onlineAccept, .onlineDecline,
+            .permissionTitle, .permissionBody, .settingsHint
+        ]
+        for key in copyKeys {
+            #expect(containsHan(VoiceInputCopy.localized(key, .en)) == false)
+        }
+        #expect(VoiceInputCopy.localized(.privacy, .zhHans) == VoiceInputCopy.privacy)
+
+        let highlights = WeekHighlights(actions: ["深蹲", "硬拉"])
+        #expect(containsHan(try #require(highlights.headline(in: .en))) == false)
+        #expect(try #require(highlights.names(in: .en)) == "深蹲, 硬拉")
+        #expect(highlights.names(in: .zhHans) == "深蹲、硬拉")
+
+        for rack in [LoadRack.step25, LoadRack.fixedDumbbells] {
+            #expect(containsHan(rack.title(in: .en)) == false)
+            #expect(containsHan(rack.detail(in: .en)) == false)
+            #expect(rack.title(in: .zhHans) == rack.title)
+        }
+
+        let squat = try #require(ExerciseLibrary.entry(for: "squat"))
+        #expect(containsHan(squat.primaryMuscleText(in: .en)) == false)
+        #expect(squat.primaryMuscleText(in: .zhHans) == squat.primaryMuscleText)
+        #expect(containsHan(squat.tagText(in: .en)) == false)
+    }
+
     @Test("枚举文案：英文侧无汉字")
     func enumNamesHaveNoResidue() {
         for group in ExerciseGroup.allCases {

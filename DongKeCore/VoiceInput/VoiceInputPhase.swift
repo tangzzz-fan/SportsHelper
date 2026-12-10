@@ -9,22 +9,45 @@ public enum VoiceInputFailure: String, Equatable, Sendable, CaseIterable {
     case noSpeech
     case interrupted
 
-    public var message: String {
+    public var message: String { message(in: .zhHans) }
+
+    public func message(in language: CoreLanguage) -> String {
         switch self {
         case .speechDenied:
-            return "「语音识别」权限关着，说不了。去设置里打开它，或者直接用键盘输入。"
+            return language.pick(
+                zh: "「语音识别」权限关着，说不了。去设置里打开它，或者直接用键盘输入。",
+                en: "Speech Recognition is off, so I can’t listen. Turn it on in Settings, or just type."
+            )
         case .microphoneDenied:
-            return "「麦克风」权限关着，听不到你说话。去设置里打开它，键盘输入随时可用。"
+            return language.pick(
+                zh: "「麦克风」权限关着，听不到你说话。去设置里打开它，键盘输入随时可用。",
+                en: "Microphone access is off, so I can’t hear you. Turn it on in Settings, or type instead."
+            )
         case .restricted:
-            return "这台设备暂时不允许语音识别，先用键盘输入吧。"
+            return language.pick(
+                zh: "这台设备暂时不允许语音识别，先用键盘输入吧。",
+                en: "Speech recognition isn’t allowed on this device right now. Please type instead."
+            )
         case .noRecognizer:
-            return "中文语音识别现在不可用，先用键盘输入吧。"
+            return language.pick(
+                zh: "中文语音识别现在不可用，先用键盘输入吧。",
+                en: "Speech recognition isn’t available right now. Please type instead."
+            )
         case .onDeviceUnavailable:
-            return "这台设备没有中文离线语音包。可以允许联网识别，或者直接打字。"
+            return language.pick(
+                zh: "这台设备没有中文离线语音包。可以允许联网识别，或者直接打字。",
+                en: "This device has no offline speech model. Allow online recognition, or just type."
+            )
         case .noSpeech:
-            return "没听到说话。再点一次，或者直接打字。"
+            return language.pick(
+                zh: "没听到说话。再点一次，或者直接打字。",
+                en: "I didn’t hear anything. Try again, or just type."
+            )
         case .interrupted:
-            return "录音中断了，再点一次试试。"
+            return language.pick(
+                zh: "录音中断了，再点一次试试。",
+                en: "Recording was interrupted. Give it another try."
+            )
         }
     }
 

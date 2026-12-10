@@ -19,33 +19,42 @@ public enum ReminderHealth: Equatable, Sendable {
         self != .ok
     }
 
-    public var message: String {
+    /// 中文原文，老调用点与既有测试直接用这个。
+    public var message: String { message(in: .zhHans) }
+
+    /// 英文界面要传 `AppLanguage.current`，否则今日页的提醒条会露中文。
+    public func message(in language: CoreLanguage) -> String {
         switch self {
         case .ok:
             ""
         case .disabled:
-            "训练提醒已关闭，到点不会响"
+            language.pick(zh: "训练提醒已关闭，到点不会响", en: "Training reminders are off — nothing will ring")
         case .denied:
-            "通知权限被拒绝，到点不会提醒"
+            language.pick(zh: "通知权限被拒绝，到点不会提醒", en: "Notifications are blocked — no reminder will arrive")
         case .notDetermined:
-            "还没开启通知权限"
+            language.pick(zh: "还没开启通知权限", en: "Notifications aren’t enabled yet")
         case let .incomplete(missing):
-            "计划里有 \(missing) 天没有排上提醒"
+            language.pick(
+                zh: "计划里有 \(missing) 天没有排上提醒",
+                en: "\(missing) training day(s) have no reminder scheduled"
+            )
         }
     }
 
-    public var actionTitle: String {
+    public var actionTitle: String { actionTitle(in: .zhHans) }
+
+    public func actionTitle(in language: CoreLanguage) -> String {
         switch self {
         case .ok:
             ""
         case .disabled:
-            "去开启"
+            language.pick(zh: "去开启", en: "Turn on")
         case .denied:
-            "去系统设置"
+            language.pick(zh: "去系统设置", en: "Open Settings")
         case .notDetermined:
-            "开启提醒"
+            language.pick(zh: "开启提醒", en: "Enable")
         case .incomplete:
-            "重新排程"
+            language.pick(zh: "重新排程", en: "Reschedule")
         }
     }
 }

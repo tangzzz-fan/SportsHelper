@@ -36,10 +36,15 @@ public final class VoiceInputMachine {
         max(0, Int((Self.maxDuration - elapsedSeconds).rounded(.up)))
     }
 
-    public var capHint: String {
+    public var capHint: String { capHint(in: .zhHans) }
+
+    public func capHint(in language: CoreLanguage) -> String {
         didHitLengthLimit
-            ? "已到 \(Self.maxCharacters) 字上限，超出部分没记下"
-            : VoiceInputCopy.capHint
+            ? language.pick(
+                zh: "已到 \(Self.maxCharacters) 字上限，超出部分没记下",
+                en: "Hit the \(Self.maxCharacters)-character cap; the rest wasn’t kept"
+            )
+            : VoiceInputCopy.localized(.capHint, language)
     }
 
     public func start() {

@@ -127,16 +127,16 @@ struct HistoryView: View {
             HStack(alignment: .firstTextBaseline, spacing: 24) {
                 metric(value: "\(report.effectiveSets)", label: String(localized: "本周有效组"))
                 metric(value: "\(store.completedDaysThisWeek) / \(weeklyTarget)", label: String(localized: "训练天"))
-                metric(value: String(localized: "\(store.streakDays) 天"), label: String(localized: "连续"))
+                metric(value: AppLanguage.streakDays(store.streakDays), label: String(localized: "连续"))
                 Spacer()
             }
 
-            if let headline = highlights.headline {
+            if let headline = highlights.headline(in: AppLanguage.current) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(headline)
                         .font(Typography.secondary.weight(.semibold))
                         .foregroundStyle(Theme.accent(for: colorScheme))
-                    if let names = highlights.names {
+                    if let names = highlights.names(in: AppLanguage.current) {
                         Text(names)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -198,7 +198,7 @@ struct HistoryView: View {
 
     private func muscleRow(_ dose: DoseReport.MuscleDose, peak: Int) -> some View {
         HStack(spacing: 10) {
-            Text(dose.muscle.name(in: AppLanguage.current))
+            Text(dose.muscle.name(in: AppLanguage.current).capitalizedFirst)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(width: 44, alignment: .leading)

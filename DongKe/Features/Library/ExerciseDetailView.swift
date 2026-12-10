@@ -16,11 +16,11 @@ struct ExerciseDetailView: View {
                     )
                     Text(entry.localizedName)
                         .font(Typography.detailTitle)
-                    Text(entry.tagText)
+                    Text(entry.localizedTagText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     if entry.primaryMuscleText.isEmpty == false {
-                        Text("主要练：\(entry.primaryMuscleText)")
+                        Text(verbatim: AppLanguage.text("主要练：", "Primary: ") + entry.localizedPrimaryMuscleText)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

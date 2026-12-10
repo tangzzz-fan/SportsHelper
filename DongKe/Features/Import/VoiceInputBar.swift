@@ -80,7 +80,7 @@ private struct VoiceInputPanel: View {
                 HStack(spacing: 6) {
                     Image(systemName: Icons.mic)
                         .font(Typography.meta)
-                    Text(VoiceInputCopy.actionStart)
+                    Text(VoiceInputCopy.localized(.actionStart, AppLanguage.current))
                         .font(Typography.meta.weight(.medium))
                 }
                 .foregroundStyle(Theme.accent(for: colorScheme))
@@ -90,7 +90,7 @@ private struct VoiceInputPanel: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier(A11y.Import.voiceStart)
 
-            Text(VoiceInputCopy.privacy)
+            Text(VoiceInputCopy.localized(.privacy, AppLanguage.current))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -136,7 +136,7 @@ private struct VoiceInputPanel: View {
                     HStack(spacing: 6) {
                         Image(systemName: Icons.micStop)
                             .font(Typography.meta)
-                        Text(VoiceInputCopy.actionStop)
+                        Text(VoiceInputCopy.localized(.actionStop, AppLanguage.current))
                             .font(Typography.meta.weight(.semibold))
                     }
                     .foregroundStyle(Theme.callToActionInk(for: colorScheme))
@@ -153,7 +153,7 @@ private struct VoiceInputPanel: View {
                 Button {
                     machine.cancel()
                 } label: {
-                    Text(VoiceInputCopy.actionCancel)
+                    Text(VoiceInputCopy.localized(.actionCancel, AppLanguage.current))
                         .font(Typography.meta)
                         .foregroundStyle(.secondary)
                         .frame(minHeight: 44)
@@ -164,7 +164,7 @@ private struct VoiceInputPanel: View {
             }
 
             if machine.didHitLengthLimit {
-                Text(machine.capHint)
+                Text(machine.capHint(in: AppLanguage.current))
                     .font(.caption2)
                     .foregroundStyle(Theme.danger(for: colorScheme))
                     .fixedSize(horizontal: false, vertical: true)

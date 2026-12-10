@@ -52,22 +52,39 @@ public struct LoadRack: Codable, Equatable, Sendable {
         }
     }
 
-    public var title: String {
+    public var title: String { title(in: .zhHans) }
+
+    public func title(in language: CoreLanguage) -> String {
         switch kind {
         case .adjustable:
-            return step == step.rounded() ? "可调 · 每档 \(Int(step))kg" : "可调 · 每档 \(step)kg"
+            let stepText = step == step.rounded() ? String(Int(step)) : String(step)
+            return language.pick(
+                zh: "可调 · 每档 \(stepText)kg",
+                en: "Adjustable · \(stepText) kg per step"
+            )
         case .fixed:
-            return "固定档位 · \(plates.count) 档"
+            return language.pick(
+                zh: "固定档位 · \(plates.count) 档",
+                en: "Fixed set · \(plates.count) weights"
+            )
         }
     }
 
-    public var detail: String {
+    public var detail: String { detail(in: .zhHans) }
+
+    public func detail(in language: CoreLanguage) -> String {
         switch kind {
         case .adjustable:
-            return "加量时按你的步进往上走，给出买得到的重量。"
+            return language.pick(
+                zh: "加量时按你的步进往上走，给出买得到的重量。",
+                en: "Progressions move by your step size, rounded to weights you can actually buy."
+            )
         case .fixed:
             let list = plates.map { $0 == $0.rounded() ? "\(Int($0))" : "\($0)" }.joined(separator: " / ")
-            return "加量时只在你有的档位里往上走：\(list) kg。"
+            return language.pick(
+                zh: "加量时只在你有的档位里往上走：\(list) kg。",
+                en: "Progressions only use the weights you own: \(list) kg."
+            )
         }
     }
 }

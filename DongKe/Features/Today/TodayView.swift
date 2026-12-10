@@ -205,7 +205,7 @@ struct TodayView: View {
 
     private func reminderBanner(_ health: ReminderHealth) -> some View {
         HStack(spacing: 10) {
-            Text(health.message)
+            Text(health.message(in: AppLanguage.current))
                 .font(.footnote)
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -213,7 +213,7 @@ struct TodayView: View {
             Button {
                 handleReminderAction(health)
             } label: {
-                Text(health.actionTitle)
+                Text(health.actionTitle(in: AppLanguage.current))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Theme.accent(for: colorScheme))
                     .frame(minHeight: 44)
