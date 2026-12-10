@@ -4,7 +4,7 @@
 > 隐私政策与支持页的正文在 `docs/appstore/`，托管方式见该目录 README。
 > 素材（截图）的维护点在 `docs/RELEASE.md` §2.1，这里不重复。
 
-**当前版本**：1.1.0 (build 2) ｜ **Bundle ID**：`app.dongke.ios` ｜ **语言**：简体中文（仅此一种）
+**当前版本**：1.2.0 (build 3) ｜ **Bundle ID**：`app.dongke.ios` ｜ **语言**：简体中文 + 英文（含手表 App）
 
 ## 0. 字段总览
 
@@ -19,11 +19,11 @@
 | 隐私政策 URL | 见 §2.5 | — | ❌ 未托管 |
 | 营销 URL | 可留空 | — | 选填 |
 | 类别 | 健康健美（Health & Fitness） | — | ✅ 次要类别留空 |
-| 版权 | 2026 〔主体名称〕 | — | ❌ 待填真实主体 |
+| 版权 | 2026 动刻 DongKe | — | ✅ ASC 版权栏仍要填真实姓名/公司名 |
 | SKU | `DONGKE-IOS-001` | — | ✅ 只用于报表，可自定 |
-| 定价 | 免费，无内购 | — | ⚠️ 见 §7.3 |
+| 定价 | 免费下载 + 内购（年/月/终身） | — | ✅ 见 §2.7 |
 | 年龄分级 | 4+ | — | ✅ 问卷答案见 §3 |
-| 审核备注 | 见 §5 | — | ✅ 需替换联系邮箱 |
+| 审核备注 | 见 §5 | — | ✅ 邮箱已填 |
 
 ## 1. 名称与备选
 
@@ -60,7 +60,7 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 
 【三种入口，总有一条能进】
 · 粘贴：一段文字或 JSON 都行，自动拆成动作、组数、次数与休息；识别完先在校对页逐条改，再保存
-· 直连 AI 生成：已内置 DeepSeek，点一下就能排；也可以换成自己的 OpenAI 兼容接口
+· 直连 AI 生成：填一个 OpenAI 兼容接口（如 DeepSeek），点一下就能排；不填也能用前两条
 · 不想写也行：按目标、器械、每周天数、单次时长，用本地规则排一周，不联网也能用
 
 【练的时候不用记】
@@ -77,8 +77,8 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 · 记录页有「这周练到哪儿」、四周有效组走势、跳过原因分布，以及最近几次训练
 · 训练日提醒按计划自动排，最多 7 条，不轰炸
 
-【50 个动作，每个都有要点和更轻的替代】
-35 个常用动作配了起始、过程、结束三帧线条图示，另附常见错误。
+【58 个动作，每个都有要点和更轻的替代】
+36 个常用动作配了起始、过程、结束三帧线条图示，另附常见错误。
 
 【数据只在这台手机上】
 没有账号，不用登录。档案、计划和打卡记录都存在本机，卸载即清空。除了你主动点「AI 生成」与语音输入，它不联网——录音优先在本机识别。
@@ -89,15 +89,9 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 计划是你选的。动刻只负责让它发生。
 ```
 
-> ⚠️ **上面「已内置 DeepSeek」这句取决于发布包里有没有 Key。**
-> 1.1.0 (build 2) 归档检查结果：`ai-defaults.json` 的 `apiKey` 是**空串**。
-> 如果就这样提交，请把那一句换成：
->
-> ```
-> · 直连 AI 生成：填一个 OpenAI 兼容接口（如 DeepSeek），点一下就能排；也可以先用本地规则
-> ```
->
-> 换完还要顺手把 §5 审核备注里提到内置 Key 的段落删掉，否则审核按描述去试会点不出东西（2.1）。
+> ✅ **D4 已定：`ai-defaults.json` 的 `apiKey` 保持空串，商店文案与 app 内一律不提「内置 Key」。**
+> 上面这条已经按这个口径改好，§5 审核备注也删掉了相应段落。
+> 归档后仍要复核一次：解包 ipa，`DongKe.app/ai-defaults.json` 里不该有密钥。
 
 ### 2.4 关键词（100 字，逗号分隔，不写空格）
 
@@ -111,29 +105,58 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 
 | 字段 | 值 |
 |---|---|
-| 支持 URL | `https://<域名>/support.html` |
-| 隐私政策 URL | `https://<域名>/privacy.html` |
+| 支持 URL | `https://<域名>/support.html`（英文店面用 `support-en.html`） |
+| 隐私政策 URL | `https://<域名>/privacy.html`（英文 `privacy-en.html`） |
+| 订阅条款 | `https://<域名>/terms.html`（英文 `terms-en.html`），同时写进描述 |
 | 营销 URL | 留空 |
 
-页面已写好：`docs/appstore/privacy.html`、`docs/appstore/support.html`。两者都不引用外部资源（无 CDN、无字体、无统计），可以直接丢到任意静态托管。
+页面已写好：`docs/appstore/` 下六个页面（隐私 / 支持 / 订阅条款 × 中英）+ 一份共用 `style.css`，互有语言切换链接，都不引用外部资源（无 CDN、无字体、无统计），可以直接丢到任意静态托管。联系邮箱 `1139658353@qq.com`、主体「动刻 DongKe」已填。
 
-### 2.6 更新说明（1.1.0，粘进「此版本的新增内容」）
+### 2.6 更新说明（1.2.0，粘进「此版本的新增内容」）
 
 ```
-这次改的是「它到底有没有在看我练」。
+动刻 1.2 有两件大事：能上手表，也能说英文。
 
-· 每组可以记重量了：剂量行点一下就能调，纪录按重量分开算——8kg 做 12 个和 10kg 做 9 个不再互相覆盖
-· 加量只给买得到的重量：先问你的哑铃是每档 2.5kg 还是固定几档，之后不会再出现「这次目标 8.8kg」
-· 练完有一句话：破纪录、还是第三组做不动，结束页直接说结论，不再只给你一个百分比
-· 训练回执：把最近四周的执行情况一次复制出来，贴给 ChatGPT 或教练改计划
-· 今天只有十分钟也能练：训练卡上选 10 / 15 / 20 分钟，系统按时间削组数，次数和重量不动
-· 训练中换个动作：没器械或不舒服时换成同肌群的替代动作，只影响这一次，剂量仍算原来的部位
-· 每四周减载一次：第四周目标降到六成，重量和组数不动，第五周自动恢复；设置里可以关
-· 中途退出当天回来还能接着练（原来只有 30 分钟）
-· 提醒跟着你实际开练的时间走：连着三次都晚很久，会问你要不要把提醒挪后一点
-
-修复：换过重量之后「上次·最好」显示成别的重量下的历史；计划页显示的动作数是动作库总数（58），不是这份计划实际用到的数量。
+· 动刻 Pro：免费版照旧能完整跟练、看全部记录；Pro 解锁无限次 AI / 文本导入、
+  无限次腕上跟练、无限次训练回执，以及每 4 周自动减载。年订含 14 天免费试用。
+· Apple Watch 伴生 App：抬腕看当前动作、第几组、目标；组间倒计时在手腕上；
+  在手表上记的组会同步回 iPhone，iPhone 不在身边也不丢。
+· 英文界面：整套界面、58 个动作的英文要领、英文语音播报。
+· 计划页的星期改用缩写，周四不再折行。
 ```
+
+### 2.7 内购配置（ASC → App 内购买）
+
+| 商品 ID | 类型 | 参考价 | 说明 |
+|---|---|---|---|
+| `app.dongke.pro.yearly` | 自动续期 · 1 年 | $29.99 / ¥68 | 主推，带 14 天 Introductory Offer（`P2W`） |
+| `app.dongke.pro.monthly` | 自动续期 · 1 月 | $4.99 / ¥12 | 锚点，衬托年订 |
+| `app.dongke.pro.lifetime` | 非消耗型 | $49.99 / ¥98 | 早鸟买断 |
+
+三个订阅放在同一个订阅组 `dongke.pro` 里（同组内升降级才自动处理）。商品 ID 与
+`DongKeCore/Monetization/ProProductID.swift` 必须逐字一致，改一处要改两处。
+本地沙盒配置在 `DongKe/Resources/DongKe.storekit`。
+
+免费额度（改这些要同时改 `FreeQuotaPolicy` 的常量与单测）：**2 次导入 + 3 次手表 + 1 次回执**。
+
+### 2.8 英文店面文本
+
+名称：`DongKe: AI Workout Plan Timer`（桌面图标仍是 `DongKe`）
+
+副标题：
+
+```
+Turn an AI plan into today's workout
+```
+
+关键词（100 字符，逗号分隔，不写空格）：
+
+```
+workout,plan,gym,timer,home,bodyweight,dumbbell,fitness,log,rest,watch,routine,beginner,strength,reps
+```
+
+描述取中文版对应段落，重点改三处：AI 段写「bring your own key or paste」，
+订阅段写清三档与 14 天试用，隐私段写「no account, no cloud」。
 
 ## 3. 年龄分级问卷
 
@@ -155,7 +178,7 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 | 用户生成内容 | **否** | 用户输入只用于生成自己的计划，不公开、不分享给他人 |
 | 消息与聊天 | 否 | — |
 | 广告 | 否 | 无广告 SDK |
-| App 内购买 | 否 | 无 StoreKit |
+| App 内购买 | **是** | 有年订 / 月订 / 终身买断三档（StoreKit 2） |
 | 家长控制 / 年龄保证 | 不适用 | 不做家长控制功能 |
 
 ## 4. App 隐私问卷
@@ -197,12 +220,13 @@ HOW TO REACH EVERY FEATURE (about 2 minutes)
    rest timer. Tap 完成本组 to advance; the rest screen offers +30s and skip.
 3. Finish the session to see the summary (completion / deload / skip rate and a
    dose report). Tab 记录 shows weekly distribution and a 4-week trend.
-4. Tab 计划, use 生成 or 导入 to create another plan. 动作库 lists 50 exercises
+4. Tab 计划, use 生成 or 导入 to create another plan. 动作库 lists 58 exercises
    with cues, common mistakes and regression options.
 
 AI FEATURE AND NETWORK USE
-The app ships with a built-in DeepSeek key so the AI option works out of the box.
-Users may also enter their own OpenAI-compatible endpoint and key in 设置, AI 直连.
+The app does NOT ship with any model key. To use the direct AI path, the user enters
+their own OpenAI-compatible endpoint and API key in 设置, AI 直连. The app also works
+with no AI at all: any plan text can be pasted and is parsed entirely on device.
 Network is used only when the user taps 用 AI 生成. On failure the app shows the
 error, and if the key is rejected it offers a shortcut to that settings card. AI is
 one of three ways to create a plan: the on-device generator (used during onboarding
@@ -226,12 +250,20 @@ The app provides general exercise scheduling. It does not diagnose, treat or
 rehabilitate. A disclaimer is shown in 设置, 健康提示与免责, and is repeated in the
 App Store description.
 
-OTHER
-No in-app purchases, no advertising, no third-party SDKs, no analytics, no
-tracking. Data is stored locally with SwiftData; 设置, 清空全部数据 removes all
-of it.
+IN-APP PURCHASE
+Three products in one subscription group plus a non-consumable lifetime option:
+yearly (with a 14-day introductory trial), monthly, and lifetime. Free users keep
+2 AI/paste imports, 3 watch sessions and 1 receipt copy; everything else — local
+planning, set-by-set training, the 58-exercise library, history — is free with no
+limit. Paywall only appears when a Pro action is tapped; training is never
+interrupted. 恢复购买 is available on the paywall. Subscription terms:
+https://<域名>/terms.html (auto-renewal, cancellation, refunds).
 
-Contact: <联系邮箱>
+OTHER
+No advertising, no third-party SDKs, no analytics, no tracking. Data is stored
+locally with SwiftData; 设置, 清空全部数据 removes all of it.
+
+Contact: 1139658353@qq.com
 ```
 
 ## 6. 出口合规
@@ -244,28 +276,28 @@ Contact: <联系邮箱>
 
 | # | 事项 | 归属 |
 |---|---|---|
-| 1 | 两页网页托管，拿到真实 URL | 见 `docs/appstore/README.md` |
+| 1 | 六页网页（隐私/支持/条款 × 中英）托管，拿到真实 URL 并替换文中的 `<域名>` | 见 `docs/appstore/README.md` |
 | 2 | 建 ASC app 记录（`app.dongke.ios`），确认「动刻」可否用 | 账号持有人 |
 | 3 | 隐私政策与支持页里的联系邮箱、运营主体换成真的 | 账号持有人 |
-| 4 | DeepSeek 换新 Key + 设消费上限（`docs/RELEASE.md` §1.1） | 账号持有人 |
+| 4 | ASC 建三个内购商品（年订含 14 天试用 / 月订 / 终身）+ 小企业计划 | 账号持有人 |
 
 ### 7.2 应该做，影响观感或审核
 
 | # | 事项 | 说明 |
 |---|---|---|
-| 5 | `05-记录.png` 重拍 | 图上「本周有效组 0」与五条 100% 记录并列，是演示数据缺 SetLog，不是产品缺陷；补日志重拍即可 |
-| 6 | 计划页底部标签栏遮挡 | `3-计划.png` 因此没进商品图；提交前修或者继续不放进截图 |
+| 5 | `05-记录.png` 重拍 | 用 `DK_SEED_DEMO=1 DK_SEED_RECORDS=1 DK_SEED_SESSION=1` 同时播种档案、组日志与会话，三个数才自洽（2026-12-10 已验证：3 有效组 / 2 训练天 / 1 day 连续） |
+| 6 | 计划页底部标签栏 | 已由 `AppShell` 的 `safeAreaInset` 让位（票 06）。内容比一屏长时（剂量卡）中间态仍会滚到岛下方，属正常滚动；商品图不截此页 |
 | 7 | 真机听感复核 | 496 条音条已装 iPhone 16 Pro，音色一致性、音量、停顿还没回 |
 | 8 | 上线前跑一遍引导 | Release 包不 seed 演示数据（`#if DEBUG` 包着），首次启动是干净问卷 |
 | 9 | App 预览视频 | 选填。要传就 15–30 秒、H.264、886×1920（6.9"）或 1206×2622 档，不能含设备外框 |
 
-### 7.3 需要拍板
+### 7.3 已拍板（2026-12-09，不再讨论）
 
-- **定价**：当前代码里没有 StoreKit，只能免费。要收费就得先接内购、再走一遍审核
-- **中国区**：需要 ICP 备案号。没有就只能先上其他区（`docs/RELEASE.md` §4）
-- **App 内文案与内置 Key 不一致**：`HealthNoticeView.swift` 第 39 行写「走你自己填的接口」，
-  但 `ai-defaults.json` 已内置 Key，设置页也写「已内置 DeepSeek」。审核会对照商店文案与
-  app 内说法，建议改成「只有你点『AI 生成』时才会联网」。这句在隐私政策里已按内置 Key 写
+- **定价**：美区 $29.99/年（14 天试用）/ $4.99/月 / $49.99 终身；国区 ¥68 / ¥12 / ¥98。
+  代码读 `Product.displayPrice`，改价不用改代码。
+- **中国区**：先上 174 个海外区，ICP 备案获批后再勾选大陆。
+- **AI 口径**：`ai-defaults.json` 保持空 Key，纯 BYOK + 粘贴导入；商店文案、设置页、
+  健康提示三处已统一（2026-12-10 改完）。
 
 ## 8. 提交时序
 

@@ -1155,3 +1155,26 @@ xcrun devicectl device process launch --device <UDID> app.dongke.ios   # 锁屏�
 ```bash
 security cms -D -i "<profile>.mobileprovision" > /tmp/p.plist && plutil -p /tmp/p.plist
 ```
+
+## 6.42 StoreKit 沙盒假红：重启还不够，要等 daemon（2026-12-10）
+
+**症状**：`DongKeAppTests` 报 `productUnavailable`、`displayPrices` 为空；重启模拟器后**仍然红**。
+
+**本质**：`boot` 返回不等于 StoreKit 的 daemon 就绪。刚 `simctl boot` + `bootstatus`
+就立刻 `test-without-building`，商品会查成空。等十几秒再跑同一份测试，8/8 全绿（0.5 秒）。
+
+**做法**：重启模拟器后先别急着跑；第一次红、第二次绿，就按环境问题处理，别改实现。
+（§6.31 那条讲的是另一回事：连续 install/launch 后的同一症状，重启能恢复。）
+
+## 6.43 演示数据是语言快照，截图必须「清空 → 按目标语言播种」（2026-12-10）
+
+**症状**：中文界面里计划标题和会话标题是英文（`Lower body strength`）。
+
+**本质**：`demoSeed` 与 `DK_SEED_SESSION` 的标题走 `AppLanguage.text`，写库那一刻的语言
+就定死了。之前用英文跑过，存档里就是英文；切中文不会改数据。
+
+**做法**：商品图与截图一律 `simctl uninstall → install → 目标语言启动 → seed`。
+配合 `DK_SEED_RECORDS=1`（组日志）与 `DK_SEED_SESSION=1`（会话），记录页三个数才自洽
+（只有组日志时会出现「3 有效组 / 0 训练天」的穿帮）。
+
+`DK_PREVIEW=detail` 比 `library` 更适合当「动作库」商品图：图示 + 要点 + 常见错误 + 降阶都在一屏。

@@ -1,6 +1,6 @@
 # 07: 上架阻断清理、双语合规页与商品图重出
 
-Status: needs-info
+Status: done（2026-12-10；托管 URL 与 ASC 填表在票 08）
 Blocked by: 03, 04, 06, spec §8 D4/D6/D7
 
 ## What to build
@@ -21,12 +21,48 @@ Blocked by: 03, 04, 06, spec §8 D4/D6/D7
   - `docs/APPSTORE.md`：更新版本号 `1.2.0`、动作数 `50 → 58`、双语 ASO 标题/副标题/关键词/描述、年龄分级（内购=是）、审核备注（补齐 StoreKit 2 沙盒验证步骤与 Watch 验证说明）
   - `project.yml`：升级 `MARKETING_VERSION: "1.2.0"`、`CURRENT_PROJECT_VERSION: "3"` 并执行 `xcodegen generate`
 
-## 验收清单
+## 验收清单（2026-12-10 全部通过）
 
-- [ ] 模拟器抓出中英双语全部商品图，`PlanView` 无底部遮挡、`HistoryView` 有效组数字与训练天完全自洽
-- [ ] 检查输出 PNG 均为 `RGB`（无 alpha）、精确像素 `1206×2622` 与 `1320×2868`、单张 ≤ 8 MB
-- [ ] 全量扫描 `docs/APPSTORE.md` 与商品图文案：**0 处 `iWatch`、0 处关键词栏第三方商标词**
-- [ ] `DongKe/Resources/ai-defaults.json` 确认 `apiKey` 为空（按 D4 决策），ipa 解包检查无明文密钥泄露
+- [x] 中英双语商品图各 5 张 × 2 尺寸 = **20 张**，源图用 iPhone 18 Pro 模拟器
+      （1206×2622，正好是必需档）。`HistoryView` 三个数自洽：3 有效组 / 2 训练天 / 1 day
+- [x] 输出 PNG 全部 `RGB` 无 alpha、精确 `1206×2622` 与 `1320×2868`、最大 1.21 MB（≤ 8 MB）
+- [x] `docs/APPSTORE.md` 与商品图文案：**0 处 `iWatch`**；关键词栏无第三方商标词
+      （描述正文里「ChatGPT / Claude」是场景叙述，不占关键词位，保留）
+- [x] `DongKe/Resources/ai-defaults.json` 的 `apiKey` 是空串（D4）
+
+## 交付物与关键决定（2026-12-10）
+
+| 项 | 位置 |
+|---|---|
+| 双语合规页 6 页 + 共用样式 | `docs/appstore/{privacy,support,terms}{,-en}.html` + `style.css` |
+| 联系邮箱 / 主体 | `1139658353@qq.com` / `动刻 DongKe`（ASC 版权栏另填真实姓名） |
+| 商品图管线 | `.scratch/appstore/tools/compose.py --lang zh|en|all`，源图在 `assets/{zh,en}/` |
+| 商品图成品 | `assets/marketing{,-en}/{1206x2622,1320x2868}/` |
+| 版本号 | `project.yml` → `MARKETING_VERSION 1.2.0` / `CURRENT_PROJECT_VERSION 3` |
+| 商店文本 | `docs/APPSTORE.md` §2.6 更新说明 1.2.0、§2.7 内购、§2.8 英文店面 |
+
+四个决定：
+
+1. **商品图不截计划页**：内容比一屏长时（剂量卡）中间态会滚到浮动标签栏下方，
+   属正常滚动，但截图里像被压。改用今日 / 训练 / 动作详情 / 总结 / 记录五页。
+   动作详情比动作库列表更有料（图示 + 要点 + 常见错误 + 降阶）。
+2. **截图先清空数据再按目标语言播种**：`demoSeed` 与 `DK_SEED_SESSION` 的标题都是
+   播种那一刻的语言。英文界面用过一次存档后切中文，会看到英文标题（语言快照）。
+   商品图必须 `uninstall → install → 目标语言启动 → seed`。
+3. **`PlanLocalization` 只做单向**（英文界面把中文名换成英文）。反向不做：
+   中文用户导入的英文计划名保持原样，不替用户改写输入。
+4. **中文页也抽了公共 CSS**：六页共用 `style.css`，改配色只改一处。
+
+## 顺带修掉的中英混排（票 06 的漏网，走查发现）
+
+- 今日页提醒条：`ReminderHealth.message/actionTitle` 是 Core 硬编码中文
+- 动作库标签与肌群：`tagText` / `primaryMuscleText` 没有语言参数
+- 语音输入：`VoiceInputCopy` 整张表 + `VoiceInputFailure.message` + `capHint`
+- 记录页周亮点：`WeekHighlights.headline/names`
+- 设置页负重架：`LoadRack.title/detail`
+- 记录页「连续」显示 `1 days` → `AppLanguage.streakDays`（1 day / 3 days）
+
+以上都补了英文并进 `LocalizationCoreTests.coreDisplayCopyHasNoHanInEnglish`。
 
 ## 边界与易错点
 

@@ -31,7 +31,7 @@ M3｜清障、双语 ASO 与冷启动
 | [04](issues/04-feature-gating-import-watch-receipt.md) | 导入、Watch 同步、回执与减载门禁接线 | M1 | `done` | 01, 02, 03 | `WatchSyncGate` / `PaywallGate` / `PaywallGateModifier` / `WatchProRequiredView` |
 | [05](issues/05-localization-core-and-catalog-en.md) | Core 与 58 动作库英文层、英文解析与播报 | M2 | `done` | — | `CoreLanguage` / `ExerciseCatalogEN`(58) / 英文播报与实测日志 |
 | [06](issues/06-localization-ui-watch-and-plist.md) | iOS / Watch UI 与 InfoPlist 双语 String Catalog | M2 | `done` | 05 | catalog 435+44 键、iOS 十屏 + 手表四屏（42/46mm）0 中文残留 |
-| [07](issues/07-release-blockers-and-screenshots.md) | 上架阻断清理、双语合规页与商品图重出 | M3 | `needs-info` | 03, 04, 06, D4/D6/D7 | `docs/appstore/` / `PlanView` 布局修复 / `compose.py` 双语图 |
+| [07](issues/07-release-blockers-and-screenshots.md) | 上架阻断清理、双语合规页与商品图重出 | M3 | `done` | 03, 04, 06, D4/D6/D7 | 六页合规页 / 双语 20 张商品图 / APPSTORE 1.2.0 |
 | [08](issues/08-appstore-connect-and-aso-launch.md) | ASC 后台配置、真机验收与 1.2.0 提审 | M3 | `ready-for-human` | 07, D1/D6 | ASC SKU / 15% 小企业 / 托管 URL / 真机 Watch+IAP 验 |
 | [09](issues/09-indieioskit-extraction-and-30d-gate.md) | 抽离 IndieIOSKit 底座与 30 天冷启动验收 | M3 | `needs-info` | 08 | `IndieIOSKit` 模板沉淀 + Reddit/小红书冷启动 + 30 天止损线 |
 
