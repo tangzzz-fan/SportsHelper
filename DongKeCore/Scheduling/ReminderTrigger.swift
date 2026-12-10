@@ -24,9 +24,14 @@ public enum ReminderPlanBuilder {
     public static func build(
         plan: WorkoutPlan,
         settings: ReminderSettings,
-        now: Date
+        now: Date,
+        language: CoreLanguage = .zhHans
     ) -> [ReminderSpec] {
-        Array(WeeklyScheduleGenerator.makeSpecs(plan: plan, settings: settings, now: now).prefix(7))
+        Array(
+            WeeklyScheduleGenerator
+                .makeSpecs(plan: plan, settings: settings, now: now, language: language)
+                .prefix(7)
+        )
     }
 
     public static func identifiers(for plan: WorkoutPlan) -> [String] {

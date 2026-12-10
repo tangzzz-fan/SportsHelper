@@ -18,7 +18,10 @@ extension DoseAdjustment {
         return PlanProposal(
             kind: .dose,
             changes: changes,
-            reason: "连着加了三次。这周缓一缓，次数或保持时间降到六成，下周接着加。",
+            reason: context.language.pick(
+                zh: "连着加了三次。这周缓一缓，次数或保持时间降到六成，下周接着加。",
+                en: "Three increases in a row. Ease off this week: reps or hold time drop to 60%, then climb again next week."
+            ),
             createdAt: context.now,
             isDeload: true
         )
@@ -71,7 +74,12 @@ extension DoseAdjustment {
         return PlanProposal(
             kind: .dose,
             changes: changes,
-            reason: reason(for: level, names: changes.map(\.name).joined(separator: "、"), items: chosen),
+            reason: reason(
+                for: level,
+                names: localizedNames(changes, in: context.language),
+                items: chosen,
+                language: context.language
+            ),
             createdAt: context.now
         )
     }
@@ -99,17 +107,27 @@ extension DoseAdjustment {
         return PlanProposal(
             kind: .dose,
             changes: changes,
-            reason: reserveReason(names: changes.map(\.name).joined(separator: "、"), axis: axis),
+            reason: reserveReason(
+                names: localizedNames(changes, in: context.language),
+                axis: axis,
+                language: context.language
+            ),
             createdAt: context.now
         )
     }
 
-    static func reserveReason(names: String, axis: ProgressionAxis) -> String {
+    static func reserveReason(names: String, axis: ProgressionAxis, language: CoreLanguage) -> String {
         switch axis {
         case .reps:
-            return "最近两次，\(names) 的最后一组你都觉得还能做三次以上。次数加两个，负重先不动。"
+            return language.pick(
+                zh: "最近两次，\(names) 的最后一组你都觉得还能做三次以上。次数加两个，负重先不动。",
+                en: "Two sessions in a row you had three reps left on the last set of \(names). Two more reps; load stays."
+            )
         case .holdSeconds:
-            return "最近两次，\(names) 的最后一组你都觉得还能撑。保持时间加 \(ProgressionAxis.holdStep) 秒，最长到 \(ProgressionAxis.holdCeiling) 秒。"
+            return language.pick(
+                zh: "最近两次，\(names) 的最后一组你都觉得还能撑。保持时间加 \(ProgressionAxis.holdStep) 秒，最长到 \(ProgressionAxis.holdCeiling) 秒。",
+                en: "Two sessions in a row you could still hold the last set of \(names). Add \(ProgressionAxis.holdStep) sec, up to \(ProgressionAxis.holdCeiling) sec."
+            )
         }
     }
 
@@ -195,15 +213,24 @@ extension DoseAdjustment {
         }
     }
 
-    static func reason(for lever: Lever, names: String, items: [ExercisePrescription]) -> String {
+    static func reason(for lever: Lever, names: String, items: [ExercisePrescription], language: CoreLanguage) -> String {
         switch lever {
         case .reps:
-            return "最近两次训练，\(names) 每组都多做了至少 1 个"
+            return language.pick(
+                zh: "最近两次训练，\(names) 每组都多做了至少 1 个",
+                en: "Two sessions in a row you beat the target by at least one rep on every set of \(names)"
+            )
         case .load:
             let reps = items.first?.target.value ?? repCeiling
-            return "\(names) 次数到顶（\(reps) 次），两次都多做了。加重一档，次数回到下限"
+            return language.pick(
+                zh: "\(names) 次数到顶（\(reps) 次），两次都多做了。加重一档，次数回到下限",
+                en: "\(names) has topped out at \(reps) reps and you beat it twice. One step heavier, reps back to the low end"
+            )
         case .sets:
-            return "\(names) 次数到顶，也没有可加的重量。这周加一组"
+            return language.pick(
+                zh: "\(names) 次数到顶，也没有可加的重量。这周加一组",
+                en: "\(names) has topped out and there is no heavier weight to use. Add a set this week"
+            )
         }
     }
 

@@ -79,7 +79,12 @@ final class NotificationService: RestNotificationScheduling {
             return
         }
 
-        for spec in ReminderPlanBuilder.build(plan: plan, settings: settings, now: Date()) {
+        for spec in ReminderPlanBuilder.build(
+            plan: plan,
+            settings: settings,
+            now: Date(),
+            language: AppLanguage.current
+        ) {
             let content = UNMutableNotificationContent()
             content.title = spec.title
             content.body = spec.body

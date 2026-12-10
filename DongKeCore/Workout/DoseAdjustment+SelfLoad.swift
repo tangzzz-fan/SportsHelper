@@ -23,11 +23,14 @@ extension DoseAdjustment {
         }
         guard changes.isEmpty == false else { return nil }
 
-        let names = changes.map(\.name).joined(separator: "、")
+        let names = localizedNames(changes, in: context.language)
         return PlanProposal(
             kind: .dose,
             changes: changes,
-            reason: "最近两次 \(names) 你都用了比处方更重的重量，而且每组都做完了。按你实际用的改，次数不动。",
+            reason: context.language.pick(
+                zh: "最近两次 \(names) 你都用了比处方更重的重量，而且每组都做完了。按你实际用的改，次数不动。",
+                en: "The last two sessions you went heavier than prescribed on \(names) and still finished every set. The plan follows what you actually used; reps stay."
+            ),
             createdAt: context.now
         )
     }

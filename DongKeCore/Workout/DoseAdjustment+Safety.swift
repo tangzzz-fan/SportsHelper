@@ -17,11 +17,14 @@ extension DoseAdjustment {
         }
         guard changes.isEmpty == false else { return nil }
 
-        let names = changes.map(\.name).joined(separator: "、")
+        let names = localizedNames(changes, in: context.language)
         return PlanProposal(
             kind: .safety,
             changes: changes,
-            reason: "上周 \(names) 做到疼。这周先轻一点，不加量。",
+            reason: context.language.pick(
+                zh: "上周 \(names) 做到疼。这周先轻一点，不加量。",
+                en: "\(names) hurt last week. Lighter this week, no increases."
+            ),
             createdAt: context.now
         )
     }
@@ -102,7 +105,10 @@ extension DoseAdjustment {
             kind: .rebuild,
             changes: changes,
             droppedItemIds: dropped,
-            reason: "有一阵没练了。这节课只做一半的动作、一半的组，做完就算完成。",
+            reason: context.language.pick(
+                zh: "有一阵没练了。这节课只做一半的动作、一半的组，做完就算完成。",
+                en: "You have been away for a while. This session does half the exercises and half the sets; finishing counts as done."
+            ),
             createdAt: context.now
         )
     }

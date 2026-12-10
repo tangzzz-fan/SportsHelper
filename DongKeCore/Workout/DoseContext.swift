@@ -10,6 +10,8 @@ public struct DoseContext: Sendable {
     public var calendar: Calendar
     /// 家里的重量档位。加量提案只落在买得到的重量上。
     public var rack: LoadRack
+    /// 提案说明句的语言。只在「生成那一刻」用得到，落库后就是快照。
+    public var language: CoreLanguage
 
     public init(
         plan: WorkoutPlan,
@@ -19,7 +21,8 @@ public struct DoseContext: Sendable {
         asked: Bool = false,
         now: Date = Date(),
         calendar: Calendar = Calendar(identifier: .gregorian),
-        rack: LoadRack = .step25
+        rack: LoadRack = .step25,
+        language: CoreLanguage = .zhHans
     ) {
         self.plan = plan
         self.logs = logs
@@ -29,5 +32,6 @@ public struct DoseContext: Sendable {
         self.now = now
         self.calendar = calendar
         self.rack = rack
+        self.language = language
     }
 }

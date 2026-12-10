@@ -6,7 +6,8 @@ public enum WeeklyScheduleGenerator {
     public static func makeSpecs(
         plan: WorkoutPlan,
         settings: ReminderSettings,
-        now: Date
+        now: Date,
+        language: CoreLanguage = .zhHans
     ) -> [ReminderSpec] {
         guard settings.enabled else { return [] }
 
@@ -35,8 +36,11 @@ public enum WeeklyScheduleGenerator {
                 planRevision: plan.revision,
                 triggerTime: triggerTime,
                 workoutTime: workoutTime,
-                title: "该练了 · \(day.title)",
-                body: "今天 \(exerciseCount(in: day)) 个动作，约 \(day.estimatedMinutes) 分钟",
+                title: language.pick(zh: "该练了 · \(day.title)", en: "Time to train · \(day.title)"),
+                body: language.pick(
+                    zh: "今天 \(exerciseCount(in: day)) 个动作，约 \(day.estimatedMinutes) 分钟",
+                    en: "\(exerciseCount(in: day)) exercises today, about \(day.estimatedMinutes) min"
+                ),
                 kind: .workout
             )
         }

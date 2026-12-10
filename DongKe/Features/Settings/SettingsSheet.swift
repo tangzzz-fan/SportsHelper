@@ -249,7 +249,12 @@ struct SettingsSheet: View {
     /// 最近三次这个 weekday 都晚很多才开练，才问一次要不要挪。
     private var nudge: ReminderNudge? {
         guard settingsStore.settings.enabled else { return nil }
-        let specs = ReminderPlanBuilder.build(plan: plan, settings: settingsStore.settings, now: Date())
+        let specs = ReminderPlanBuilder.build(
+            plan: plan,
+            settings: settingsStore.settings,
+            now: Date(),
+            language: AppLanguage.current
+        )
         let triggers = Dictionary(specs.map { ($0.weekday, $0.triggerTime) }, uniquingKeysWith: { first, _ in first })
         let calendar = Calendar.current
         let samples: [ReminderSample] = sessionStore.sessions

@@ -72,8 +72,11 @@ public enum DeloadWeek {
 
 public extension DeloadWeek {
     /// 计划页与今日页上的一句话。nil 表示这周不减载，不占位。
-    static func note(enabled: Bool, weekIndex: Int) -> String? {
+    static func note(enabled: Bool, weekIndex: Int, language: CoreLanguage = .zhHans) -> String? {
         guard enabled, isDeload(weekIndex: weekIndex) else { return nil }
-        return "第 \(weekIndex) 周 · 减载周：目标降到六成，重量和组数不动"
+        return language.pick(
+            zh: "第 \(weekIndex) 周 · 减载周：目标降到六成，重量和组数不动",
+            en: "Week \(weekIndex) · deload: targets drop to 60%, weights and sets stay"
+        )
     }
 }

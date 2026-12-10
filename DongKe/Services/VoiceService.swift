@@ -35,11 +35,11 @@ final class VoiceService {
     }
 
     static var voiceName: String {
-        VoicePicker.bestChinese().name
+        VoicePicker.best(for: AppLanguage.current).name
     }
 
     static var isEnhancedVoice: Bool {
-        VoicePicker.bestChinese().isEnhanced
+        VoicePicker.best(for: AppLanguage.current).isEnhanced
     }
 
     func activeCoordinator() -> SpeechCueCoordinator {
@@ -173,8 +173,11 @@ final class VoiceService {
             return SystemSpeechRenderer()
         }
         #endif
-        // 音条在就用音条，缺片段的句子自己回落到系统 TTS（ClipSpeechRenderer 内部处理）。
-        if let clips = ClipSpeechRenderer.makeIfAvailable() { return clips }
+        // 音条只灌了中文：英文环境必须走系统 TTS，否则会用中文录音念英文台词。
+        if AppLanguage.isEnglish == false,
+           let clips = ClipSpeechRenderer.makeIfAvailable() {
+            return clips
+        }
         return SystemSpeechRenderer()
     }
 }

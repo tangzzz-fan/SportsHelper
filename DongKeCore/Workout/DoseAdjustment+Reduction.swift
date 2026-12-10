@@ -23,7 +23,10 @@ extension DoseAdjustment {
             return PlanProposal(
                 kind: .swap,
                 changes: [change],
-                reason: "上次 \(item.name) 是没器械才跳过的。换一个不用器械的。",
+                reason: context.language.pick(
+                    zh: "上次 \(item.name) 是没器械才跳过的。换一个不用器械的。",
+                    en: "You skipped \(item.displayName(in: context.language)) last time because you had no equipment. This one needs none."
+                ),
                 createdAt: context.now
             )
         }
@@ -67,7 +70,10 @@ extension DoseAdjustment {
                         toId: entry.id
                     )
                 ],
-                reason: "最近几节课你把 \(item.name) 换成了 \(entry.name)。计划里也换掉，省得每次再换。",
+                reason: context.language.pick(
+                    zh: "最近几节课你把 \(item.name) 换成了 \(entry.name)。计划里也换掉，省得每次再换。",
+                    en: "You keep swapping \(item.displayName(in: context.language)) for \(entry.name(in: context.language)). Changing the plan so you stop doing it every session."
+                ),
                 createdAt: context.now
             )
         }
@@ -95,11 +101,14 @@ extension DoseAdjustment {
             changes.append(change)
         }
         guard changes.isEmpty == false else { return nil }
-        let names = changes.map(\.name).joined(separator: "、")
+        let names = localizedNames(changes, in: context.language)
         return PlanProposal(
             kind: .dose,
             changes: changes,
-            reason: "最近两次 \(names) 都是「太累」跳过的。这周降一点强度，组数不动。",
+            reason: context.language.pick(
+                zh: "最近两次 \(names) 都是「太累」跳过的。这周降一点强度，组数不动。",
+                en: "You skipped \(names) as \"too tired\" twice. Intensity drops a little this week; sets stay."
+            ),
             createdAt: context.now
         )
     }
@@ -146,7 +155,10 @@ extension DoseAdjustment {
             kind: .dose,
             changes: [],
             droppedItemIds: [victim.itemId],
-            reason: "连着三次没时间。去掉 \(victim.name)，剩下的就能做完。",
+            reason: context.language.pick(
+                zh: "连着三次没时间。去掉 \(victim.name)，剩下的就能做完。",
+                en: "Three sessions in a row you ran out of time. Drop \(victim.displayName(in: context.language)) and the rest fits."
+            ),
             createdAt: context.now
         )
     }

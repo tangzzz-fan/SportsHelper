@@ -200,7 +200,7 @@ struct TodayView: View {
 
     private var microDose: MicroDose? {
         guard let profile = profileStore.profile else { return nil }
-        return MicroDosePlanner.pick(profile: profile, plan: plan, on: Date())
+        return MicroDosePlanner.pick(profile: profile, plan: plan, on: Date(), language: AppLanguage.current)
     }
 
     private func reminderBanner(_ health: ReminderHealth) -> some View {

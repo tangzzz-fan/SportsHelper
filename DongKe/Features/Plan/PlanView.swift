@@ -140,7 +140,7 @@ struct PlanView: View {
                             showImport = true
                         }
                         .accessibilityIdentifier(A11y.Plan.importPlan)
-                        entryButton(title: String(localized: "调整"), symbol: Icons.edit) {
+                        entryButton(title: AppLanguage.text("调整", "Adjust"), symbol: Icons.edit) {
                             showAdjust = true
                         }
                         .accessibilityIdentifier(A11y.Plan.adjustEntry)
@@ -220,7 +220,8 @@ struct PlanView: View {
             memory: ProposalMemo.shared.memory,
             sessionStarts: sessionStore.sessions.map(\.date),
             asked: askedForAdvice,
-            rack: LoadRackStore.shared.rack
+            rack: LoadRackStore.shared.rack,
+            language: AppLanguage.current
         )
         guard let found = DoseAdjustment.propose(context) else {
             proposal = nil

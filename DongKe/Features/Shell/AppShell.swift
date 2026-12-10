@@ -230,7 +230,7 @@ struct AppShell: View {
     private var deloadNote: String? {
         guard let startedAt = rawPlan.createdAt else { return nil }
         let week = DeloadWeek.weekIndex(on: Date(), startedAt: startedAt)
-        return DeloadWeek.note(enabled: deload.isEnabled, weekIndex: week)
+        return DeloadWeek.note(enabled: deload.isEnabled, weekIndex: week, language: AppLanguage.current)
     }
 
     private var weeklyTarget: Int {

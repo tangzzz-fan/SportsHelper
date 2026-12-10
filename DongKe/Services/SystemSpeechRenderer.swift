@@ -11,35 +11,38 @@ enum VoicePicker {
         let isEnhanced: Bool
     }
 
-    private static let cached = pick()
+    private static let cached = pick(language: "zh-CN")
 
-    static func bestChinese() -> Choice {
-        cached
+    static func best(for language: CoreLanguage) -> Choice {
+        // 中英各缓存一份：切语言不需要重启，但每次朗读都筛一遍音色太贵。
+        language == .en ? cachedEnglish : cached
     }
 
-    private static func pick() -> Choice {
-        let chinese = AVSpeechSynthesisVoice.speechVoices().filter {
-            $0.language == "zh-CN" && $0.voiceTraits.contains(.isNoveltyVoice) == false
+    private static let cachedEnglish = pick(language: "en-US")
+
+    private static func pick(language code: String) -> Choice {
+        let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language == code && $0.voiceTraits.contains(.isNoveltyVoice) == false
         }
-        if let best = chinese.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
-            let names = chinese.map { "\($0.name)(q\($0.quality.rawValue))" }.joined(separator: "/")
-            voiceLog.notice("voice pick: \(best.name, privacy: .public) quality=\(best.quality.rawValue, privacy: .public) candidates=\(names, privacy: .public)")
+        if let best = candidates.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
+            let names = candidates.map { "\($0.name)(q\($0.quality.rawValue))" }.joined(separator: "/")
+            voiceLog.notice("voice pick: \(best.name, privacy: .public) quality=\(best.quality.rawValue, privacy: .public) language=\(code, privacy: .public) candidates=\(names, privacy: .public)")
             return Choice(
                 voice: best,
                 name: best.name,
                 isEnhanced: best.quality != .default
             )
         }
-        let fallback = AVSpeechSynthesisVoice(language: "zh-CN")
-        voiceLog.error("voice pick: 没有 zh-CN 音色，回落 \(fallback?.name ?? "nil", privacy: .public)")
-        return Choice(voice: fallback, name: fallback?.name ?? "系统默认", isEnhanced: false)
+        let fallback = AVSpeechSynthesisVoice(language: code)
+        voiceLog.error("voice pick: 没有 \(code, privacy: .public) 音色，回落 \(fallback?.name ?? "nil", privacy: .public)")
+        return Choice(voice: fallback, name: fallback?.name ?? String(localized: "系统默认"), isEnhanced: false)
     }
 }
 
 @MainActor
 final class SystemSpeechRenderer: NSObject, SpeechRendering {
     private let synthesizer = AVSpeechSynthesizer()
-    private let choice = VoicePicker.bestChinese()
+    private let choice = VoicePicker.best(for: AppLanguage.current)
 
     private var current: SpeechRequest?
     private var currentUtterance: AVSpeechUtterance?

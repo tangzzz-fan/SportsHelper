@@ -197,7 +197,25 @@ public extension PlanSource {
 }
 
 
+public extension ExercisePrescription {
+    /// 计划里存的是中文名（AI 生成的可能是任何语言），展示以动作库为准。
+    func displayName(in language: CoreLanguage) -> String {
+        ExerciseLibrary.entry(for: catalogId)?.name(in: language) ?? name
+    }
+}
+
+/// 提案说明句里点名的那几个动作。数据里存的是中文，展示按库里的英文。
+func localizedNames(_ changes: [PlanProposal.Change], in language: CoreLanguage) -> String {
+    changes
+        .map { $0.displayName(in: language) }
+        .joined(separator: language.pick(zh: "、", en: ", "))
+}
+
 public extension PlanProposal.Change {
+    func displayName(in language: CoreLanguage) -> String {
+        ExerciseLibrary.entry(for: itemId)?.name(in: language) ?? name
+    }
+
     /// 变更行（「深蹲 4 组 → 2 组」）。数据层的单位也要跟着语言走。
     func summary(in language: CoreLanguage) -> String {
         let name = ExerciseLibrary.entry(for: itemId)?.name(in: language) ?? name

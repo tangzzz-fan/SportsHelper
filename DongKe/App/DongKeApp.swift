@@ -165,7 +165,7 @@ struct DongKeApp: App {
         _userExerciseStore = State(initialValue: userStore)
         _microDoseStore = State(initialValue: MicroDoseStore(context: container.mainContext))
 
-        // 这行会读 `VoicePicker.bestChinese()`，也就是枚举 AVSpeechSynthesisVoice。
+        // 这行会读 `VoicePicker.best(for:)`，也就是枚举 AVSpeechSynthesisVoice。
         // 冷启动时那一步要加载系统音色清单，几百毫秒起步，放在 init 里会直接把
         // 首帧推后——表现就是启动图停留很久才淡出。日志晚一个 runloop 再打不值钱。
         Task { @MainActor in

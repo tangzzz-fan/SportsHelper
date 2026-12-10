@@ -38,7 +38,8 @@ public enum MicroDosePlanner {
         profile: UserProfile,
         plan: WorkoutPlan?,
         on date: Date,
-        calendar: Calendar = Calendar(identifier: .gregorian)
+        calendar: Calendar = Calendar(identifier: .gregorian),
+        language: CoreLanguage = .zhHans
     ) -> MicroDose? {
         let injuries = BodyPartDetector.parts(in: profile.injuries)
         let available = Set(profile.equipment)
@@ -73,17 +74,21 @@ public enum MicroDosePlanner {
 
         return MicroDose(
             catalogId: entry.id,
-            name: entry.name,
-            reason: reason(for: entry, injuries: injuries)
+            name: entry.name(in: language),
+            reason: reason(for: entry, injuries: injuries, language: language)
         )
     }
 
-    private static func reason(for entry: ExerciseEntry, injuries: Set<BodyPart>) -> String {
+    private static func reason(
+        for entry: ExerciseEntry,
+        injuries: Set<BodyPart>,
+        language: CoreLanguage
+    ) -> String {
         let hit = entry.relievedParts
             .intersection(injuries)
             .sorted { $0.rawValue < $1.rawValue }
             .first
-        if let hit { return "\(hit.chineseName)活动" }
-        return "\(entry.group.title)活动"
+        if let hit { return "\(hit.name(in: language))\(language.pick(zh: "活动", en: " mobility"))" }
+        return "\(entry.group.title(in: language))\(language.pick(zh: "活动", en: " mobility"))"
     }
 }

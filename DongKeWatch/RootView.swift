@@ -201,7 +201,7 @@ struct WatchEmptyView: View {
         VStack(spacing: 6) {
             Text("动刻")
                 .font(.headline)
-            Text(message ?? "请在 iPhone 上开始训练")
+            Text(message ?? String(localized: "请在 iPhone 上开始训练"))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

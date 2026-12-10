@@ -4071,6 +4071,17 @@
         }
       }
     },
+    "请稍后再试": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please try again later."
+          }
+        }
+      }
+    },
     "调整": {
       "extractionState": "manual",
       "localizations": {

@@ -92,7 +92,7 @@ final class WorkoutSession: Identifiable {
     }
 
     var sessionTitle: String {
-        day?.title ?? "训练"
+        day?.title ?? String(localized: "训练")
     }
 
     var currentStep: FlowStep? {

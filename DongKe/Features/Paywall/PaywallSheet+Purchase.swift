@@ -173,7 +173,8 @@ extension PaywallSheet {
                 }
             } catch {
                 isBusy = false
-                notice = "恢复失败：\((error as? LocalizedError)?.errorDescription ?? "请稍后再试")"
+                let reason = (error as? LocalizedError)?.errorDescription ?? String(localized: "请稍后再试")
+                notice = String(localized: "恢复失败：\(reason)")
             }
         }
     }
