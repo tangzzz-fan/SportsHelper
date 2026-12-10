@@ -109,6 +109,10 @@ struct WatchRootView: View {
         .task {
             WatchActivityModel.shared.loadFromCache()
             WatchSyncService.shared.activate()
+            #if DEBUG
+            // 走查时手机不参与，画面由这里定（见 `WatchDemo`）。
+            WatchDemo.applyIfRequested()
+            #endif
             if let context = model.context {
                 session.sync(with: context)
                 evaluateResumePrompt(context)

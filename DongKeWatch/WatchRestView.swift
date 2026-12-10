@@ -52,6 +52,7 @@ struct WatchRestView: View {
                     if let summary = setSummary {
                         // 分两行：环在 12 点方向的可用弦宽只有约 0.6 个直径，
                         // 「俯卧撑 · 第 1 组，共 3 组」一行放不下，会压到弧上。
+                        // 动作名本身只给一行：英文长名折两行会横穿弧线（2026-12-10 实测）。
                         VStack(spacing: 1) {
                             Text(summary.name)
                                 .font(.system(size: 13, weight: .medium))
@@ -84,7 +85,9 @@ struct WatchRestView: View {
                         }
                         .lineLimit(1)
                         .fixedSize()
-                        Button("完成本组") {
+                        // 「完成」而不是「完成本组」：42mm 上要和「+15 秒」并排，
+                        // 两个按钮一起超宽会把左右两端裁掉。
+                        Button("完成") {
                             session.finishRest()
                         }
                         .lineLimit(1)

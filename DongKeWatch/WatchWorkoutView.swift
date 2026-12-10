@@ -74,15 +74,12 @@ struct WatchWorkoutView: View {
         .padding(.horizontal, 4)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityText)
+        .accessibilityValue(session.logStatusText ?? "")
     }
 
     private var accessibilityText: String {
         guard let display = session.currentSet(in: context) else { return String(localized: "训练已结束") }
-        var text = "\(display.name)，第 \(display.setIndex) 组，共 \(display.setCount) 组，目标 \(display.targetText)"
-        if let status = session.logStatusText {
-            text += "，\(status)"
-        }
-        return text
+        return String(localized: "\(display.name)，第 \(display.setIndex) 组，共 \(display.setCount) 组，目标 \(display.targetText)")
     }
 }
 

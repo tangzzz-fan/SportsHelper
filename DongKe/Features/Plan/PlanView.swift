@@ -320,7 +320,7 @@ struct PlanView: View {
             selectedDay = day
         } label: {
             HStack(spacing: 12) {
-                Text(weekday.name(in: AppLanguage.current))
+                Text(weekday.shortName(in: AppLanguage.current))
                     .font(Typography.secondary.weight(isToday ? .semibold : .regular))
                     .foregroundStyle(isToday ? Theme.accent(for: colorScheme) : .secondary)
                     .frame(minWidth: 44, alignment: .leading)

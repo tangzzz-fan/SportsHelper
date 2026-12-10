@@ -46,6 +46,7 @@ struct WatchMicroDoseView: View {
 
                 VStack(spacing: 0) {
                     // 环在 12 点方向的弦宽只有约 0.6 个直径，两行放得下，一行会压到弧上。
+                    // 动作名因此只给一行：英文长名折两行的第一行会横穿弧线。
                     VStack(spacing: 1) {
                         Text(mirror.name)
                             .font(.system(size: 13, weight: .medium))
@@ -69,7 +70,7 @@ struct WatchMicroDoseView: View {
 
                     Spacer(minLength: 0)
 
-                    Text(mirror.isResting ? "组间休息" : "做 \(mirror.totalSeconds) 秒")
+                    Text(mirror.isResting ? String(localized: "组间休息") : String(localized: "做 \(mirror.totalSeconds) 秒"))
                         .font(.footnote)
                         .modifier(WatchCapsule(tint: ringColor))
                         .padding(.bottom, side * 0.05)
@@ -81,13 +82,13 @@ struct WatchMicroDoseView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            "\(mirror.name)，第 \(mirror.setIndex) 组，共 \(mirror.setCount) 组，"
-                + (mirror.isResting ? "组间休息" : "活动")
+            String(localized: "\(mirror.name)，第 \(mirror.setIndex) 组，共 \(mirror.setCount) 组，")
+                + (mirror.isResting ? String(localized: "组间休息") : String(localized: "活动"))
         )
-        .accessibilityValue("剩余 \(spokenRemaining)")
+        .accessibilityValue(String(localized: "剩余 \(spokenRemaining)"))
         .onChange(of: spokenRemaining) { _, value in
             guard voiceOverEnabled else { return }
-            AccessibilityNotification.Announcement("剩余 \(value)").post()
+            AccessibilityNotification.Announcement(String(localized: "剩余 \(value)")).post()
         }
     }
 }

@@ -56,6 +56,17 @@
         }
       }
     },
+    "+15 秒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+15 sec"
+          }
+        }
+      }
+    },
     "iPhone 没响应，稍后再试": {
       "extractionState": "manual",
       "localizations": {
@@ -73,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last session didn't finish"
+            "value": "Unfinished"
           }
         }
       }
@@ -96,6 +107,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "That's it for today\nYour checkpoint is saved — pick it up tomorrow"
+          }
+        }
+      }
+    },
+    "休息剩余": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest remaining"
+          }
+        }
+      }
+    },
+    "休息剩余 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left in the rest"
           }
         }
       }
@@ -173,6 +206,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upgrade to Pro on the iPhone and every session syncs to your watch."
+          }
+        }
+      }
+    },
+    "完成": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
+          }
+        }
+      }
+    },
+    "完成本组": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete this set"
           }
         }
       }
@@ -327,6 +382,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set %lld of %lld"
+          }
+        }
+      }
+    },
+    "组间休息": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest"
           }
         }
       }

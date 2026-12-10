@@ -16,9 +16,13 @@ struct WatchResumeChoiceView: View {
 
     var body: some View {
         VStack(spacing: 6) {
+            // 左对齐而不是居中：右上角是系统时间，居中会撞上（英文比中文长）。
             Text("上次没练完")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             Spacer(minLength: 0)
 

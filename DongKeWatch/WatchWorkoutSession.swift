@@ -41,6 +41,8 @@ struct WatchSetSummary: Equatable {
         else {
             return nil
         }
+        // 剂量文案要和界面上其它字走同一套语言，否则英文腕上会出现「10 次 each side」。
+        let dose = target.doseText(in: .current)
         return WatchSetSummary(
             name: exercise.name,
             prescriptionId: prescriptionId,
@@ -49,7 +51,7 @@ struct WatchSetSummary: Equatable {
             setCount: exercise.setCount,
             targetType: target.type,
             targetValue: target.value,
-            targetText: target.perSide ? String(localized: "每侧 \(target.doseText)") : target.doseText,
+            targetText: target.perSide ? String(localized: "每侧 \(dose)") : dose,
             restAfterSec: restAfterSec
         )
     }

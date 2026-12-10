@@ -8,7 +8,10 @@ import DongKeCore
 @MainActor
 enum ActivePlanProvider {
     static func raw(planStore: PlanStore, profileStore: ProfileStore) -> WorkoutPlan {
-        planStore.plan ?? PlanGenerator.makePlan(profile: profileStore.profile ?? UserProfile(), language: AppLanguage.current)
+        let plan = planStore.plan ?? PlanGenerator.makePlan(profile: profileStore.profile ?? UserProfile(), language: AppLanguage.current)
+        // 计划里的动作名是生成时的语言快照：英文界面下统一投影一次，
+        // 否则老计划会在计划页、训练页、剂量建议里露出中文。
+        return PlanLocalization.localized(plan, language: AppLanguage.current)
     }
 
     static func current(

@@ -75,7 +75,8 @@ final class VoiceService {
             plan: plan,
             dayIndex: dayIndex,
             coordinator: activeCoordinator(),
-            steps: steps
+            steps: steps,
+            language: AppLanguage.current
         )
         workoutVoice = (sessionId, created)
         return created
@@ -131,7 +132,7 @@ final class VoiceService {
             renderer: sharedRenderer()
         )
         previewCoordinator = created
-        created.announce(.sessionStart(exerciseCount: 3, totalSets: 9))
+        created.announce(.sessionStart(exerciseCount: 3, totalSets: 9), language: AppLanguage.current)
     }
 
     func shutdown() {

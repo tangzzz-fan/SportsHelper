@@ -17,6 +17,10 @@ final class WatchActivityModel {
     }
 
     func loadFromCache() {
+        #if DEBUG
+        // 走查由 `DK_WATCH_DEMO` 定画面，缓存不能抢在前面。
+        if WatchDemo.isRequested { return }
+        #endif
         if let cached = try? AppGroupsStore.live.loadWatchActivity() {
             activity = cached
             return
@@ -48,6 +52,10 @@ final class WatchSyncService: NSObject, WCSessionDelegate, @unchecked Sendable {
     }
 
     func activate() {
+        #if DEBUG
+        // 走查模式不接手机：激活回调会拿旧快照把走查画面盖掉。
+        if WatchDemo.isRequested { return }
+        #endif
         guard WCSession.default.activationState != .activated else { return }
         WCSession.default.activate()
     }
