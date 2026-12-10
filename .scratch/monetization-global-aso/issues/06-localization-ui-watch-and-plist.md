@@ -1,6 +1,6 @@
 # 06: iOS / Watch UI 与 InfoPlist 双语 String Catalog
 
-Status: in-progress（iOS 十屏 + 手表启动页走通，剩手表训练页逐屏看）
+Status: done（2026-12-10；iOS 十屏 + 手表四屏 + 英文语音全部走查完毕）
 Blocked by: 05（已完成）
 
 ## What to build
@@ -32,8 +32,13 @@ Blocked by: 05（已完成）
   rawValue 只留稳定键。
 - 顺手修掉一个真实缺陷：`TabIsland` 原来叠在内容上（`ZStack` + 固定
   `padding(.bottom, 24)`），计划页底部按钮被盖住 → 改 `safeAreaInset`。
-- `scripts/check-localization-keys.py`：UI 里每处 `String(localized:)` 都必须在
-  对应 catalog 有键，插值键穷举 `%lld/%lf/%@` 组合匹配；缺键退出码 1。
+- `scripts/check-localization-keys.py`：从「只查 `String(localized:)`」扩到
+  **所有含汉字的字符串字面量**（`Text` / `Button` / `accessibilityLabel` 这些直接参数
+  也在内）。字面量提取器会跳过插值里的嵌套引号，否则
+  `Text("上一版里 \(x.joined(separator: "、")) 标过疼…")` 会被切成碎片误报。
+  不归 catalog 管的文件走 `SKIP_FILES` 白名单，每条都要写理由（示例数据、日志、
+  DEBUG 语音替身）。**缺键时只回落中文不报错**，所以这道门禁是必要的，不是装饰。
+  变异验证：删掉 `完成本组` / `组间休息` 两个键，脚本报 4 处并退出码 1。
 
 ## 验收清单
 
@@ -42,7 +47,11 @@ Blocked by: 05（已完成）
       逐屏看图修掉截断/挤压
 - [x] 0 汉字残留（上述十屏，iOS）
 - [x] `DongKeWatch` 46mm 英文启动页实拍（`Start the workout on iPhone`）
-- [ ] `DongKeWatch` 训练 / 休息 / 微剂量 / 恢复选择四屏逐屏英文走查（42mm 与 46mm）
+- [x] `DongKeWatch` 训练 / 休息 / 微剂量 / 恢复选择四屏逐屏英文走查（42mm 与 46mm）
+      证据：`shots-watch/en-{workout,rest,microdose,resume,pro}-{42,46}.png`
+- [x] 英文语音实测：`speak prio` 日志打出 `Squat, set 1 of 4, 12 reps`，
+      音色 `Samantha (en-US, quality 1)`，4.01 秒念完（`done seconds=4.01`）
+- [x] `PlanView` 周四一行不再折行：星期改三字母缩写（`Thu`），Today 徽章不再挤压标题
 - [x] Core 说明句：十条剂量提案、减载周说明、微剂量理由、提醒标题与正文
 - [x] 中文（`zh-Hans`）路径零改动：文案仍是原文，键回落即原文
 - [x] 单文件行数与架构门禁全绿
@@ -60,16 +69,44 @@ Blocked by: 05（已完成）
   微剂量理由都是 Core 生成的数据，只能走 `language` 参数或 `AppLanguage.text`。
   这条踩过一次：`PlanGenerator` 的标题曾是写死的中文。
 
-## 未完成（下一票或本票余下）
+## 收尾这轮修掉的五个真缺陷（2026-12-10）
 
-1. **Watch 训练 / 休息 / 微剂量 / 恢复选择四屏逐屏英文走查**：catalog 已备，
-   启动页实拍已验；其余四屏要 iPhone 起一节会话才推得出去，今晚没做。
-2. **英文语音未实听**：`SystemSpeechRenderer` 已按语言取 `en-US` 音色、
-   英文不走音条库，但「念得对不对」只能上模拟器听一遍（`DK_VOICE_CLIPS=0`）。
-3. 历史记录里的 `SessionEntity.title` 是落库时的中文快照（老数据），
-   新数据已按语言写；不做数据迁移。
-4. `PlanView` 里「周四」那行英文标题会折成两行——`Today` 徽章占了宽度。
-   不算截断，但商店截图前值得再收一版。
+走查不是「看一眼」——四屏逐屏看下来，五个都是会真的被用户撞到的：
+
+1. **手表剂量文案整句中文**：`WatchSetSummary` 用 `target.doseText`（默认 `.zhHans`），
+   英文腕上显示「10 次 each side」。改走 `doseText(in: .current)`，catalog 里
+   `每侧 %@` 负责「each side」。
+2. **手表四个键缺失**：`完成本组` / `+15 秒` / `组间休息` / `休息剩余` 在手表 catalog
+   里没有，英文界面直接回落中文。补齐（`组间休息` 取短词 `Rest`，胶囊只放得下这个词）。
+3. **42mm 休息页两个按钮被裁**：`+15 sec` + `Complete this set` 并排超宽，左右两端
+   都被切掉。休息页的按钮改用 `完成`（`Finish`），训练页仍用 `完成本组`。
+4. **恢复选择页顶部撞系统时间**：居中的 `Last session didn't finish` 与右上角时间重叠，
+   42mm 更明显。英文缩成 `Unfinished` + 左对齐 + 单行。
+5. **播报语言没透传**：日志实测英文界面念的是「深蹲，第 1 组，共 4 组，12 次」。
+   `SpeechCueCoordinator.announce` 一直用 `announcement.text`（默认中文），
+   `WorkoutVoiceSession` 也没把语言传下去。现在 `announce(_:language:)` 成形文本，
+   voice session 与试听都传 `AppLanguage.current`。
+
+### 附带：计划里的动作名按语言投影
+
+计划数据里存的是**生成那一刻**的动作名。老计划与示例计划都是中文，英文界面会在
+计划页、剂量建议卡、训练页露出「深蹲 4 sets → 2 sets」。`PlanLocalization` 在读计划
+时投影一次（只在这个方向改：英文界面 + 名字含汉字 + 命中内置库），
+`ActivePlanProvider.raw` 是唯一入口，播报 builder 复用同一个函数。
+中文界面完全不动——导入的英文计划不会被改写成中文名。
+
+### 取舍：环内长动作名会截断
+
+休息页与微剂量页的动作名在环顶部，弦宽只有约 0.6 个直径。给两行额度会让第一行
+横穿弧线（实测 `Single-leg Romanian deadlift`），所以保持单行 + 截断
+（`Single-leg Romanian dea…`）。秒数与组数才是抬腕要看的东西。
+
+## 走查环境（复现用）
+
+`DK_WATCH_DEMO=workout|resume|microdose|pro`（手表启动环境变量，DEBUG）直接把画面
+钉住；`DK_WATCH_DEMO_REST=1` 仍是直接起 90 秒休息。走查模式下
+`loadFromCache()` 与 `WatchSyncService.activate()` 都会跳过——激活回调会拿手机上的
+旧快照把画面盖掉（第一次跑就踩了，日志里 `onChange kind=workout` 紧跟着 `idle`）。
 
 ## 拍板记录
 

@@ -1069,3 +1069,46 @@ dyld: Library not loaded: @rpath/DongKeCore.framework/DongKeCore
 
 **2026-12-06 验到**：4 条待发请求 `InterruptionLevel` 全为 2（1 条 `TriggerTimeInterval≈70s`
 是休息结束）；切后台 80 秒后送达 1 条 `level 2`。专注模式下的实际穿透仍需真机。
+
+## 6.39 删过手表产物以后，iOS 构建会要 x86_64（2026-12-10）
+
+**症状**：`xcodebuild -scheme DongKe -destination 'platform=iOS Simulator,id=<arm64 机>' build-for-testing`
+突然失败在链接 `DongKeWatch`：
+
+```
+tapi error: missing required architecture x86_64 in file
+.../EagerLinkingTBDs/Debug-watchsimulator/DongKeCore.framework/DongKeCore.tbd
+```
+
+代码一行没改，只是之前跑过 `-scheme DongKeWatch -destination 'platform=watchOS Simulator,id=<42mm>'`、
+又删过 `Build/Products/Debug-watchsimulator`。
+
+**本质**：Embed Watch Content 在 iOS 构建里对 watch 切片默认按「fat」要 x86_64，
+而 `ONLY_ACTIVE_ARCH=YES` 的 Debug 只出了 arm64 的 `DongKeCore.framework`。
+
+**做法**：给 iOS 构建显式 `ARCHS=arm64`。加到本机跑测试的命令里，比修 podspec 式的架构设置省事：
+
+```bash
+xcodebuild -project DongKe.xcodeproj -scheme DongKe \
+  -destination 'platform=iOS Simulator,id=<UDID>' \
+  ARCHS=arm64 OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -disable-sandbox' build-for-testing
+```
+
+## 6.40 计划里的动作名是语言快照，不是「当前语言」（2026-12-10）
+
+**症状**：英文界面里，计划页的「One step down」卡片写着 `深蹲 4 sets → 2 sets`，
+训练页动作名也是中文；抬腕播报更直接，`深蹲, set 1 of 4, 12 reps`。
+
+**本质**：动作名在**生成/导入那一刻**就写死进计划（`ExercisePrescription.name`），
+之后界面语言变了它不会变。老计划、示例计划都是中文快照。这不是 catalog 能修的东西——
+catalog 管的是界面字面量，数据要走语言参数。
+
+**做法**（`PlanLocalization`，`DongKeCore/Localization/`）：
+
+1. 读计划时投影一次：**只在英文界面 + 名字含汉字 + `catalogId` 命中内置库**时换成英文名。
+2. `ActivePlanProvider.raw` 是唯一入口，所以计划页 / 今日页 / 训练页 / 剂量建议一次覆盖。
+3. 播报 builder 复用同一个函数，屏幕上和耳朵里不会再打架。
+4. 中文界面原样返回——导入的英文计划不会被改写成中文名。自定义动作（`user_*`）永远用原名。
+
+**别再做的事**：把 `SessionEntity.title` 也「顺便」迁一遍。历史记录是既成事实，
+ADR-0006 要求历史数据永不改写。

@@ -1,6 +1,6 @@
 # 05: Core 与 58 动作库英文层、英文解析与播报
 
-Status: in-progress（三片已提交，剩英文语音与 App 层接线）
+Status: done（2026-12-10；英文语音与 App 层接线随票 06 一起收口）
 Blocked by: —
 
 ## 进度（2026-12-10）
@@ -10,8 +10,8 @@ Blocked by: —
 | 1 | `CoreLanguage` + `LocalizedNames` + `ExerciseCatalogEN`（58 条）+ `renamed(_:language:)` + 三处英文解析缺口 | `fa788e3` | Core 1102 / 118 |
 | 2 | `WorkoutAnnouncement.text(in:)`、Builder 语言化、`SessionNarrative` 英文两句 | `50f195d` | Core 1108 / 119 |
 | 3 | 英文 `TrainingReceipt`、英文 `AIPromptBuilder`、`PlanBriefParser` 英文兜底 | `becf820` | Core 1115 / 120 |
-| 4 | `VoiceService` / `SystemSpeechRenderer` 选 `en-US` 系统音色并实测 | 待做 | 模拟器手点 |
-| 5 | App 层把 `.current` 传进提示词 / 回执 / 播报（与票 06 一起做） | 待做 | — |
+| 4 | `VoiceService` / `SystemSpeechRenderer` 选 `en-US` 系统音色并实测 | 票 06 | 日志 `Samantha`，`Squat, set 1 of 4, 12 reps` 4.01 秒念完 |
+| 5 | App 层把 `.current` 传进播报与计划名投影 | 票 06 | `PlanLocalization` + Core 1120 / 120 |
 
 ### 第一片顺带修掉的三个真缺陷（探针实测发现）
 

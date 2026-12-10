@@ -29,8 +29,8 @@ M3｜清障、双语 ASO 与冷启动
 | [02](issues/02-storekit2-service-and-sandbox.md) | 原生 StoreKit 2 服务与本地沙盒配置 | M1 | `done` | — | `StoreKitService` / `FreeUsageStore` / `DongKe.storekit` / `DongKeAppTests` |
 | [03](issues/03-paywall-ui-and-settings-entry.md) | Apple 原生玻璃付费墙与设置页入口 | M1 | `done` | — | `PaywallSheet`(+Plans/+Purchase) / `ProSettingsCard` / 5 屏截图 |
 | [04](issues/04-feature-gating-import-watch-receipt.md) | 导入、Watch 同步、回执与减载门禁接线 | M1 | `done` | 01, 02, 03 | `WatchSyncGate` / `PaywallGate` / `PaywallGateModifier` / `WatchProRequiredView` |
-| [05](issues/05-localization-core-and-catalog-en.md) | Core 与 58 动作库英文层、英文解析与播报 | M2 | `in-progress` | — | `CoreLanguage` / `ExerciseCatalogEN`(58) / 英文播报；剩回执·提示词·语音 |
-| [06](issues/06-localization-ui-watch-and-plist.md) | iOS / Watch UI 与 InfoPlist 双语 String Catalog | M2 | `in-progress` | 05 | catalog 433+38 键、十屏英文走查已过；剩手表四屏与语音实听 |
+| [05](issues/05-localization-core-and-catalog-en.md) | Core 与 58 动作库英文层、英文解析与播报 | M2 | `done` | — | `CoreLanguage` / `ExerciseCatalogEN`(58) / 英文播报与实测日志 |
+| [06](issues/06-localization-ui-watch-and-plist.md) | iOS / Watch UI 与 InfoPlist 双语 String Catalog | M2 | `done` | 05 | catalog 435+44 键、iOS 十屏 + 手表四屏（42/46mm）0 中文残留 |
 | [07](issues/07-release-blockers-and-screenshots.md) | 上架阻断清理、双语合规页与商品图重出 | M3 | `needs-info` | 03, 04, 06, D4/D6/D7 | `docs/appstore/` / `PlanView` 布局修复 / `compose.py` 双语图 |
 | [08](issues/08-appstore-connect-and-aso-launch.md) | ASC 后台配置、真机验收与 1.2.0 提审 | M3 | `ready-for-human` | 07, D1/D6 | ASC SKU / 15% 小企业 / 托管 URL / 真机 Watch+IAP 验 |
 | [09](issues/09-indieioskit-extraction-and-30d-gate.md) | 抽离 IndieIOSKit 底座与 30 天冷启动验收 | M3 | `needs-info` | 08 | `IndieIOSKit` 模板沉淀 + Reddit/小红书冷启动 + 30 天止损线 |
