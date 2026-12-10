@@ -1,6 +1,6 @@
 # 06: iOS / Watch UI 与 InfoPlist 双语 String Catalog
 
-Status: in-progress（iOS 主链路走通，剩 Watch 走查 / Core 说明句 / 英文音色）
+Status: in-progress（iOS 十屏 + 手表启动页走通，剩手表训练页逐屏看）
 Blocked by: 05（已完成）
 
 ## What to build
@@ -41,7 +41,9 @@ Blocked by: 05（已完成）
       引导 → 今日 → 计划 → 训练 → 休息 → 总结 → 记录 → 导入 → 设置 → 付费墙，
       逐屏看图修掉截断/挤压
 - [x] 0 汉字残留（上述十屏，iOS）
-- [ ] `DongKeWatch` 英文走查（42mm 与 46mm）：catalog 已就绪，界面未逐屏看
+- [x] `DongKeWatch` 46mm 英文启动页实拍（`Start the workout on iPhone`）
+- [ ] `DongKeWatch` 训练 / 休息 / 微剂量 / 恢复选择四屏逐屏英文走查（42mm 与 46mm）
+- [x] Core 说明句：十条剂量提案、减载周说明、微剂量理由、提醒标题与正文
 - [x] 中文（`zh-Hans`）路径零改动：文案仍是原文，键回落即原文
 - [x] 单文件行数与架构门禁全绿
 
@@ -60,15 +62,14 @@ Blocked by: 05（已完成）
 
 ## 未完成（下一票或本票余下）
 
-1. **Watch 端逐屏英文走查**（catalog 已有 38 键，界面未看）。
-2. **Core 的说明句**：`DoseAdjustment+*` 的十条 `reason`、`DeloadWeek.note`、
-   微剂量 `reason`、`NotificationPlan` 的提醒标题（"该练了 · X"）——
-   都是创建时就固化的中文句子，需要给生产者加 `language`。
-   计划页「上一阶」卡的说明句现在仍是中文。
-3. **英文音色**：`SystemSpeechRenderer` 取 `zh-CN` 音色，英文环境要选 `en-US`；
-   需要用模拟器实听，没法单测兜。
-4. 历史记录里的 `SessionEntity.title` 是落库时的中文快照（老数据），
+1. **Watch 训练 / 休息 / 微剂量 / 恢复选择四屏逐屏英文走查**：catalog 已备，
+   启动页实拍已验；其余四屏要 iPhone 起一节会话才推得出去，今晚没做。
+2. **英文语音未实听**：`SystemSpeechRenderer` 已按语言取 `en-US` 音色、
+   英文不走音条库，但「念得对不对」只能上模拟器听一遍（`DK_VOICE_CLIPS=0`）。
+3. 历史记录里的 `SessionEntity.title` 是落库时的中文快照（老数据），
    新数据已按语言写；不做数据迁移。
+4. `PlanView` 里「周四」那行英文标题会折成两行——`Today` 徽章占了宽度。
+   不算截断，但商店截图前值得再收一版。
 
 ## 拍板记录
 
