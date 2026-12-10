@@ -245,8 +245,8 @@ struct HistoryView: View {
             Chart {
                 ForEach(Array(report.weeklySets.enumerated()), id: \.offset) { index, value in
                     BarMark(
-                        x: .value("周", weekLabel(index)),
-                        y: .value("有效组", value)
+                        x: .value(String(localized: "周"), weekLabel(index)),
+                        y: .value(String(localized: "有效组"), value)
                     )
                     .foregroundStyle(
                         index == report.weeklySets.count - 1
@@ -286,8 +286,8 @@ struct HistoryView: View {
             Chart {
                 ForEach(Array(calibration.weeks.enumerated()), id: \.element.id) { index, week in
                     BarMark(
-                        x: .value("周", calibrationLabel(index)),
-                        y: .value("平均差", week.meanAbsoluteError)
+                        x: .value(String(localized: "周"), calibrationLabel(index)),
+                        y: .value(String(localized: "平均差"), week.meanAbsoluteError)
                     )
                     .foregroundStyle(
                         index == calibration.weeks.count - 1

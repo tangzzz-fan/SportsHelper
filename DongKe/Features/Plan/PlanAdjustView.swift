@@ -103,7 +103,7 @@ struct PlanAdjustView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    section("目标") {
+                    section(String(localized: "目标")) {
                         HStack(spacing: 8) {
                             ForEach(PlanGoal.selectable, id: \.self) { value in
                                 chip(value.name(in: AppLanguage.current), on: goal == value) { goal = value }

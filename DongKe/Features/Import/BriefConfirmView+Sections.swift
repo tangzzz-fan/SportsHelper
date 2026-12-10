@@ -57,7 +57,7 @@ extension BriefConfirmView {
     }
 
     var minutesSection: some View {
-        section("每次多久", field: .sessionMinutes) {
+        section(String(localized: "每次多久"), field: .sessionMinutes) {
             LazyVGrid(columns: chips, alignment: .leading, spacing: 8) {
                 ForEach(options, id: \.self) { value in
                     chip(String(localized: "\(value) 分钟"), selected: minutes == value) {
