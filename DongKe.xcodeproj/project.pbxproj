@@ -341,6 +341,7 @@
 		D7EEFDC65DEEDDED17412B78 /* AISettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF387A545E2EA53EC10AC76 /* AISettingsStore.swift */; };
 		D7F1476D1B000089D83D6ABD /* AppShellPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFD71681D8FDCB3BABD92339 /* AppShellPreview.swift */; };
 		D8A69C1D25DA37A6DC575B1E /* ReminderTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1235595513A4C67691C071 /* ReminderTrigger.swift */; };
+		D8FF14525049B1D154F16A60 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EEF0FF69461C61CDC3B10A43 /* Assets.xcassets */; };
 		D93CB35D56719849E33071F8 /* BodyPart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26172E76981DC48847101901 /* BodyPart.swift */; };
 		DA21761738A9A9130CB96A76 /* SetLogEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34EE64634EB6C313DD4EDA9F /* SetLogEntity.swift */; };
 		DB059C118017B393FB1DFA3A /* PlanDecoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA1B15B9B3D7F04E0207EB15 /* PlanDecoderTests.swift */; };
@@ -862,6 +863,7 @@
 		ED52CF4CC8350CA8DE9A1F60 /* PlanBriefParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanBriefParserTests.swift; sourceTree = "<group>"; };
 		ED716AD86759961ED4734D96 /* MicroDose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicroDose.swift; sourceTree = "<group>"; };
 		EE2260E621CC664E965E6996 /* DongKe.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DongKe.entitlements; sourceTree = "<group>"; };
+		EEF0FF69461C61CDC3B10A43 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EF4E08405D0F4861AC8774CD /* WatchWorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchWorkoutView.swift; sourceTree = "<group>"; };
 		EF6FE0092FDCFF15630C68DE /* PaywallSheet+Purchase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PaywallSheet+Purchase.swift"; sourceTree = "<group>"; };
 		F10AABF92886A67380D8FC30 /* LoadRackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadRackStore.swift; sourceTree = "<group>"; };
@@ -1434,6 +1436,7 @@
 		BA450A2E4146FE2DF99C043B /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				EEF0FF69461C61CDC3B10A43 /* Assets.xcassets */,
 				492CC23E63E3202EC86E1A39 /* InfoPlist.xcstrings */,
 				3C87EC6DEAD6E012EB15A680 /* Localizable.xcstrings */,
 			);
@@ -1854,6 +1857,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D8FF14525049B1D154F16A60 /* Assets.xcassets in Resources */,
 				4CC16DB2064E9667E83777F8 /* InfoPlist.xcstrings in Resources */,
 				5A7120F5F57326E5435F7666 /* Localizable.xcstrings in Resources */,
 			);
@@ -2392,7 +2396,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = UKXWZ3FS84;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2472,7 +2476,7 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = UKXWZ3FS84;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

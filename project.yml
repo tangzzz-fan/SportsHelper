@@ -26,7 +26,7 @@ settings:
     # CFBundleShortVersionString 会被 App Store 校验直接拒
     # （`The bundle 'DongKeCore.framework' is missing plist key`）。
     MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
 targets:
   # Core 是纯 Foundation 逻辑，iPhone 与 Watch 共用同一份源码；
   # 用多 destination 出两个平台的 framework，避免维护第二份「Watch 专用 Core」。
@@ -103,6 +103,10 @@ targets:
         # 必须是 iOS app bundle id 的子前缀，否则安装直接报错。
         PRODUCT_BUNDLE_IDENTIFIER: app.dongke.ios.watchkitapp
         GENERATE_INFOPLIST_FILE: YES
+        # 不设这个，手表包里就没有 Assets.car 里的 AppIcon，
+        # Info.plist 也就没有 CFBundleIconName——App Store 校验直接拒。
+        # 图标由 iOS 版派生并留出圆形安全区：scripts/gen-watch-icon.py。
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "4"
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: app.dongke.ios
