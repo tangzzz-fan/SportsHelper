@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Support · DongKe</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <div class="brand"><span class="dot"></span><span>DongKe 动刻</span></div>
+  <h1>Support</h1>
+  <p class="lede">Check the questions below first — most issues are covered there. If not, write to us.</p>
+</header>
+
+<div class="card contact">
+  <p><strong>Email</strong>: <a href="mailto:1139658353@qq.com">1139658353@qq.com</a></p>
+  <p style="color:var(--ink-soft);font-size:15px">Usually answered within two business days. Please include your iPhone model, iOS version, DongKe version (bottom of Settings) and what you were doing at the time.</p>
+</div>
+
+<h2>Frequently asked questions</h2>
+
+<details>
+  <summary>The pasted plan doesn’t parse, or exercise names come out wrong</summary>
+  <p>First tidy the source into one block per day and drop table borders. DongKe matches names against its exercise vocabulary, so invented names (“hell press”, “fat-burn tri-set”) won’t be recognised.</p>
+  <p>Three fallbacks, in order:</p>
+  <ul>
+    <li>Rename exercises line by line on the review screen — it is always hand-editable, and saving works the same way</li>
+    <li>Rewrite the plan as JSON and paste that; mismatched fields are pointed out one by one</li>
+    <li>Skip that plan: on the plan screen, generate a week from your goal, equipment, days and session length</li>
+  </ul>
+</details>
+
+<details>
+  <summary>“Generate with AI” does nothing or errors out</summary>
+  <p>DongKe ships without a model key, so the direct AI path needs your own endpoint: Settings → AI, enter an OpenAI-compatible address (e.g. <code>https://api.deepseek.com/v1</code>) plus your key, save, then retry.</p>
+  <p>Most failures are a missing <code>/v1</code>, a key without permission for that model, or an empty balance.</p>
+  <p>AI is only one of three entry points. It failing does not affect existing plans, sessions or logs. For a new plan you can paste text any AI wrote (parsed locally, no network) or use “Adjust” on the plan screen to re-derive one locally.</p>
+</details>
+
+<details>
+  <summary>How is Pro billed, and how do I cancel?</summary>
+  <p>Core features are free forever. Pro is an auto-renewable subscription (yearly or monthly) or a one-time lifetime purchase, billed by the App Store.</p>
+  <p>To cancel: iOS Settings → your Apple ID → Subscriptions → DongKe → turn off auto-renewal. You can also tap “Manage subscription” at the bottom of the paywall. The current period stays active, then the app drops to the free tier; your history is unaffected.</p>
+  <p>Full details: <a href="./terms-en.html">Subscription Terms</a>.</p>
+</details>
+
+<details>
+  <summary>How does the 14-day trial work?</summary>
+  <p>It starts with your first yearly subscription. Cancel within 14 days and you are not charged. If you do not cancel at least 24 hours before it ends, the yearly price is charged. One trial per Apple ID.</p>
+</details>
+
+<details>
+  <summary>I changed phones — where is my Pro? / How do I restore?</summary>
+  <p>Entitlements follow your Apple ID, not the device. Sign in with the same Apple ID on the new device, open DongKe, and tap “Restore Purchases” on the paywall or in Settings.</p>
+  <p>Note: this restores <strong>purchase state</strong>, not training data. DongKe has no account and no cloud, so logs do not move between devices.</p>
+</details>
+
+<details>
+  <summary>I want a refund</summary>
+  <p>Refunds are handled by Apple — submit at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>. We cannot see your payment records or act on your behalf.</p>
+</details>
+
+<details>
+  <summary>No voice announcements during training</summary>
+  <p>Check in this order: “Voice prompts” in Settings is on; the side silent switch (prompts still play through the speaker, but quietly); media volume is not zero; whether Bluetooth headphones are connected.</p>
+  <p>Announcements are sequenced for the whole session; switching apps and coming back resumes from the current set.</p>
+</details>
+
+<details>
+  <summary>I don’t get training reminders</summary>
+  <p>Check three things together: notification permission for DongKe in iOS Settings; “Training reminders” inside the app; and whether “Scheduled reminders” shows 0. Reminders reschedule after a plan change, so give it a moment and check the count again.</p>
+  <p>Focus and Sleep modes may silence them. DongKe uses local notifications only — there is no server to re-send a missed one.</p>
+</details>
+
+<details>
+  <summary>Can I sync data to a new phone?</summary>
+  <p>No. There is no account and no cloud. Changing phones, deleting the app or erasing the device removes the data. A full-device iCloud backup restores app data when you restore the whole device; reinstalling the app alone does not.</p>
+</details>
+
+<details>
+  <summary>How do I delete everything?</summary>
+  <p>Settings → Erase All Data removes logs, plan, profile, custom exercises, API key and scheduled reminders. It cannot be undone. Deleting the app does the same. There is no cloud copy.</p>
+</details>
+
+<details>
+  <summary>An exercise is too hard</summary>
+  <p>The training screen has “I can’t finish this set” — it regresses only that set, does not count as a failure, and does not zero today’s completion rate. You can also take a regression (a lighter version of the same movement, e.g. wall sit instead of squat). If it is completely out, skip it and pick a reason (no time / too hard / pain / no equipment / other); the log screen shows where you keep getting stuck.</p>
+</details>
+
+<details>
+  <summary>Does it work offline?</summary>
+  <p>Yes. Local plan generation, training guidance, voice prompts and statistics all work offline. Only “Generate with AI” and speech-to-text need the network (speech prefers on-device recognition).</p>
+</details>
+
+<details>
+  <summary>Why isn’t my completion rate 100%?</summary>
+  <p>The denominator counts sets that were planned. Skipped sets don’t count as completed, and extra sets you add don’t enter the denominator — they only add to dose. A regression counts as completed but also appears in the regression rate, so 100% does not mean every set was done as written. Read the three numbers together.</p>
+</details>
+
+<details>
+  <summary>Which devices are supported?</summary>
+  <p>iPhone, iOS 18 or later, portrait. There is no native iPad version; it runs in compatibility mode on iPad.</p>
+</details>
+
+<h2>Health notice</h2>
+<p>DongKe provides general training schedules and movement cues. It does not provide medical advice and is not a substitute for a physician or physical therapist. If you have an injury history, a chronic condition, are pregnant or recovering from surgery, consult a professional first. Stop immediately if you feel joint pain, numbness, dizziness, chest tightness or nausea during training.</p>
+
+<footer>
+  <a href="./privacy-en.html">Privacy</a>
+  <a href="./terms-en.html">Subscription Terms</a>
+  <a href="./support-en.html">Support</a>
+  <span>© 2026 DongKe</span>
+  <a href="./support.html" class="lang">中文</a>
+</footer>
+
+</main>
+</body>
+</html>

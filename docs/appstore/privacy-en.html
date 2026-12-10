@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy · DongKe</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <div class="brand"><span class="dot"></span><span>DongKe 动刻</span></div>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective 26 Oct 2026 · Last updated 10 Dec 2026 · Applies to 1.2</p>
+</header>
+
+<p class="lede">DongKe turns a workout plan into a set-by-set schedule you can follow. There is no account and no user database; your training data stays on this device. This policy covers two things only: what is stored locally, and when something leaves the device.</p>
+
+<div class="card summary">
+  <h3>The whole thing in four lines</h3>
+  <ul>
+    <li>No account, no sign-up. We do not collect identity information.</li>
+    <li>Profile, plan and set logs live on this device and are erased when you delete the app.</li>
+    <li>Only when you tap “Generate with AI” does your prompt go to the model provider <em>you</em> configured.</li>
+    <li>No ads, no analytics SDK, no cross-app tracking, nothing sold to anyone.</li>
+  </ul>
+</div>
+
+<h2>1. Data stored on your device</h2>
+<p>The following is written to the local database (SwiftData) and preferences and is <strong>never uploaded automatically</strong>:</p>
+<table>
+  <tr><th>Data</th><th>Contents</th></tr>
+  <tr><td>Profile</td><td>Your answers to the onboarding questions: goal, level, days per week, session length, available equipment, injuries or limitations you typed</td></tr>
+  <tr><td>Plan</td><td>Exercises, sets, reps or duration, rest intervals, weekly schedule</td></tr>
+  <tr><td>Logs</td><td>Per-set results of each session: reps or time, distance, perceived effort, skip reasons, completion and dose statistics</td></tr>
+  <tr><td>Settings</td><td>Reminder times, voice preference, large-text mode, AI endpoint</td></tr>
+  <tr><td>Credentials</td><td>If you enter an API key yourself, it is stored in the system Keychain, not in a plain file</td></tr>
+</table>
+<p>None of this goes to our servers — we do not have servers.</p>
+
+<h2>2. When the network is used</h2>
+
+<h3>2.1 When you tap “Generate with AI”</h3>
+<p>DongKe <strong>ships without a model key</strong>. To use the direct AI path, you enter an OpenAI-compatible endpoint (for example DeepSeek or OpenAI) and your own API key in Settings → AI. After that, tapping “Generate with AI” sends <strong>the text you typed</strong> plus <strong>the profile fields needed to build a plan</strong> (goal, level, days per week, session length, equipment, limitations) to <strong>the address you configured</strong>.</p>
+<ul>
+  <li>Requests only go to the endpoint you entered. There is no relay server, and we never see your key.</li>
+  <li>You can skip AI entirely: paste any plan text an AI wrote for you, and parsing happens on this device with no network call.</li>
+</ul>
+<p>The recipient is the model provider you chose, not us. How it handles the request is governed by that provider’s privacy policy. <strong>Training logs are never sent</strong>, and nothing beyond the fields above is attached — no device identifier, no account.</p>
+
+<h3>2.2 Voice input</h3>
+<p>Voice input is optional and only available on the plan screen. When the device supports it, recognition runs on-device (<code>requiresOnDeviceRecognition</code>). When it does not, the app asks for your consent before using Apple’s online recognition; decline and nothing is recorded. Audio is never stored and never sent to us.</p>
+
+<h3>2.3 Notifications</h3>
+<p>All training reminders are local notifications scheduled on the device (at most 7 weekly repeating triggers per plan). There is no push server, so we cannot tell whether a reminder reached you.</p>
+
+<h3>2.4 Nothing else</h3>
+<p>The app does not load web pages, fetch remote config, report crashes or run feature flags. The three cases above are the complete list. Subscription status is checked by Apple’s StoreKit at the system level; it never passes through us, and we never see your payment details.</p>
+
+<h2>3. What we never do</h2>
+<ul>
+  <li>No ad SDKs, no ads.</li>
+  <li>No third-party analytics, attribution or session-replay SDKs (the app has zero third-party dependencies).</li>
+  <li>No IDFA access, no App Tracking Transparency prompt, no cross-app tracking.</li>
+  <li>No access to contacts, photos, location, calendar or Health data.</li>
+  <li>Nothing sold, rented or traded to anyone.</li>
+  <li>No payment data: subscriptions and the lifetime unlock are handled by the App Store. We get neither card numbers nor your Apple ID.</li>
+</ul>
+
+<h2>4. System permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Used for</th><th>If declined</th></tr>
+  <tr><td>Notifications</td><td>Reminding you ahead of your training days</td><td>Training and logging still work, just without reminders</td></tr>
+  <tr><td>Microphone</td><td>Capturing voice input</td><td>Type instead; everything else is unchanged</td></tr>
+  <tr><td>Speech recognition</td><td>Turning your speech into text for the input field</td><td>Same as above</td></tr>
+</table>
+<p>You can revoke any of these in iOS Settings → DongKe at any time; revoking does not delete saved data.</p>
+
+<h2>5. Retention and deletion</h2>
+<ul>
+  <li>Data stays on the device until you delete it.</li>
+  <li>Option 1: Settings → Erase All Data removes logs, plan, profile, custom exercises, API key and scheduled reminders.</li>
+  <li>Option 2: delete the app. iOS clears its container along with it.</li>
+  <li>There is no cloud copy, so there is no backend residue to request deletion of.</li>
+</ul>
+
+<h2>6. Children</h2>
+<p>DongKe is not designed for children and does not knowingly collect information from them. Without accounts we cannot verify age; if you are under 13, please use it under a guardian’s supervision or not at all.</p>
+
+<h2>7. Health disclaimer</h2>
+<p>DongKe provides general training schedules and movement cues. It <strong>does not provide medical advice</strong> and is not a substitute for diagnosis or prescription by a physician, physical therapist or coach. If you have an injury history, a chronic condition, are pregnant or recovering from surgery, consult a professional first. Stop immediately if you feel joint pain, numbness, dizziness, chest tightness or nausea during training.</p>
+
+<h2>8. Your rights</h2>
+<p>Access, correction, deletion and export all happen inside the app (profile and plan are editable; “Erase All Data” deletes). Because the data never passes through us, we cannot look it up or export it on your behalf. If your jurisdiction grants you additional data-subject rights (GDPR, CCPA and similar), write to the address below; in practice our answer is usually a confirmation that we hold nothing about you.</p>
+
+<h2>9. Changes to this policy</h2>
+<p>If a future feature needs the network (account sync, for example), this page is updated before that feature ships and the app tells you in advance. Material changes also update the “Last updated” date above. Continued use means you accept the updated policy.</p>
+
+<h2>10. Contact</h2>
+<div class="card">
+  <p style="margin:0 0 6px"><strong>Operator</strong>: DongKe 动刻</p>
+  <p style="margin:0 0 6px"><strong>Email</strong>: <a href="mailto:1139658353@qq.com">1139658353@qq.com</a></p>
+  <p style="margin:0"><strong>Product</strong>: DongKe for iOS (bundle ID <code>app.dongke.ios</code>)</p>
+</div>
+
+<footer>
+  <a href="./privacy-en.html">Privacy</a>
+  <a href="./terms-en.html">Subscription Terms</a>
+  <a href="./support-en.html">Support</a>
+  <span>© 2026 DongKe</span>
+  <a href="./privacy.html" class="lang">中文</a>
+</footer>
+
+</main>
+</body>
+</html>
