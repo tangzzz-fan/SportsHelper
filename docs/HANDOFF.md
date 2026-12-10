@@ -1112,3 +1112,46 @@ catalog 管的是界面字面量，数据要走语言参数。
 
 **别再做的事**：把 `SessionEntity.title` 也「顺便」迁一遍。历史记录是既成事实，
 ADR-0006 要求历史数据永不改写。
+
+## 6.41 描述文件「文件找不到」是构建缓存，不是签名坏了（2026-12-10）
+
+**症状**：真机构建报
+
+```
+Build input file cannot be found:
+~/Library/Developer/Xcode/UserData/Provisioning Profiles/dfc2f223-….mobileprovision
+Did you forget to declare this file as an output of a script phase…
+```
+
+去那个目录看，文件确实不在；再看 `project.yml`，签名是 `CODE_SIGN_STYLE: Automatic`，
+pbxproj 里也没有任何 `PROVISIONING_PROFILE` 硬编码。
+
+**本质**：Automatic 签名每次刷新都会重签一份 profile，**UUID 会变**。旧的 build description
+（`Build/Intermediates.noindex/XCBuildData/…/manifest.json`）里还写着上一份的路径，
+Xcode 把它当成「构建输入」，于是报文件缺失。真正在用的那份早就换了名字。
+
+**修法**（不动工程、不动账号）：
+
+```bash
+rm -rf ~/Library/Developer/Xcode/DerivedData/DongKe-*/Build/Intermediates.noindex/XCBuildData
+rm -f  ~/Library/Developer/Xcode/DerivedData/DongKe-*/Build/Intermediates.noindex/build.db
+```
+
+然后重编。命令行 `xcodebuild` 遇到同类问题时，加 `-allowProvisioningUpdates`；
+`grep -rl "<那个 UUID>" DerivedData` 能确认缓存里是谁在引用它。
+
+**命令行装真机**：
+
+```bash
+xcodebuild -project DongKe.xcodeproj -scheme DongKe \
+  -destination 'platform=iOS,id=<设备 UDID>' \
+  -derivedDataPath /tmp/dk-device -allowProvisioningUpdates build
+xcrun devicectl device install app --device <UDID> /tmp/dk-device/Build/Products/Debug-iphoneos/DongKe.app
+xcrun devicectl device process launch --device <UDID> app.dongke.ios   # 锁屏时会报 Locked
+```
+
+**查 profile 真实内容**别用 `plutil -extract`（key 含点号会失配，看起来像「没有 App Group」）：
+
+```bash
+security cms -D -i "<profile>.mobileprovision" > /tmp/p.plist && plutil -p /tmp/p.plist
+```
