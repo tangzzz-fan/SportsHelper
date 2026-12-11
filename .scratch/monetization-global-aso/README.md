@@ -32,7 +32,7 @@ M3｜清障、双语 ASO 与冷启动
 | [05](issues/05-localization-core-and-catalog-en.md) | Core 与 58 动作库英文层、英文解析与播报 | M2 | `done` | — | `CoreLanguage` / `ExerciseCatalogEN`(58) / 英文播报与实测日志 |
 | [06](issues/06-localization-ui-watch-and-plist.md) | iOS / Watch UI 与 InfoPlist 双语 String Catalog | M2 | `done` | 05 | catalog 435+44 键、iOS 十屏 + 手表四屏（42/46mm）0 中文残留 |
 | [07](issues/07-release-blockers-and-screenshots.md) | 上架阻断清理、双语合规页与商品图重出 | M3 | `done` | 03, 04, 06, D4/D6/D7 | 六页合规页 / 双语 20 张商品图 / APPSTORE 1.2.0 |
-| [08](issues/08-appstore-connect-and-aso-launch.md) | ASC 后台配置、真机验收与 1.2.0 提审 | M3 | `ready-for-human` | 07, D1/D6 | ASC SKU / 15% 小企业 / 托管 URL / 真机 Watch+IAP 验 |
+| [08](issues/08-appstore-connect-and-aso-launch.md) | ASC 后台配置、真机验收与 1.2.0 提审 | M3 | `ready-for-human` | 07, D1/D6 | 三档商品已 `READY_TO_SUBMIT` + TF 内购闭环已通；剩 Watch/英文/迁移验收与提审 |
 | [09](issues/09-indieioskit-extraction-and-30d-gate.md) | 抽离 IndieIOSKit 底座与 30 天冷启动验收 | M3 | `needs-info` | 08 | `IndieIOSKit` 模板沉淀 + Reddit/小红书冷启动 + 30 天止损线 |
 
 ## 为什么这样切票

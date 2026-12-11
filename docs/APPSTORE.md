@@ -10,13 +10,13 @@
 
 | ASC 字段 | 值 | 长度 | 状态 |
 |---|---|---|---|
-| App 名称 | 动刻 | 2 / 30 | ⚠️ 需在 ASC 查是否被占 |
+| App 名称 | 动刻训练 | 4 / 30 | ✅ 已落地（「动刻」被其他账号占用，见 §1） |
 | 副标题 | 把 AI 计划变成今天的训练 | 14 / 30 | ✅ |
 | 促销文本 | 见 §2.2 | 68 / 170 | ✅ 可随时改，不用重新提审 |
 | 描述 | 见 §2.3 | 854 / 4000 | ✅ |
 | 关键词 | 见 §2.4 | 71 / 100 | ✅ |
-| 支持 URL | 见 §2.5 | — | ❌ 未托管 |
-| 隐私政策 URL | 见 §2.5 | — | ❌ 未托管 |
+| 支持 URL | 见 §2.5 | — | ⚠️ 现指向 GitHub blob，建议换站点首页 |
+| 隐私政策 URL | 见 §2.5 | — | ⚠️ 现指向 GitHub blob，建议换站点首页 |
 | 营销 URL | 可留空 | — | 选填 |
 | 类别 | 健康健美（Health & Fitness） | — | ✅ 次要类别留空 |
 | 版权 | 2026 动刻 DongKe | — | ✅ ASC 版权栏仍要填真实姓名/公司名 |
@@ -34,6 +34,12 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 1. 动刻训练
 2. 动刻 · 把计划做完
 3. 刻练
+
+**2026-12-11 实测**：中文店面里「动刻」已被**另一个账号**占用（`PATCH` 返回
+`ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE.DIFFERENT_ACCOUNT`），因此实际落地为备选 1
+**「动刻训练」**（副标题「把 AI 计划变成今天的训练」）。英文店面名
+**`DongKe: AI Workout Plan Timer`**（29 字符）未被占，已建。
+注意：ASC 名称唯一性是**按本地化分别判定**的，中英可以不同名。
 
 不要选「动刻健身」——健身类目里带「健身」二字的重名率最高。
 
@@ -137,6 +143,15 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 `DongKeCore/Monetization/ProProductID.swift` 必须逐字一致，改一处要改两处。
 本地沙盒配置在 `DongKe/Resources/DongKe.storekit`。
 
+> 从零建商品、传截图、走 TestFlight 验收、修审核草稿的完整流程与踩坑清单，见
+> **`docs/IAP-PLAYBOOK.md`**（与具体 App 解耦，换 App 只改 ID/价格/截图）。
+
+**ASC 现状（2026-12-11）**：三档已建齐并 `READY_TO_SUBMIT`——yearly `6846043143`、monthly `6846048999`、
+lifetime `6846049232`；订阅组 `22692354`（显示名「动刻 Pro」/「DongKe Pro」）。全部 175 个地区有价，
+年订带 14 天免费试用，三档 `familySharable = true`（家庭共享已开，订阅端开启后不可关闭）。
+审核截图为付费墙实拍，存 `.scratch/monetization-global-aso/shots-iap/review-paywall-en.png`。
+中国大陆已可售。首次提审时三档须与 App 版本一起提交，提交后商品转「等待审核」、沙盒与 TestFlight 会取不到商品。
+
 免费额度（改这些要同时改 `FreeQuotaPolicy` 的常量与单测）：**2 次导入 + 3 次手表 + 1 次回执**。
 
 ### 2.8 英文店面文本
@@ -146,13 +161,62 @@ ASC 的名称在**同一店面内唯一**，先建 app 记录时就能看出是�
 副标题：
 
 ```
-Turn an AI plan into today's workout
+Turn AI plans into a workout
 ```
 
-关键词（100 字符，逗号分隔，不写空格）：
+原稿 `Turn an AI plan into today's workout` 是 36 字符，**超过 ASC 副标题 30 字符上限**，
+2026-12-11 改为现在这句（28 字符）后写入成功。
+
+关键词（ASC 上限 100 字符，逗号分隔，不写空格）：
 
 ```
-workout,plan,gym,timer,home,bodyweight,dumbbell,fitness,log,rest,watch,routine,beginner,strength,reps
+workout,plan,gym,timer,home,bodyweight,dumbbell,fitness,log,rest,watch,routine,strength,reps
+```
+
+原稿末尾的 `beginner` 让总长到 101 字符，已删掉这一词，现 92 字符。
+
+英文描述（2026-12-11 已写入 ASC，实际长度 3043 / 4000 字符；改这段要同步回 ASC）：
+
+```
+DongKe doesn't write your plan. It makes sure the plan happens.
+
+You already have a training plan from ChatGPT, Claude or another model - paste it into DongKe and it becomes today's schedule: which exercise, how many sets and reps, how long to rest. A reminder at the right time, then one tap per set.
+
+THREE WAYS IN
+- Paste: plain text or JSON. It splits out exercises, sets, reps and rest, then you review every line before saving.
+- Bring your own AI key: point it at any OpenAI-compatible endpoint and generate a week in one tap.
+- No plan yet: pick a goal, equipment, days per week and session length. Local rules build a week on device, no network needed.
+
+WHILE YOU TRAIN
+- One screen, one thing: current exercise, set 2 of 4, target reps.
+- Rest starts itself and counts the last 3 seconds down. Add 30 seconds, or skip ahead.
+- Voice cues read each set out loud so the phone can stay in your pocket.
+- "This set isn't happening" lowers only that set - it isn't a failure. Swap to an easier variation, or skip and note why.
+- Extra sets you add stay out of the completion denominator; completion only measures the plan.
+- Leave mid-session and come back at the breakpoint, not from the top.
+
+AFTER
+- Completion, scaled-down and skip rates side by side, so 100% can't hide "every set halved".
+- Dose report: total sets, reps, time and distance.
+- History shows where this week stands, a four-week trend of effective sets, why sets were skipped, and recent sessions.
+- Training-day reminders scheduled from the plan - up to seven, never a barrage.
+
+58 EXERCISES, EACH WITH CUES AND A LIGHTER SUBSTITUTE
+35 of them come with three-frame line illustrations and the mistakes people make most.
+
+YOUR DATA STAYS ON THIS PHONE
+No account, no sign-in, no cloud. Profile, plans and logs live on the device and are gone when you delete the app. It goes online only when you tap AI generation or voice input, and recording is transcribed on device first.
+
+ONE THING TO BE CLEAR ABOUT
+DongKe gives general training structure and exercise cues. It is not medical advice and does not replace a doctor or physiotherapist. If you have an injury history, a chronic condition, or you are pregnant, talk to a professional first. Stop immediately if you feel sharp joint pain, numbness, dizziness or chest tightness.
+
+DongKe Pro is an optional upgrade: unlimited AI import, Apple Watch sync, training receipts and automatic deload. Yearly includes a 14-day free trial. Payment is charged to your Apple Account at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel any time in Settings. Prices are shown in the app before purchase.
+
+Privacy Policy: https://github.com/tangzzz-fan/SportsHelper/blob/main/docs/appstore/privacy-en.html
+Terms of Use: https://github.com/tangzzz-fan/SportsHelper/blob/main/docs/appstore/terms-en.html
+Support: https://github.com/tangzzz-fan/SportsHelper/blob/main/docs/appstore/support-en.html
+
+The plan is yours. DongKe just makes it happen.
 ```
 
 描述取中文版对应段落，重点改三处：AI 段写「bring your own key or paste」，
